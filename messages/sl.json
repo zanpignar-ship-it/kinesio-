@@ -386,7 +386,19 @@
     "another": "Uvozi drugo datoteko",
     "empty": "Datoteka ne vsebuje parcel.",
     "unnamed": "Parcela",
-    "more": "in še {count} …"
+    "more": "in še {count} …",
+    "drop": "Povlecite datoteko sem ali kliknite za izbiro.",
+    "change": "Kliknite ali povlecite drugo datoteko za zamenjavo.",
+    "waiting": "Najprej izberite datoteko.",
+    "doneHint": "Parcele so na seznamu. Preverite jih lahko na zemljevidu.",
+    "steps": {
+      "file": "Datoteka",
+      "fileHint": "Naložite meje ali točke parcel.",
+      "review": "Predogled",
+      "reviewHint": "Preverite parcele in morebitne napake, preden jih shranite.",
+      "details": "Podatki in shranjevanje",
+      "detailsHint": "Podatki veljajo za vse parcele iz te datoteke."
+    }
   },
   "documents": {
     "title": "Dokumenti",

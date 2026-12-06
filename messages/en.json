@@ -386,7 +386,19 @@
     "another": "Import another file",
     "empty": "The file contains no plots.",
     "unnamed": "Plot",
-    "more": "and {count} more …"
+    "more": "and {count} more …",
+    "drop": "Drag a file here or click to choose one.",
+    "change": "Click or drop another file to replace it.",
+    "waiting": "Choose a file first.",
+    "doneHint": "The plots are in your list. You can check them on the map.",
+    "steps": {
+      "file": "File",
+      "fileHint": "Upload plot boundaries or points.",
+      "review": "Preview",
+      "reviewHint": "Check the plots and any problems before saving.",
+      "details": "Details and saving",
+      "detailsHint": "These details apply to every plot in this file."
+    }
   },
   "documents": {
     "title": "Documents",

@@ -1,12 +1,10 @@
 # IZVOR – kontrolni seznam pred zagonom v produkcijo
 
-Stanje: 13. 11. 2026. Vse funkcije MVP so narejene in pokrite s testi (enotski, baza, brskalnik). Spodaj je, kar je še treba narediti, preden aplikacijo uporabljajo stranke.
+Stanje: 6. 12. 2026. Vse funkcije MVP so narejene in pokrite s testi (enotski, baza, brskalnik). Prenovljen je celoten videz (stranska vrstica, nadzorna plošča z vodičem za začetek, pošiljka v korakih, uvoz parcel v korakih). Spodaj je, kar je še treba narediti, preden aplikacijo uporabljajo stranke.
 
 ## 1. Baza (Supabase)
-- [ ] V SQL Editorju zaženi še neuveljavljeni migraciji (iz mape `supabase/migrations/`):
-  - `20261112000008_integrity.sql` – shranjevanje pošiljke v eni transakciji, zaklep oddane pošiljke, preklic povezav, potrjen e-naslov za vabila.
-  - `20261112000005_delete_account.sql` – izbris računa.
-  Po uveljavitvi aplikacija sama začne uporabljati `save_shipment_children` in `set_document_plots` (shranjevanje v eni transakciji).
+- [x] Migraciji `20261112000008_integrity.sql` in `20261112000005_delete_account.sql` sta uveljavljeni na razvojnem projektu.
+- [ ] Razvojni projekt (brezplačen) se po približno tednu brez uporabe sam zaustavi; za produkcijo to ne sme veljati (plačljiv paket).
 - [ ] Produkcijski projekt: plačljivi paket (Pro) v regiji EU (Frankfurt), dnevne varnostne kopije in PITR.
 - [ ] Vse migracije po vrsti na produkcijski projekt + `supabase/seed/reference.sql`.
 - [ ] Redno čiščenje: stara dovoljenja za prenos (`private.buyer_file_grants`), datoteke portala brez zapisa – pg_cron (TODO).

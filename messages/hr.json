@@ -389,7 +389,19 @@
     "another": "Uvezi drugu datoteku",
     "empty": "Datoteka ne sadrži čestice.",
     "unnamed": "Čestica",
-    "more": "i još {count} …"
+    "more": "i još {count} …",
+    "drop": "Povucite datoteku ovdje ili kliknite za odabir.",
+    "change": "Kliknite ili povucite drugu datoteku za zamjenu.",
+    "waiting": "Najprije odaberite datoteku.",
+    "doneHint": "Čestice su na popisu. Možete ih provjeriti na karti.",
+    "steps": {
+      "file": "Datoteka",
+      "fileHint": "Učitajte granice ili točke čestica.",
+      "review": "Pregled",
+      "reviewHint": "Provjerite čestice i eventualne pogreške prije spremanja.",
+      "details": "Podaci i spremanje",
+      "detailsHint": "Podaci vrijede za sve čestice iz ove datoteke."
+    }
   },
   "documents": {
     "title": "Dokumenti",
