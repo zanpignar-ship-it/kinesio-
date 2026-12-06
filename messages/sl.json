@@ -262,7 +262,22 @@
           "hint": "Izdelki, količine in parcele – nato oddaja."
         }
       }
-    }
+    },
+    "overview": "Pregled",
+    "tiles": {
+      "valid": "Veljavne parcele",
+      "review": "Za pregled",
+      "warnings": "z opozorilom",
+      "errors": "Napake: {count}",
+      "deadline": "Rok EUDR",
+      "days": "dni",
+      "month": "Pošiljke ta mesec"
+    },
+    "monthChart": {
+      "title": "Pošiljke po mesecih",
+      "hint": "Zadnjih 6 mesecev"
+    },
+    "mapLabel": "Zemljevid parcel"
   },
   "plots": {
     "title": "Parcele",

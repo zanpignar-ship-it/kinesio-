@@ -10,7 +10,7 @@ export async function SiteFooter() {
   const tl = await getTranslations('legal');
   const current = await getLocale();
   return (
-    <footer className="site-footer border-t">
+    <footer className="site-footer bg-background relative z-10 border-t">
       <div className="text-muted-foreground mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-8 text-sm sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <span className="text-foreground flex items-center gap-2 font-semibold tracking-wide">

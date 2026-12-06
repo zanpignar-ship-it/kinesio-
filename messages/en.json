@@ -262,7 +262,22 @@
           "hint": "Products, quantities and plots – then submit."
         }
       }
-    }
+    },
+    "overview": "Overview",
+    "tiles": {
+      "valid": "Valid plots",
+      "review": "To review",
+      "warnings": "with a warning",
+      "errors": "Errors: {count}",
+      "deadline": "EUDR deadline",
+      "days": "days",
+      "month": "Shipments this month"
+    },
+    "monthChart": {
+      "title": "Shipments per month",
+      "hint": "Last 6 months"
+    },
+    "mapLabel": "Map of plots"
   },
   "plots": {
     "title": "Plots",

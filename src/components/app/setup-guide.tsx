@@ -23,7 +23,7 @@ export async function SetupGuide({ steps }: { steps: SetupStep[] }) {
       <div className="bg-muted h-2 overflow-hidden rounded-full" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={done} aria-label={t('title')}>
         <div className="bg-primary h-full rounded-full transition-all" style={{ width: `${(done / steps.length) * 100}%` }} />
       </div>
-      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="grid gap-3 sm:grid-cols-2">
         {steps.map((s, i) => (
           <li key={s.key}>
             <Link

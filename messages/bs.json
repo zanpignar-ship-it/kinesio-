@@ -265,7 +265,22 @@
           "hint": "Proizvodi, količine i parcele – zatim podnošenje."
         }
       }
-    }
+    },
+    "overview": "Pregled",
+    "tiles": {
+      "valid": "Važeće parcele",
+      "review": "Za provjeru",
+      "warnings": "s upozorenjem",
+      "errors": "Greške: {count}",
+      "deadline": "Rok EUDR",
+      "days": "dana",
+      "month": "Pošiljke ovaj mjesec"
+    },
+    "monthChart": {
+      "title": "Pošiljke po mjesecima",
+      "hint": "Zadnjih 6 mjeseci"
+    },
+    "mapLabel": "Mapa parcela"
   },
   "plots": {
     "title": "Parcele",

@@ -208,3 +208,23 @@
     padding-left: 7rem;
   }
 }
+
+/* Full-bleed map stage (large screens): the map fills the window, panels float above it. */
+@media (min-width: 64rem) {
+  /* Map controls sit in the bottom-left corner, under the navigation rail, clear of the panels. */
+  .map-stage .map-ctl-base {
+    top: auto;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    z-index: 5;
+    flex-direction: column;
+  }
+  .map-stage .map-ctl-locate {
+    bottom: 7.25rem;
+    left: 1.25rem;
+    z-index: 5;
+  }
+  .map-stage .maplibregl-ctrl-top-right {
+    top: 5rem;
+  }
+}

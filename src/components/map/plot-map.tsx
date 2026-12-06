@@ -175,14 +175,14 @@ export function PlotMap({ plots, draft, onAdd, onMove, onPlotClick, className }:
   return (
     <div className={cn('relative overflow-hidden rounded-2xl border', className)}>
       <div ref={container} data-testid="plot-map" aria-label={t('label')} className="h-full min-h-72 w-full" />
-      <div className="glass glass-map absolute top-3 left-3 flex gap-1 rounded-2xl p-1">
+      <div className="map-ctl-base glass glass-map absolute top-3 left-3 flex gap-1 rounded-2xl p-1">
         {(['satellite', 'streets'] as const).map((b) => (
           <Button key={b} type="button" size="sm" variant={base === b ? 'highlight' : 'ghost'} onClick={() => switchBase(b)} className={cn('h-11 rounded-xl sm:h-9', base === b ? '' : 'text-white')}>
             {t(b)}
           </Button>
         ))}
       </div>
-      <div className="absolute bottom-8 left-3 flex flex-col items-start gap-1">
+      <div className="map-ctl-locate absolute bottom-8 left-3 flex flex-col items-start gap-1">
         <Button type="button" size="sm" variant="ghost" onClick={locate} className="glass glass-map h-11 rounded-2xl px-3 text-white sm:h-9">
           {t('locate')}
         </Button>

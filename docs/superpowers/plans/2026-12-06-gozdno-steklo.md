@@ -44,7 +44,7 @@
 - [ ] Sweep light-only colour utilities without `dark:` counterpart (`grep -rn "bg-\(emerald\|amber\|red\|sky\)-\(50\|100\)" src | grep -v dark:`) and add dark variants.
 - [ ] Run the full check list; fix a11y contrast findings; screenshot dashboard, shipment, settings at 1440 and 390.
 
-### Task 2: Dashboard
+### Task 2 (done): Dashboard
 
 **Files:** Modify `src/app/[locale]/app/page.tsx`; create `src/components/app/map-stage.tsx`, `src/components/app/month-bars.tsx`, `src/lib/dashboard/monthly.ts` (+ `monthly.test.ts`); messages.
 
