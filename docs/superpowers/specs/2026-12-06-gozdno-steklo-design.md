@@ -1,14 +1,14 @@
 # IZVOR – nova smer videza: »gozdno steklo«
 
-Datum: 6. 12. 2026. Stanje: čaka na potrditev lastnika.
+Datum: 6. 12. 2026. Stanje: smer potrdil lastnik (»A povsod«).
 
 ## Namen in zakaj
 
 Lastnik želi, da je IZVOR grafično lep, enostaven in »vreden svojega denarja«. Kot vzor je pokazal nadzorno ploščo, kjer je satelitski posnetek glavni junak, podatki pa lebdijo nad njim na temno zelenem steklu z rumenim poudarkom. Parcele v gozdu so srce IZVOR-ja, zato zemljevid postane glavni vizualni element programa.
 
-Izbrana smer (potrjena ob osnutkih): **zemljevid in temno steklo tam, kjer je zemljevid vsebina; svetli, mirni zasloni tam, kjer se bere in vpisuje; rumeni poudarek povsod.**
+Izbrana smer (lastnik, 6. 12. 2026: »A povsod«): **vsa aplikacija je temna; zemljevid čez cel zaslon, kjer je vsebina; vse plošče so temno zeleno steklo; meni je stolpec ikon; rumeni poudarek povsod.**
 
-Osnutki: `docs/design/dash-b.jpg` (nadzorna plošča), `docs/design/plot-a.jpg` (parcela), `docs/design/ship-b.jpg` (pošiljka). Osnutki določajo značaj, ne točnih mer.
+Osnutki: `docs/design/dash-a.jpg` (nadzorna plošča), `docs/design/plot-a.jpg` (parcela), `docs/design/ship-a.jpg` (pošiljka). Osnutki določajo značaj, ne točnih mer.
 
 ## Cilji
 
@@ -18,8 +18,8 @@ Osnutki: `docs/design/dash-b.jpg` (nadzorna plošča), `docs/design/plot-a.jpg` 
 
 ## Kaj ni cilj
 
-- Novi podatki ali poročila, ki jih danes ni (grafi, sparkline in oznake rasti »↑ 5 ta mesec« iz osnutkov se ne gradijo).
-- Prenova temnega načina (`.dark` žetoni ostanejo delujoči, ne lepšamo jih).
+- Novi podatki ali poročila, ki jih danes ni (razen grafa »Pošiljke po mesecih« iz obstoječih podatkov).
+- Svetli način: aplikacija je po prenovi samo temna.
 - Sprememba besedil, poteka dela ali navigacijske strukture.
 
 ## Kaj bi bil neuspeh, tudi če tehnično deluje
@@ -37,57 +37,57 @@ Osnutki: `docs/design/dash-b.jpg` (nadzorna plošča), `docs/design/plot-a.jpg` 
 
 ## Pristopi
 
-1. **A – vse temno, zemljevid čez cel zaslon povsod.** Najbolj »vau«, a pri obrazcih, seznamih in pošiljki je zemljevid le okras, branje je napornejše, ikone brez napisov so manj jasne.
-2. **B – steklo samo na nadzorni plošči, drugo svetlo.** Varno, a stran parcele izgubi najmočnejši učinek.
-3. **Izbrano: B + zaslon parcele iz A.** Zemljevid čez vse povsod, kjer je vsebina (nadzorna plošča, parcela, seznam parcel na zemljevidu, risanje, predogled uvoza), delovni zasloni svetli. Lastnik je to potrdil ob osnutkih.
+1. **Izbrano: A – vse temno, steklo povsod.** Najbolj prepoznavno in najbližje vzoru. Cena: več dela, obrazci in seznami na temnem zahtevajo skrbno berljivost, ikone brez napisov so manj jasne (rešeno z namigi, glej spodaj).
+2. **B – steklo samo na nadzorni plošči in parcelah, drugo svetlo.** Priporočilo izvajalca zaradi berljivosti; lastnik se je po ogledu osnutkov odločil za A povsod.
+3. **Samo dodelava današnjega svetlega videza.** Zavrnjeno: ni dovolj prepoznavno.
 
 ## Zasnova
 
 ### Žetoni in gradniki
 
-- Nov žeton `--highlight` (rumena, približno `#f2cf3c`) in `--highlight-foreground` (temno rjavo-zelena, približno `#2a2405`), v Tailwind kot `bg-highlight` / `text-highlight-foreground`.
-- Gumb: nova različica `highlight` (rumena). Pravilo: **največ en rumen gumb na zaslon** – glavno dejanje (npr. »Nova pošiljka«, »Oddaj izjavo v TRACES«, »Shrani parcele«). Dosedanja zelena `default` ostane za druga potrditvena dejanja.
-- Rumena pomeni samo »izbrano« ali »glavno dejanje«. Opozorila ostanejo jantarna z ikono in besedilom kot danes; rumena se nikoli ne uporabi za stanje.
-- Razred `.glass`: temno zelen prosojen preliv (neprosojnost najmanj 0,72), zamegljeno ozadje, tanek svetel rob, polmer 24 px, belo besedilo. Uporablja se **samo nad zemljevidom**.
-- `.glass-tile`: notranja ploščica na steklu (rahlo svetlejša).
-- Oznaka parcele na zemljevidu (pill): temno steklo; izbrana je rumena. Izbran poligon: rumen rob in polnilo; ostali: bel črtkan rob. Barve stanja (veljavna/opozorilo/napaka) ostanejo vidne v seznamu in na značkah; na preglednem zemljevidu ostane obstoječe barvanje po stanju, rumena je le za izbrano parcelo.
-- Stranska vrstica ostane z napisi; aktivna postavka dobi rumeno črto na levi.
-- Polmeri kartic na svetlih zaslonih 20 px, sicer svetli zasloni ostanejo kot danes.
+- Aplikacija (`.app-shell`) vedno uporablja temne žetone (razred `dark`), preglašene na gozdno paleto: ozadje zelo temno zeleno, besedilo skoraj belo, robovi bela 10–14 %.
+- Nov žeton `--highlight` (rumena, približno `#f2cf3c`) in `--highlight-foreground` (približno `#2a2405`).
+- Gumb: nova različica `highlight` (rumena). **Največ en rumen gumb na zaslon** – glavno dejanje: »Nova pošiljka«, »Oddaj v TRACES«, »Shrani« pri risanju in uvozu parcel, »Uredi« na strani parcele. Drugi gumbi so stekleni (obroba) ali svetlo zeleni.
+- Rumena pomeni samo »izbrano« ali »glavno dejanje«. Opozorila ostanejo jantarno-oranžna z ikono in besedilom; rumena se nikoli ne uporabi za stanje.
+- **Steklo** (`.glass`): temno zelen prosojen preliv, zamegljeno ozadje, tanek svetel rob, polmer 24 px. Nad živim zemljevidom neprosojnost najmanj 0,72; **delovne plošče** (obrazci, seznami, koraki) najmanj 0,88, da je besedilo mirno berljivo. Vse obstoječe kartice v aplikaciji (`.app-surface .rounded-xl.border` …) postanejo steklo – brez urejanja vsake strani posebej.
+- **Ozadje zaslonov brez zemljevida**: temno zelen preliv z nežnim vzorcem plastnic (SVG), ne satelitska fotografija. (Statična satelitska slika kot ozadje – TODO: preveri pogoje uporabe Esri World Imagery; živi zemljevid z navedbo vira je v redu kot danes.)
+- Vnosna polja: temna (bela 6–8 %), svetel rob, belo besedilo, rumen obroč ob fokusu.
+- **Meni**: lebdeč steklen stolpec ikon levo (namizje), aktivna ikona rumena. Vsaka ikona ima dostopno ime in namig z imenom ob prehodu z miško (imena povezav za teste ostanejo). Logotip, iskalno polje ni del te prenove (iskanja danes ni). Preklop organizacije in odjava: v stolpcu spodaj kot ikona z menijem. Telefon: spodnja vrstica z ikonami in kratkimi napisi.
+- Poligoni: na strani ene parcele rumen rob in polnilo ter rumena oznaka z imenom; na preglednih zemljevidih ostanejo barve po stanju.
 
 ### Zasloni
 
-1. **Nadzorna plošča** (`app/page.tsx`): pod naslovom velik zemljevid organizacijskih parcel (višina približno 440 px, zaobljen 26 px). Čez desno stran steklena plošča »Pregled« s štirimi ploščicami: veljavne parcele, za pregled (opozorila + napake), rok EUDR (dni, rumeno; nadomesti današnji temni pas z rokom), pošiljke v tekočem mesecu. Levo spodaj steklen trak »N parcel · X ha · Odpri zemljevid« (povezava na `/app/plots`). Spodaj svetle kartice kot danes (za urediti, dokumenti, ki potečejo, zadnje pošiljke). `data-testid="plot-counts"` in povezave na filtrirane sezname ostanejo (ploščice so povezave). Vodič za začetek in kartica z vzorčnimi podatki ostaneta nad zemljevidom oziroma namesto njega: **brez parcel se zemljevid ne prikaže**, prikaže se vodič.
-2. **Parcela** (`plots/[id]`): zemljevid zapolni celoten prostor vsebine; desno steklena plošča (ime, stanje, dejstva, dokumenti, uporaba v pošiljkah, gumbi »Uredi« rumen, »GeoJSON«). Težave parcele (opozorila/napake) so v plošči takoj pod naslovom.
-3. **Seznam parcel** (`plots`): pogled zemljevida dobi enak okvir in steklene kontrole; seznam ostane svetel.
-4. **Risanje in uvoz parcel**: steklene kontrole na zemljevidu (Satelit/Zemljevid/Kje sem), rumen glavni gumb; obrazci ostanejo svetli.
-5. **Pošiljka** (`shipments/[id]`): svetla; trenutni korak ima rumen krog; v stranskem stolpcu majhen zemljevid parcel pošiljke s steklenim trakom »N parcel · X ha«.
-6. **Javna prva stran in prijava**: v junaku prave barve in steklo; ilustrativni predogled dobi satelitsko ozadje (statična slika v `public/`, vir Esri World Imagery – TODO: preveri pogoje uporabe statične slike za trženje; do potrditve se uporabi obstoječa risana ilustracija v novih barvah).
+1. **Nadzorna plošča**: zemljevid organizacijskih parcel čez cel zaslon. Desno stolpec steklenih plošč: »Pregled« (4 ploščice: veljavne parcele, za pregled z značko napak, rok EUDR v dneh rumeno, pošiljke v tekočem mesecu), »Za urediti«, »Zadnje pošiljke«. Levo spodaj plošča »Pošiljke po mesecih« (tanki stolpci, zadnjih 6 mesecev, iz obstoječih pošiljk; tekoči mesec rumen). Zgoraj desno »Nova parcela« in rumena »Nova pošiljka«. `data-testid` (`plot-counts`, `todo`, `recent-shipments`, `sample`, `setup-guide`) ostanejo. **Brez parcel z geometrijo**: namesto zemljevida ozadje s plastnicami, vodič za začetek in vzorčni podatki na steklu.
+2. **Parcela**: zemljevid čez cel zaslon, desno steklena plošča z vsem, kar je na strani danes (dejstva, težave, popravilo geometrije, arhiviranje/izbris, dokumenti, gumbi); plošča se po potrebi drsi. Brez geometrije: ista plošča na ozadju s plastnicami.
+3. **Seznam parcel, risanje, uvoz**: zemljevid čez cel zaslon oziroma velik okvir, seznam in obrazci na delovnem steklu, steklene kontrole na zemljevidu.
+4. **Pošiljka**: koraki na veliki delovni plošči, desno povzetek in majhen živi zemljevid parcel pošiljke; trenutni korak rumen.
+5. **Dokumenti, šifranti, nastavitve, pomoč, obrazci**: delovno steklo na ozadju s plastnicami.
+6. **Javne strani** (prva stran, prijava, pogoji, zasebnost): enaka temna paleta in steklo. **Portal dobavitelja in stran za kupca** dobita isto paleto v zadnjem koraku. PDF in izvozi se ne spreminjajo.
 
 ### Telefon
 
-Pod 1024 px steklo ne lebdi čez zemljevid: zemljevid je zgoraj (približno 45 % višine zaslona), vsebina plošče sledi spodaj na polnem temno zelenem ozadju. Navigacija ostane današnja.
+Besedilo nikoli ne lebdi čez sliko: zemljevid je zgoraj (približno 45 % višine), plošče sledijo spodaj na polnem temnem ozadju. Spodnja vrstica z ikonami.
 
 ### Hitrost
 
-Zemljevid na nadzorni plošči se naloži leno, po besedilu; ploščice se izrišejo na strežniku takoj. Uporabi se obstoječi `PlotsOverviewMap` (skupni `PlotMap`), brez nove različice zemljevida.
+Zemljevid na nadzorni plošči se naloži leno, po besedilu; plošče se izrišejo na strežniku takoj. Uporabi se obstoječi `PlotsOverviewMap` (skupni `PlotMap`), brez nove različice zemljevida.
 
-## Odločitve po pregledu (odločil izvajalec, ne lastnik)
+## Odločitve izvajalca (ne lastnika)
 
-- **Zemljevid na nadzorni plošči** je obstoječi pregledni zemljevid z barvami po stanju; klik na parcelo vodi na njeno stran kot danes. Oznak (pill) in »izbrane« parcele tam ni – na osnutku so le ponazoritev. Rumen poligon in oznaka sta samo na strani ene parcele, kjer je prikazana le ta parcela (brez sosednjih).
-- **Brez parcel z geometrijo** nadzorna plošča ostane v današnji svetli postavitvi: temni pas z rokom in tri svetle ploščice s števili (`plot-counts`). Steklena plošča »Pregled« obstaja samo skupaj z zemljevidom.
-- **Ploščica »Za pregled«** kaže število opozoril in značko »N napak« iz obstoječih števcev. Ploščica pošiljk kaže samo število v tekočem mesecu.
-- **Rumen gumb** dobijo samo: »Nova pošiljka« (nadzorna plošča, seznam pošiljk), »Oddaj v TRACES«, »Shrani« pri risanju in uvozu parcel, »Uredi« na strani parcele. Vsi drugi gumbi ostanejo, kot so.
-- **Stran parcele**: v stekleni plošči ostane vse, kar je na strani danes (vsa dejstva, težave, popravilo geometrije, arhiviranje/izbris, dokumenti); plošča se po potrebi drsi. Parcela brez geometrije ostane v današnji svetli postavitvi.
-- **Skupni zemljevid drugje** (izbirnik parcel v pošiljki, portal dobavitelja, javna stran za kupca): kontrole na zemljevidu dobijo stekleni videz povsod, ker so del istega gradnika; barve izbire in stanja se tam ne spreminjajo.
+- Namigi in dostopna imena pri ikonah menija; spodnja vrstica z napisi na telefonu.
+- Ozadje s plastnicami namesto zamegljene satelitske slike (licenca, hitrost).
+- Edini graf je »Pošiljke po mesecih«; črte trenda in oznake rasti iz osnutkov se ne gradijo.
+- Oznake z imeni parcel na zemljevidu nadzorne plošče se ne gradijo (na osnutku ponazoritev); klik na parcelo vodi na njeno stran kot danes.
+- Skupni zemljevid drugje (izbirnik parcel, portal, stran za kupca): steklene kontrole povsod; barve izbire in stanja se ne spreminjajo.
 
 ## Vrstni red dela (vsak korak posebej objavljen)
 
-1. Žetoni, gumb `highlight`, `.glass`, stranska vrstica.
+1. Osnova: temni žetoni, steklo za vse kartice, ozadje, gumb `highlight`, polja, meni z ikonami.
 2. Nadzorna plošča.
 3. Stran parcele.
 4. Seznam parcel, risanje, uvoz.
-5. Pošiljka (zemljevid v stolpcu, rumen korak).
-6. Prva stran in prijava.
+5. Pošiljka in preostali delovni zasloni (pregled berljivosti).
+6. Javne strani, portal dobavitelja, stran za kupca.
 
 ## Prepuščeno graditelju
 
