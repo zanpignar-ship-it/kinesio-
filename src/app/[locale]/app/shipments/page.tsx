@@ -29,7 +29,7 @@ export default async function ShipmentsPage({ params }: { params: Promise<{ loca
               </a>
             </Button>
           ) : null}
-          <Button asChild>
+          <Button asChild variant="highlight">
             <Link href="/app/shipments/new">
               <Plus aria-hidden />
               {t('new')}

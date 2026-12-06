@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import { AlertTriangle, ArrowLeft, CheckCircle2, Download, MapPinned, Package, Pencil, XCircle } from 'lucide-react';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
+import type * as GeoJSON from 'geojson';
+import { PlotMapClient } from '@/components/map/map-client';
 import { Step } from '@/components/shipments/step';
 import { CopyButton } from '@/components/shipments/copy-button';
 import { ShipmentStatusBadge } from '@/components/shipments/shipment-status-badge';
@@ -68,11 +70,11 @@ export default async function ShipmentPage({ params }: { params: Promise<{ local
       <dl className="divide-y rounded-xl border">
         {fields.map((f, n) => (
           <div key={`${f.key}-${n}`} className="flex flex-wrap items-center gap-x-4 px-4 py-2">
-            <dt className="text-muted-foreground w-56 text-sm">
+            <dt className="text-muted-foreground w-full text-sm sm:w-56">
               {t(`dds.${f.key as 'activity'}`)}
               {f.item ? ` · ${t('dds.item', { n: f.item })}` : ''}
             </dt>
-            <dd className="flex-1 font-medium break-all" data-testid={`dds-${f.key}`}>
+            <dd className="min-w-0 flex-1 font-medium [overflow-wrap:anywhere]" data-testid={`dds-${f.key}`}>
               {value(f.key, f.value)}
             </dd>
             <CopyButton value={value(f.key, f.value)} />
@@ -81,6 +83,16 @@ export default async function ShipmentPage({ params }: { params: Promise<{ local
       </dl>
     </section>
   );
+  const buyerDone = (shares ?? []).some((x) => !x.revoked_at);
+  const stepDone = [data.readiness.ready, ...(submit ? [riskDone] : []), data.status === 'submitted', buyerDone];
+  const currentStep = stepDone.indexOf(false) + 1;
+  const plotFeatures: GeoJSON.FeatureCollection = {
+    type: 'FeatureCollection',
+    features: data.plots.flatMap((p) =>
+      p.geometry ? [{ type: 'Feature' as const, id: p.id, geometry: p.geometry, properties: { id: p.id, label: p.label, validation_status: p.status, selected: true } }] : [],
+    ),
+  };
+  const totalHa = data.plots.reduce((sum, p) => sum + (p.areaHa ?? 0), 0);
   let n = 0;
   return (
     <div className="flex flex-col gap-8">
@@ -116,7 +128,7 @@ export default async function ShipmentPage({ params }: { params: Promise<{ local
 
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <ol className="flex min-w-0 flex-col">
-          <Step n={++n} title={t('steps.check')} hint={t('steps.checkHint')} done={data.readiness.ready}>
+          <Step n={++n} title={t('steps.check')} hint={t('steps.checkHint')} done={data.readiness.ready} current={currentStep === n}>
             {data.readiness.issues.length === 0 ? (
               <p data-testid="checklist-ok" className="flex items-center gap-2 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
                 <CheckCircle2 className="size-4 shrink-0" aria-hidden />
@@ -142,7 +154,7 @@ export default async function ShipmentPage({ params }: { params: Promise<{ local
           </Step>
 
           {submit ? (
-            <Step n={++n} title={t('steps.risk')} hint={t('steps.riskHint')} done={riskDone}>
+            <Step n={++n} title={t('steps.risk')} hint={t('steps.riskHint')} done={riskDone} current={currentStep === n}>
               <RiskForm
                 shipmentId={sh.id}
                 level={data.riskLevel}
@@ -155,7 +167,7 @@ export default async function ShipmentPage({ params }: { params: Promise<{ local
             </Step>
           ) : null}
 
-          <Step n={++n} title={t('steps.submit')} hint={t(submit ? 'steps.submitHint' : 'steps.referenceHint')} done={data.status === 'submitted'}>
+          <Step n={++n} title={t('steps.submit')} hint={t(submit ? 'steps.submitHint' : 'steps.referenceHint')} done={data.status === 'submitted'} current={currentStep === n}>
             {submit ? (
               <TracesPanel
                 shipmentId={sh.id}
@@ -177,12 +189,20 @@ export default async function ShipmentPage({ params }: { params: Promise<{ local
             <StatusActions id={sh.id} status={data.status} ready={data.readiness.ready} ddsReference={sh.dds_reference_no} ddsVerification={sh.dds_verification_no} />
           </Step>
 
-          <Step n={++n} title={t('steps.buyer')} hint={t('steps.buyerHint')} done={(shares ?? []).some((x) => !x.revoked_at)} last>
+          <Step n={++n} title={t('steps.buyer')} hint={t('steps.buyerHint')} done={buyerDone} current={currentStep === n} last>
             <SharePanel shipmentId={sh.id} shares={shares ?? []} />
           </Step>
         </ol>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-6">
+          {plotFeatures.features.length ? (
+            <div className="relative overflow-hidden rounded-3xl border" data-testid="shipment-map">
+              <PlotMapClient compact className="h-56 rounded-none border-0" plots={plotFeatures} />
+              <p className="glass glass-map pointer-events-none absolute inset-x-3 top-3 rounded-full px-4 py-2 text-center text-sm font-medium">
+                {t('plotsSummary', { count: plotFeatures.features.length, area: fmtNum(totalHa) })}
+              </p>
+            </div>
+          ) : null}
           <div className="flex flex-col gap-3 rounded-xl border p-5">
             <h2 className="font-semibold">{t('summary')}</h2>
             <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-sm">

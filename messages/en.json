@@ -673,7 +673,8 @@
       "referenceHint": "Enter the reference numbers of the statement you rely on.",
       "buyer": "Buyer package",
       "buyerHint": "Send the buyer a link or PDF with the DDS numbers."
-    }
+    },
+    "plotsSummary": "{count, plural, one {# plot} other {# plots}} · {area} ha"
   },
   "share": {
     "title": "Buyer package",

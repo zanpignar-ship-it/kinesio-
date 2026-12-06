@@ -52,7 +52,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
         <nav aria-label={t('title')} className="-mx-4 flex gap-1 overflow-x-auto px-4 lg:sticky lg:top-6 lg:mx-0 lg:flex-col lg:px-0">
           {sections.map(({ id, label, icon: Icon }) => (
             <a key={id} href={`#${id}`} className="text-muted-foreground hover:bg-card hover:text-foreground flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors">
-              <Icon className="size-4" aria-hidden />
+              <Icon className="size-4 shrink-0" aria-hidden />
               {label}
             </a>
           ))}

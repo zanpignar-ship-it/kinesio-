@@ -676,7 +676,8 @@
       "referenceHint": "Upišite referentne brojeve izjave na koju se pozivate.",
       "buyer": "Paket za kupca",
       "buyerHint": "Pošaljite kupcu poveznicu ili PDF s brojevima DDS."
-    }
+    },
+    "plotsSummary": "{count, plural, one {# čestica} few {# čestice} other {# čestica}} · {area} ha"
   },
   "share": {
     "title": "Paket za kupca",

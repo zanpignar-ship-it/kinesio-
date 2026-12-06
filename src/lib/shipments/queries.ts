@@ -134,6 +134,8 @@ export async function getShipment(organizationId: string, id: string, locale: st
     label: sp.plot?.label ?? '',
     status: sp.plot?.validation_status ?? ('error' as const),
     hasGeometry: Boolean(sp.geom_snapshot),
+    geometry: geometryFromDb(sp.geom_snapshot),
+    areaHa: sp.plot?.area_ha == null ? null : Number(sp.plot.area_ha),
     documentCount: docsByPlot.get(sp.plot_id)?.count ?? 0,
     expiredDocuments: docsByPlot.get(sp.plot_id)?.expired ?? 0,
     hasHarvestDate: Boolean(sp.plot?.harvest_from || sp.plot?.harvest_to),

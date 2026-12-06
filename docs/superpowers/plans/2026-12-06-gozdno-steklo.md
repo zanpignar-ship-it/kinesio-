@@ -72,7 +72,7 @@
 - [ ] List map view in a large rounded frame; draw page uses `MapStage` with the form as panel; save buttons = highlight.
 - [ ] Full check list (`draw.spec.ts`, `import.spec.ts`, `bulk.spec.ts`, `plot-picker.spec.ts`).
 
-### Task 5: Shipment and remaining work screens
+### Task 5: Shipment and remaining work screens (done)
 
 **Files:** Modify `src/components/shipments/step.tsx`, `src/app/[locale]/app/shipments/[id]/page.tsx`, TRACES panel submit button; visual pass over documents, master data, settings, help.
 

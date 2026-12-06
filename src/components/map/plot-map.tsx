@@ -21,6 +21,8 @@ export type PlotMapProps = {
   onMove?: (index: number, position: GeoJSON.Position) => void;
   onPlotClick?: (id: string) => void;
   className?: string;
+  /** Small preview: no locate button, no minimum height. */
+  compact?: boolean;
   /** The map is a full-window stage with panels floating on the right: keep the plots clear of them. */
   stage?: boolean;
 };
@@ -53,7 +55,7 @@ function boundsOf(fc: GeoJSON.FeatureCollection | undefined): LngLatBoundsLike |
   ];
 }
 
-export function PlotMap({ plots, draft, onAdd, onMove, onPlotClick, className, stage }: PlotMapProps) {
+export function PlotMap({ plots, draft, onAdd, onMove, onPlotClick, className, stage, compact }: PlotMapProps) {
   const t = useTranslations('map');
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
@@ -73,13 +75,17 @@ export function PlotMap({ plots, draft, onAdd, onMove, onPlotClick, className, s
   // Create the map once.
   useEffect(() => {
     if (!container.current) return;
-    const initial = boundsOf(plots) ?? (draft && draft.vertices.length ? boundsOf({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'MultiPoint', coordinates: draft.vertices } }] }) : null);
+    const initial =
+      boundsOf(plots) ??
+      (draft && draft.vertices.length
+        ? boundsOf({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'MultiPoint', coordinates: draft.vertices } }] })
+        : null);
     const map = new maplibregl.Map({
       container: container.current,
       style: basemapStyle('satellite'),
       bounds: initial ?? DEFAULT_BOUNDS,
       fitBoundsOptions: {
-        padding: stage && window.matchMedia('(min-width: 64rem)').matches ? { top: 150, bottom: 70, left: 130, right: Math.min(520, window.innerWidth / 2) } : 40,
+        padding: stage && window.matchMedia('(min-width: 64rem)').matches ? { top: 150, bottom: 70, left: 130, right: Math.min(520, window.innerWidth / 2) } : compact ? { top: 64, bottom: 36, left: 28, right: 28 } : 40,
         maxZoom: 17,
       },
       attributionControl: { compact: true },
@@ -96,13 +102,37 @@ export function PlotMap({ plots, draft, onAdd, onMove, onPlotClick, className, s
         const color = ['match', ['get', 'validation_status'], 'valid', STATUS_COLORS.valid, 'warning', STATUS_COLORS.warning, STATUS_COLORS.error] as unknown as string;
         const selected = ['==', ['get', 'selected'], true];
         const pick = <T,>(yes: T, no: T) => ['case', selected, yes, no] as unknown as T;
-        map.addLayer({ id: 'plots-fill', type: 'fill', source: 'plots', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': pick(SELECTED_COLOR, color), 'fill-opacity': pick(0.3, 0.25) } });
-        map.addLayer({ id: 'plots-line', type: 'line', source: 'plots', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'line-color': pick(SELECTED_COLOR, color), 'line-width': pick(4, 2) } });
-        map.addLayer({ id: 'plots-point', type: 'circle', source: 'plots', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-color': color, 'circle-radius': pick(9, 7), 'circle-stroke-color': pick(SELECTED_COLOR, '#fff'), 'circle-stroke-width': pick(4, 2) } });
+        map.addLayer({
+          id: 'plots-fill',
+          type: 'fill',
+          source: 'plots',
+          filter: ['==', ['geometry-type'], 'Polygon'],
+          paint: { 'fill-color': pick(SELECTED_COLOR, color), 'fill-opacity': pick(0.3, 0.25) },
+        });
+        map.addLayer({
+          id: 'plots-line',
+          type: 'line',
+          source: 'plots',
+          filter: ['==', ['geometry-type'], 'Polygon'],
+          paint: { 'line-color': pick(SELECTED_COLOR, color), 'line-width': pick(4, 2) },
+        });
+        map.addLayer({
+          id: 'plots-point',
+          type: 'circle',
+          source: 'plots',
+          filter: ['==', ['geometry-type'], 'Point'],
+          paint: { 'circle-color': color, 'circle-radius': pick(9, 7), 'circle-stroke-color': pick(SELECTED_COLOR, '#fff'), 'circle-stroke-width': pick(4, 2) },
+        });
       }
       if (!map.getSource('draft')) {
         map.addSource('draft', { type: 'geojson', data: draftFeatures(data.current.draft) });
-        map.addLayer({ id: 'draft-fill', type: 'fill', source: 'draft', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': '#facc15', 'fill-opacity': 0.3 } });
+        map.addLayer({
+          id: 'draft-fill',
+          type: 'fill',
+          source: 'draft',
+          filter: ['==', ['geometry-type'], 'Polygon'],
+          paint: { 'fill-color': '#facc15', 'fill-opacity': 0.3 },
+        });
         map.addLayer({ id: 'draft-line', type: 'line', source: 'draft', paint: { 'line-color': '#facc15', 'line-width': 3 } });
       }
     };
@@ -123,7 +153,6 @@ export function PlotMap({ plots, draft, onAdd, onMove, onPlotClick, className, s
     map.on('idle', () => {
       const n = map.getLayer('draft-fill') ? map.queryRenderedFeatures({ layers: ['draft-fill'] }).length : 0;
       container.current?.setAttribute('data-draft-rendered', String(n));
-
     });
     map.on('click', (e: MapMouseEvent) => {
       const hit = map.getLayer('plots-fill') ? map.queryRenderedFeatures(e.point, { layers: ['plots-fill', 'plots-point'] }) : [];
@@ -180,20 +209,29 @@ export function PlotMap({ plots, draft, onAdd, onMove, onPlotClick, className, s
 
   return (
     <div className={cn('relative overflow-hidden rounded-2xl border', className)}>
-      <div ref={container} data-testid="plot-map" aria-label={t('label')} className="h-full min-h-72 w-full" />
-      <div className="map-ctl-base glass glass-map absolute top-3 left-3 flex gap-1 rounded-2xl p-1">
+      <div ref={container} data-testid="plot-map" aria-label={t('label')} className={cn('h-full w-full', compact ? '' : 'min-h-72')} />
+      <div className={cn('map-ctl-base glass glass-map absolute top-3 left-3 flex gap-1 rounded-2xl p-1', compact ? 'hidden' : '')}>
         {(['satellite', 'streets'] as const).map((b) => (
-          <Button key={b} type="button" size="sm" variant={base === b ? 'highlight' : 'ghost'} onClick={() => switchBase(b)} className={cn('h-11 rounded-xl sm:h-9', base === b ? '' : 'text-white')}>
+          <Button
+            key={b}
+            type="button"
+            size="sm"
+            variant={base === b ? 'highlight' : 'ghost'}
+            onClick={() => switchBase(b)}
+            className={cn('h-11 rounded-xl sm:h-9', base === b ? '' : 'text-white')}
+          >
             {t(b)}
           </Button>
         ))}
       </div>
-      <div className="map-ctl-locate absolute bottom-8 left-3 flex flex-col items-start gap-1">
-        <Button type="button" size="sm" variant="ghost" onClick={locate} className="glass glass-map h-11 rounded-2xl px-3 text-white sm:h-9">
-          {t('locate')}
-        </Button>
-        {locateError ? <span className="rounded-lg bg-[oklch(0.2_0.04_25)] px-2 py-1 text-xs text-red-200">{t('locateError')}</span> : null}
-      </div>
+      {compact ? null : (
+        <div className="map-ctl-locate absolute bottom-8 left-3 flex flex-col items-start gap-1">
+          <Button type="button" size="sm" variant="ghost" onClick={locate} className="glass glass-map h-11 rounded-2xl px-3 text-white sm:h-9">
+            {t('locate')}
+          </Button>
+          {locateError ? <span className="rounded-lg bg-[oklch(0.2_0.04_25)] px-2 py-1 text-xs text-red-200">{t('locateError')}</span> : null}
+        </div>
+      )}
     </div>
   );
 }

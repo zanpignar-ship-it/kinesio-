@@ -673,7 +673,8 @@
       "referenceHint": "Vpišite referenčni številki izjave, na katero se sklicujete.",
       "buyer": "Paket za kupca",
       "buyerHint": "Pošljite kupcu povezavo ali PDF s številkama DDS."
-    }
+    },
+    "plotsSummary": "{count, plural, one {# parcela} two {# parceli} few {# parcele} other {# parcel}} · {area} ha"
   },
   "share": {
     "title": "Paket za kupca",

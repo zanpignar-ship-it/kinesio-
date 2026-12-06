@@ -83,7 +83,7 @@ export function TracesPanel({ shipmentId, isOwner, configured, status, ready, tr
             <input type="checkbox" name="confidential" className="mt-0.5 size-5" />
             {t('confidential')}
           </label>
-          <Button type="submit" className="self-start" disabled={submitting}>
+          <Button type="submit" variant="highlight" className="self-start" disabled={submitting}>
             {configured.environment === 'acceptance' ? t('submitTest') : t('submit')}
           </Button>
         </form>
