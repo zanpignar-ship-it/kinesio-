@@ -1,0 +1,50 @@
+# IZVOR – podatki za objavo »Prvi vpogled v Izvor«
+
+Stanje: 6. 12. 2026. Posnetki so iz razvojne različice z izmišljenimi demo podatki (podjetje »Žaga Smrečje d.o.o.«, dobavitelji, kupci, parcele in količine niso resnični).
+
+## Barve (HEX)
+
+| Vloga | HEX | Opomba |
+| --- | --- | --- |
+| Ozadje | `#07180F` | temno gozdno zelena; plošče (»steklo«) `#0F2A1B` |
+| Glavna (mint) | `#A4E6BB` | običajni gumbi, povezave; besedilo na njej `#031B10` |
+| Poudarna (rumena) | `#F2CF3B` | izbrano in glavno dejanje; besedilo na njej `#271F00` |
+| Besedilo | `#EDF4EE` | manj poudarjeno besedilo `#B1C4B4` |
+| Logotip – temno zelena | `#14532D` | |
+| Logotip – svetlo zelena | `#D1FAE5` | bela v znaku `#ECFDF5` |
+
+## Pisava
+
+- Naslovi: **Inter**, krepko (700), rahlo zožen razmik med črkami.
+- Besedilo: **Inter**, navadno (400) in srednje (500).
+- Inter je prosto dostopna (Google Fonts, licenca OFL).
+
+## Logotip
+
+- `izvor-logo-temno-ozadje.png/.svg` – za temno ozadje (svetel znak, svetel napis).
+- `izvor-logo-svetlo-ozadje.png/.svg` – za svetlo ozadje (temen znak, temen napis).
+- `izvor-znak.png/.svg`, `izvor-znak-svetel.png/.svg` – samo znak (kvadrat).
+- PNG: prozorno ozadje, 2500 × 640 px (znak 2048 × 2048 px).
+- SVG: napis je besedilo v pisavi Inter (ni pretvorjen v krivulje); kjer Inter ni nameščen, uporabite PNG.
+
+## Funkcije, ki jih IZVOR že ima (preverjeno s testi)
+
+1. Parcele na satelitski karti: risanje na telefonu ali računalniku in uvoz datotek (GeoJSON, KML, Shapefile, CSV, Excel).
+2. Samodejno preverjanje geolokacije (6 decimalk, poligon nad 4 ha, samopresečišča, država, podvojene parcele).
+3. Dokumenti (dovoljenja za posek, odločbe, dobavnice, certifikati), povezani s parcelami, z opozorilom pred iztekom.
+4. Pošiljka v korakih: kontrolni seznam, ocena tveganja, podatki za izjavo o skrbnem pregledu (DDS) in GeoJSON za TRACES.
+5. Paket za kupca (povezava ali PDF s QR kodo) in arhiv za inšpekcijo.
+
+Pozor – neposredna oddaja v TRACES: vmesnik je vgrajen, vendar še ni potrjen z resničnim računom v testnem okolju EU. V oglasu zato raje »pripravi izjavo za TRACES« kot »odda v TRACES«, dokler testna oddaja ni potrjena.
+
+## Komu je namenjen
+
+- Žage in predelovalci lesa, izvozniki, uvozniki in trgovci z lesom (hlodovina, žagan les in drugi lesni izdelki po tarifnih oznakah EUDR).
+- Jeziki vmesnika: slovenščina, hrvaščina, srbščina (latinica), bosanščina, angleščina.
+- Države sedeža podjetja v aplikaciji: glej seznam v nastavitvah (Slovenija, Hrvaška, Srbija, Bosna in Hercegovina ter druge).
+
+## Odprto – odloči lastnik
+
+- **Naslov strani za zgodnjo prijavo: še ne obstaja.** Lastna domena (npr. izvor.si) in posebna stran za zgodnjo prijavo še nista postavljeni; obstaja le obrazec za registracijo na razvojnem predogledu, ki ni primeren za oglas.
+- **Kaj dobijo zgodnji prijavljeni: ni določeno.** Cenik in ugodnosti še niso sprejeti.
+- Roki EUDR v oglasu: velika in srednja podjetja 30. 12. 2026, mikro in mala 30. 6. 2027 (TODO: preveri pred objavo).
