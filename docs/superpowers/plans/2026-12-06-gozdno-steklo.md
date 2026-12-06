@@ -64,7 +64,7 @@
 - [ ] No geometry → panel on backdrop.
 - [ ] Full check list (`plots.spec.ts`, `repair.spec.ts`, `documents.spec.ts`).
 
-### Task 4: Plots list, draw, import
+### Task 4: Plots list, draw, import (done)
 
 **Files:** Modify `src/app/[locale]/app/plots/page.tsx`, `src/components/map/draw-plot.tsx`, `src/components/plots/import-wizard.tsx`, map control styles in `plot-map.tsx`.
 

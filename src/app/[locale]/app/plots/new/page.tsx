@@ -19,8 +19,7 @@ export default async function NewPlotPage({ params }: { params: Promise<{ locale
   const t = await getTranslations('draw');
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold tracking-tight">{t('newTitle')}</h1>
-      <DrawPlot initial={{ country: current.organization.country, draw: null }} others={(others ?? undefined) as unknown as GeoJSON.FeatureCollection | undefined} suppliers={suppliers} />
+      <DrawPlot title={t('newTitle')} initial={{ country: current.organization.country, draw: null }} others={(others ?? undefined) as unknown as GeoJSON.FeatureCollection | undefined} suppliers={suppliers} />
     </div>
   );
 }

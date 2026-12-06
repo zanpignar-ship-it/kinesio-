@@ -281,7 +281,7 @@ export function ImportWizard({ organizationId, defaultCountry, suppliers = [] }:
         ) : null}
 
         {parsed ? (
-          <Button size="lg" className="h-12 self-start" disabled={saving || needsCrs || rows.length === 0} onClick={save}>
+          <Button size="lg" variant="highlight" className="h-12 self-start" disabled={saving || needsCrs || rows.length === 0} onClick={save}>
             {saving ? <Loader2 className="animate-spin" aria-hidden /> : null}
             {saving ? t('saving') : t('save', { count: rows.length })}
           </Button>

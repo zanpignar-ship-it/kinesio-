@@ -91,7 +91,7 @@ export default async function PlotsPage({ params, searchParams }: Props) {
         ) : null}
       </nav>
 
-      {mapData.features.length > 0 ? <PlotsOverviewMap plots={mapData} className="h-[45vh] min-h-72" /> : null}
+      {mapData.features.length > 0 ? <PlotsOverviewMap plots={mapData} className="h-[52vh] min-h-80 rounded-3xl" /> : null}
 
       <form className="flex flex-wrap gap-2" action="" method="get">
         {filters.status ? <input type="hidden" name="status" value={filters.status} /> : null}

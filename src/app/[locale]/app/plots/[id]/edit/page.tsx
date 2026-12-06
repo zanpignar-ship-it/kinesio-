@@ -20,8 +20,8 @@ export default async function EditPlotPage({ params }: { params: Promise<{ local
   const suppliers = await supplierOptions(current.organization.id);
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold tracking-tight">{t('editTitle')}</h1>
       <DrawPlot
+        title={t('editTitle')}
         initial={{
           id: plot.id,
           label: plot.label,
