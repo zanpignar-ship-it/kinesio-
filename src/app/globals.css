@@ -228,3 +228,48 @@
     top: 5rem;
   }
 }
+
+/* Paper stays light: printing and "save as PDF" use the light palette and no decoration. */
+@media print {
+  .dark {
+    color-scheme: light;
+    --background: oklch(0.985 0.004 95);
+    --foreground: oklch(0.2 0.02 160);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.2 0.02 160);
+    --primary: oklch(0.44 0.1 156);
+    --primary-foreground: oklch(0.985 0.01 150);
+    --secondary: oklch(0.955 0.012 150);
+    --secondary-foreground: oklch(0.3 0.06 156);
+    --muted: oklch(0.962 0.006 95);
+    --muted-foreground: oklch(0.5 0.015 160);
+    --accent: oklch(0.95 0.025 150);
+    --accent-foreground: oklch(0.3 0.07 156);
+    --destructive: oklch(0.56 0.2 27);
+    --border: oklch(0.91 0.008 95);
+    --input: oklch(0.88 0.01 95);
+    --ring: oklch(0.6 0.1 156);
+    --sidebar: oklch(0.27 0.05 160);
+    --sidebar-foreground: oklch(0.93 0.02 150);
+    --sidebar-muted: oklch(0.75 0.03 150);
+    --sidebar-active: oklch(0.36 0.07 158);
+    --highlight: oklch(0.86 0.16 95);
+    --highlight-foreground: oklch(0.24 0.05 95);
+  }
+  .dark body {
+    background: #fff;
+  }
+  .glass,
+  .glass-tile,
+  .app-surface .rounded-xl.border,
+  .app-surface .rounded-lg.border {
+    background: #fff;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .site-footer,
+  .map-ctl-base,
+  .map-ctl-locate {
+    display: none;
+  }
+}

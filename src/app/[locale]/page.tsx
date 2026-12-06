@@ -200,15 +200,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </section>
 
         <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <div className="bg-primary text-primary-foreground relative flex flex-col items-start gap-5 overflow-hidden rounded-3xl p-8 sm:p-12">
+          <div className="glass relative flex flex-col items-start gap-5 overflow-hidden rounded-3xl p-8 sm:p-12">
             <div
               aria-hidden
               className="absolute inset-0"
-              style={{ background: 'radial-gradient(60% 100% at 100% 0%, oklch(0.6 0.12 150 / 0.6), transparent 70%)' }}
+              style={{ background: 'radial-gradient(60% 100% at 100% 0%, oklch(0.6 0.12 150 / 0.35), transparent 70%)' }}
             />
             <h2 className="relative text-3xl font-semibold tracking-tight">{t('ctaTitle')}</h2>
-            <p className="relative max-w-xl text-lg opacity-90">{t('ctaText')}</p>
-            <Button asChild size="lg" variant="secondary" className="relative h-12 px-7 text-base">
+            <p className="text-muted-foreground relative max-w-xl text-lg">{t('ctaText')}</p>
+            <Button asChild size="lg" variant="highlight" className="relative h-12 px-7 text-base">
               <Link href="/signup">
                 {t('cta')}
                 <ArrowRight aria-hidden />

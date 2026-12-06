@@ -1,6 +1,6 @@
 # IZVOR – kontrolni seznam pred zagonom v produkcijo
 
-Stanje: 6. 12. 2026. Vse funkcije MVP so narejene in pokrite s testi (enotski, baza, brskalnik). Prenovljen je celoten videz (stranska vrstica, nadzorna plošča z vodičem za začetek, pošiljka v korakih, uvoz parcel v korakih). Spodaj je, kar je še treba narediti, preden aplikacijo uporabljajo stranke.
+Stanje: 6. 12. 2026. Vse funkcije MVP so narejene in pokrite s testi (enotski, baza, brskalnik). Prenovljen je celoten videz »gozdno steklo« (temna aplikacija, satelitska karta čez cel zaslon, steklene plošče, ikonska vrstica, rumen poudarek; tisk ostane svetel). Spodaj je, kar je še treba narediti, preden aplikacijo uporabljajo stranke.
 
 ## 1. Baza (Supabase)
 - [x] Migraciji `20261112000008_integrity.sql` in `20261112000005_delete_account.sql` sta uveljavljeni na razvojnem projektu.

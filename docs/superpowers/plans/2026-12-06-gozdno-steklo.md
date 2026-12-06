@@ -81,7 +81,7 @@
 - [ ] "Oddaj v TRACES" = highlight; list "Nova pošiljka" = highlight.
 - [ ] Screenshot every app route at 1440 and 390; fix unreadable spots; full check list.
 
-### Task 6: Public pages, supplier portal, buyer share page
+### Task 6: Public pages, supplier portal, buyer share page (done)
 
 **Files:** Modify `src/app/[locale]/page.tsx`, `(auth)/layout.tsx`, legal pages layout, portal and share layouts, `site-footer.tsx`.
 
