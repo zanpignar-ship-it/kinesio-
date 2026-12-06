@@ -77,27 +77,35 @@ async function SignOut({ compact = false }: { compact?: boolean }) {
   );
 }
 
-/** App chrome: a dark green sidebar on large screens, a compact top bar with scrollable navigation on phones. */
+/** App chrome: logo top left and a floating glass rail of icons on large screens; a compact top bar with scrollable navigation on phones. */
 export async function AppHeader({ current, all, email }: Props) {
   const t = await getTranslations();
   return (
     <>
-      <aside className="bg-sidebar text-sidebar-foreground fixed inset-y-0 left-0 z-30 hidden w-64 flex-col gap-6 px-4 py-5 lg:flex">
-        <Link href="/app" className="flex items-center gap-2.5 px-2 text-lg font-semibold tracking-wide text-white">
-          <LogoMark className="size-8" variant="light" />
-          {t('common.appName')}
-        </Link>
-        <OrgSwitcher current={current} all={all} />
-        <div className="flex flex-col gap-2">
-          <p className="text-sidebar-muted px-3 text-[11px] font-semibold tracking-wider uppercase">{t('app.menu')}</p>
-          <AppNav variant="sidebar" />
-        </div>
-        <div className="mt-auto flex flex-col gap-2 border-t border-white/10 pt-4">
-          {email ? <p className="text-sidebar-muted truncate px-2 text-xs">{email}</p> : null}
-          <SignOut />
+      <Link href="/app" className="fixed top-5 left-6 z-30 hidden items-center gap-2.5 text-lg font-semibold tracking-wide text-white lg:flex">
+        <LogoMark className="size-9" variant="light" />
+        <span className="sr-only">{t('common.appName')}</span>
+      </Link>
+      <aside className="glass glass-map fixed top-1/2 left-5 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 rounded-[1.75rem] p-2.5 lg:flex">
+        <AppNav variant="rail" />
+        <div className="flex flex-col items-center gap-1.5 border-t border-white/10 pt-3">
+          <details className="group relative">
+            <summary
+              className="flex size-11 cursor-pointer list-none items-center justify-center rounded-2xl bg-white/10 text-xs font-semibold text-white hover:bg-white/15 [&::-webkit-details-marker]:hidden"
+              title={current.organization.name}
+            >
+              <span aria-hidden>{initials(current.organization.name)}</span>
+              <span className="sr-only">{current.organization.name}</span>
+            </summary>
+            <div className="glass absolute bottom-0 left-full z-40 ml-3 flex w-64 flex-col gap-3 rounded-2xl p-3">
+              <OrgSwitcher current={current} all={all} />
+              {email ? <p className="text-sidebar-muted truncate px-1 text-xs">{email}</p> : null}
+              <SignOut />
+            </div>
+          </details>
         </div>
       </aside>
-      <header className="bg-sidebar text-sidebar-foreground sticky top-0 z-30 lg:hidden">
+      <header className="bg-sidebar text-sidebar-foreground sticky top-0 z-30 border-b border-white/10 lg:hidden">
         <div className="flex items-center gap-3 px-4 pt-3 pb-2">
           <Link href="/app" className="flex items-center gap-2 font-semibold tracking-wide text-white">
             <LogoMark className="size-7" variant="light" />

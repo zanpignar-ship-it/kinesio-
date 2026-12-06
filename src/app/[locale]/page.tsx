@@ -13,7 +13,7 @@ const AUDIENCE_ICONS = [Trees, Warehouse];
 function ProductPreview({ labels }: { labels: { title: string; items: string[]; ready: string } }) {
   return (
     <div aria-hidden className="relative">
-      <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-emerald-200/50 via-lime-100/40 to-transparent blur-2xl dark:from-emerald-900/40" />
+      <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-emerald-700/30 via-lime-700/10 to-transparent blur-2xl" />
       <div className="bg-card overflow-hidden rounded-2xl border shadow-xl shadow-emerald-950/10">
         <div className="flex items-center gap-1.5 border-b px-4 py-3">
           <span className="size-2.5 rounded-full bg-red-300" />
@@ -85,7 +85,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <Button asChild variant="ghost" size="sm">
               <Link href="/login">{auth('signInTitle')}</Link>
             </Button>
-            <Button asChild size="sm">
+            <Button asChild size="sm" variant="highlight">
               <Link href="/signup">{t('cta')}</Link>
             </Button>
           </nav>
@@ -98,7 +98,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             className="absolute inset-0 -z-10"
             style={{
               background:
-                'radial-gradient(50% 60% at 85% 0%, oklch(0.92 0.06 150 / 0.7), transparent 70%), radial-gradient(40% 50% at 0% 30%, oklch(0.95 0.05 100 / 0.6), transparent 70%)',
+                'radial-gradient(50% 60% at 85% 0%, oklch(0.45 0.1 152 / 0.45), transparent 70%), radial-gradient(40% 50% at 0% 30%, oklch(0.5 0.1 110 / 0.18), transparent 70%)',
             }}
           />
           <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_1fr]">
@@ -110,7 +110,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <h1 className="text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl lg:text-[3.4rem]">{t('title')}</h1>
               <p className="text-muted-foreground max-w-xl text-lg leading-relaxed">{t('subtitle')}</p>
               <div className="flex flex-col gap-3 sm:flex-row">
-                <Button asChild size="lg" className="h-12 px-7 text-base">
+                <Button asChild size="lg" variant="highlight" className="h-12 px-7 text-base">
                   <Link href="/signup">
                     {t('cta')}
                     <ArrowRight aria-hidden />

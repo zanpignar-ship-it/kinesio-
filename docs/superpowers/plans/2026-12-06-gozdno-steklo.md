@@ -30,7 +30,7 @@
 
 ---
 
-### Task 1: Foundation – tokens, glass, backdrop, highlight button, icon rail
+### Task 1 (done): Foundation – tokens, glass, backdrop, highlight button, icon rail
 
 **Files:** Modify `src/app/globals.css`, `src/components/ui/button.tsx`, `src/components/app/app-nav.tsx`, `src/components/app/app-header.tsx`, `src/app/[locale]/app/layout.tsx`, `src/components/site-footer.tsx` (footer offset), badges with light-only colours as found.
 

@@ -9,8 +9,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: 'bg-primary text-primary-foreground shadow-[inset_0_1px_0_oklch(1_0_0/0.12),0_1px_2px_oklch(0.2_0.05_160/0.2)] hover:bg-primary/92',
-        destructive: 'bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20',
-        outline: 'border border-input bg-card shadow-xs hover:bg-accent hover:text-accent-foreground',
+        highlight: 'bg-highlight text-highlight-foreground font-semibold shadow-[0_1px_2px_oklch(0.1_0.02_160/0.4)] hover:bg-highlight/90',
+        destructive: 'bg-destructive text-[oklch(0.2_0.05_25)] font-semibold shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20',
+        outline: 'border border-input bg-white/[0.06] shadow-xs hover:bg-accent hover:text-accent-foreground',
         secondary: 'bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         link: 'text-primary underline-offset-4 hover:underline',

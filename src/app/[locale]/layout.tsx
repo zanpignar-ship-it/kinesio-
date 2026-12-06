@@ -10,7 +10,7 @@ import '../globals.css';
 
 const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter', display: 'swap' });
 
-export const viewport: Viewport = { themeColor: '#1f3d2e' };
+export const viewport: Viewport = { themeColor: '#12261b' };
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };
 
@@ -29,7 +29,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   return (
-    <html lang={locale} className={inter.variable}>
+    <html lang={locale} className={`dark ${inter.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
           <div className="flex-1">{children}</div>

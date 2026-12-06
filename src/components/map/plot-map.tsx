@@ -173,20 +173,20 @@ export function PlotMap({ plots, draft, onAdd, onMove, onPlotClick, className }:
   };
 
   return (
-    <div className={cn('relative overflow-hidden rounded-xl border', className)}>
+    <div className={cn('relative overflow-hidden rounded-2xl border', className)}>
       <div ref={container} data-testid="plot-map" aria-label={t('label')} className="h-full min-h-72 w-full" />
-      <div className="absolute top-2 left-2 flex gap-1">
+      <div className="glass glass-map absolute top-3 left-3 flex gap-1 rounded-2xl p-1">
         {(['satellite', 'streets'] as const).map((b) => (
-          <Button key={b} type="button" size="sm" variant={base === b ? 'default' : 'secondary'} onClick={() => switchBase(b)} className="h-11 sm:h-9">
+          <Button key={b} type="button" size="sm" variant={base === b ? 'highlight' : 'ghost'} onClick={() => switchBase(b)} className={cn('h-11 rounded-xl sm:h-9', base === b ? '' : 'text-white')}>
             {t(b)}
           </Button>
         ))}
       </div>
-      <div className="absolute bottom-8 left-2 flex flex-col items-start gap-1">
-        <Button type="button" size="sm" variant="secondary" onClick={locate} className="h-11 sm:h-9">
+      <div className="absolute bottom-8 left-3 flex flex-col items-start gap-1">
+        <Button type="button" size="sm" variant="ghost" onClick={locate} className="glass glass-map h-11 rounded-2xl px-3 text-white sm:h-9">
           {t('locate')}
         </Button>
-        {locateError ? <span className="rounded bg-white/90 px-2 py-1 text-xs text-red-700">{t('locateError')}</span> : null}
+        {locateError ? <span className="rounded-lg bg-[oklch(0.2_0.04_25)] px-2 py-1 text-xs text-red-200">{t('locateError')}</span> : null}
       </div>
     </div>
   );

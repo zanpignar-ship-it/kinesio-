@@ -58,7 +58,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
               {t('quick.plot')}
             </Link>
           </Button>
-          <Button asChild>
+          <Button asChild variant="highlight">
             <Link href="/app/shipments/new">
               <Plus aria-hidden />
               {t('quick.shipment')}

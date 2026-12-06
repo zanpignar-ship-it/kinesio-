@@ -19,8 +19,8 @@ function isActive(pathname: string, href: string) {
   return href === '/app' ? pathname === '/app' : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Main navigation: a vertical list in the sidebar, a scrollable row of pills on small screens. */
-export function AppNav({ variant }: { variant: 'sidebar' | 'bar' }) {
+/** Main navigation: a floating rail of icons on large screens (names on hover), a scrollable row of pills on phones. */
+export function AppNav({ variant }: { variant: 'rail' | 'bar' }) {
   const t = useTranslations('app.nav');
   const pathname = usePathname();
   if (variant === 'bar') {
@@ -35,7 +35,7 @@ export function AppNav({ variant }: { variant: 'sidebar' | 'bar' }) {
               aria-current={active ? 'page' : undefined}
               className={cn(
                 'flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors',
-                active ? 'bg-sidebar-active text-white' : 'text-sidebar-muted hover:text-sidebar-foreground',
+                active ? 'bg-highlight text-highlight-foreground' : 'text-sidebar-muted hover:text-sidebar-foreground',
               )}
             >
               <Icon className="size-4" aria-hidden />
@@ -47,7 +47,7 @@ export function AppNav({ variant }: { variant: 'sidebar' | 'bar' }) {
     );
   }
   return (
-    <nav aria-label={t('label')} className="flex flex-col gap-0.5">
+    <nav aria-label={t('label')} className="flex flex-col gap-1.5">
       {ITEMS.map(({ href, key, icon: Icon }) => {
         const active = isActive(pathname, href);
         return (
@@ -56,13 +56,18 @@ export function AppNav({ variant }: { variant: 'sidebar' | 'bar' }) {
             href={href}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-              active ? 'bg-sidebar-active text-white' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-foreground',
+              'group relative flex size-11 items-center justify-center rounded-2xl transition-colors',
+              active ? 'bg-highlight text-highlight-foreground' : 'text-sidebar-muted hover:bg-white/10 hover:text-white',
             )}
           >
-            {active ? <span className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-emerald-300" aria-hidden /> : null}
-            <Icon className={cn('size-[18px]', active ? 'text-emerald-200' : 'opacity-80')} aria-hidden />
-            {t(key)}
+            <Icon className="size-5" aria-hidden />
+            <span className="sr-only">{t(key)}</span>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute left-full z-40 ml-3 rounded-lg bg-[oklch(0.14_0.02_160)] px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+            >
+              {t(key)}
+            </span>
           </Link>
         );
       })}
