@@ -21,12 +21,15 @@ export type PlotMapProps = {
   onMove?: (index: number, position: GeoJSON.Position) => void;
   onPlotClick?: (id: string) => void;
   className?: string;
+  /** The map is a full-window stage with panels floating on the right: keep the plots clear of them. */
+  stage?: boolean;
 };
 
 // Worker files are copied to /public/maplibre by scripts/copy-maplibre-worker.mjs.
 maplibregl.setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
 
-const SELECTED_COLOR = '#2563eb';
+/** Yellow = selected, everywhere in the product (never a status colour). */
+const SELECTED_COLOR = '#f2cf3c';
 const EMPTY: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
 
 function draftFeatures(draft: DrawState | undefined): GeoJSON.FeatureCollection {
@@ -50,7 +53,7 @@ function boundsOf(fc: GeoJSON.FeatureCollection | undefined): LngLatBoundsLike |
   ];
 }
 
-export function PlotMap({ plots, draft, onAdd, onMove, onPlotClick, className }: PlotMapProps) {
+export function PlotMap({ plots, draft, onAdd, onMove, onPlotClick, className, stage }: PlotMapProps) {
   const t = useTranslations('map');
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
@@ -75,7 +78,10 @@ export function PlotMap({ plots, draft, onAdd, onMove, onPlotClick, className }:
       container: container.current,
       style: basemapStyle('satellite'),
       bounds: initial ?? DEFAULT_BOUNDS,
-      fitBoundsOptions: { padding: 40, maxZoom: 17 },
+      fitBoundsOptions: {
+        padding: stage && window.matchMedia('(min-width: 64rem)').matches ? { top: 150, bottom: 70, left: 130, right: Math.min(520, window.innerWidth / 2) } : 40,
+        maxZoom: 17,
+      },
       attributionControl: { compact: true },
       dragRotate: false,
       pitchWithRotate: false,
@@ -90,7 +96,7 @@ export function PlotMap({ plots, draft, onAdd, onMove, onPlotClick, className }:
         const color = ['match', ['get', 'validation_status'], 'valid', STATUS_COLORS.valid, 'warning', STATUS_COLORS.warning, STATUS_COLORS.error] as unknown as string;
         const selected = ['==', ['get', 'selected'], true];
         const pick = <T,>(yes: T, no: T) => ['case', selected, yes, no] as unknown as T;
-        map.addLayer({ id: 'plots-fill', type: 'fill', source: 'plots', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': color, 'fill-opacity': pick(0.5, 0.25) } });
+        map.addLayer({ id: 'plots-fill', type: 'fill', source: 'plots', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': pick(SELECTED_COLOR, color), 'fill-opacity': pick(0.3, 0.25) } });
         map.addLayer({ id: 'plots-line', type: 'line', source: 'plots', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'line-color': pick(SELECTED_COLOR, color), 'line-width': pick(4, 2) } });
         map.addLayer({ id: 'plots-point', type: 'circle', source: 'plots', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-color': color, 'circle-radius': pick(9, 7), 'circle-stroke-color': pick(SELECTED_COLOR, '#fff'), 'circle-stroke-width': pick(4, 2) } });
       }

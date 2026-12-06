@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import { FileText, Pencil, Plus, ShieldCheck } from 'lucide-react';
-import { Facts, PageHeader } from '@/components/ui/page';
+import { ArrowLeft } from 'lucide-react';
+import { MapStage } from '@/components/app/map-stage';
+import { Facts } from '@/components/ui/page';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import type * as GeoJSON from 'geojson';
 import { PlotMapClient } from '@/components/map/map-client';
@@ -34,7 +36,7 @@ export default async function PlotPage({ params }: Props) {
   const geometry = geometryFromDb(plot.geom);
   const single: GeoJSON.FeatureCollection = {
     type: 'FeatureCollection',
-    features: geometry ? [{ type: 'Feature', properties: { id: plot.id, label: plot.label, validation_status: plot.validation_status }, geometry }] : [],
+    features: geometry ? [{ type: 'Feature', properties: { id: plot.id, label: plot.label, validation_status: plot.validation_status, selected: true }, geometry }] : [],
   };
   const issues = (Array.isArray(plot.validation_issues) ? plot.validation_issues : []) as unknown as Issue[];
   const facts: [string, string | null][] = [
@@ -55,69 +57,73 @@ export default async function PlotPage({ params }: Props) {
     [t('postalAddress'), plot.postal_address],
     [t('updated'), format.dateTime(new Date(plot.updated_at), { dateStyle: 'medium', timeStyle: 'short' })],
   ];
+  const header = (
+    <div className={geometry ? 'glass glass-map flex flex-col gap-2 px-5 py-4' : 'flex flex-col gap-2'}>
+      <Link href="/app/plots" className="text-muted-foreground hover:text-foreground flex items-center gap-1 self-start text-sm transition-colors">
+        <ArrowLeft className="size-4" aria-hidden />
+        {t('back')}
+      </Link>
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="min-w-0 break-words">{plot.label}</h1>
+        <StatusBadge status={plot.validation_status} />
+        {plot.archived_at ? <span className="text-muted-foreground text-sm">{t('archived')}</span> : null}
+      </div>
+    </div>
+  );
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader
-        back={{ href: '/app/plots', label: t('back') }}
-        title={plot.label}
-        badges={
-          <>
-            <StatusBadge status={plot.validation_status} />
-            {plot.archived_at ? <span className="text-muted-foreground text-sm">{t('archived')}</span> : null}
-          </>
-        }
-        actions={
-          <Button asChild variant="outline" size="sm">
+    <MapStage
+      header={header}
+      map={geometry ? <PlotMapClient stage className="h-full rounded-none border-0" plots={single} /> : null}
+      side={
+        <>
+          <Button asChild variant="highlight" className="self-start lg:self-end">
             <Link href={`/app/plots/${plot.id}/edit`}>
               <Pencil aria-hidden />
               {t('edit')}
             </Link>
           </Button>
-        }
-      />
-      <div className={geometry ? 'grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]' : 'flex flex-col gap-6'}>
-        {geometry ? <PlotMapClient className="h-[50vh] min-h-72 overflow-hidden rounded-xl border" plots={single} /> : null}
-        <Facts items={facts} className={geometry ? 'sm:grid-cols-2 lg:grid-cols-1' : undefined} />
-      </div>
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        <section className="flex flex-col gap-3 rounded-xl border p-5">
-          <h2 className="flex items-center gap-2 font-semibold">
-            <ShieldCheck className="text-muted-foreground size-4" aria-hidden />
-            {t('issues')}
-          </h2>
-          <IssueList issues={issues} />
-          {issues.some((i) => i.code === 'POLYGON_SELF_INTERSECTION') ? <RepairButton id={plot.id} /> : null}
-        </section>
-        <section className="flex flex-col gap-3 rounded-xl border p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <section className="glass glass-map flex flex-col gap-3 p-5">
             <h2 className="flex items-center gap-2 font-semibold">
-              <FileText className="text-muted-foreground size-4" aria-hidden />
-              {td('title')}
+              <ShieldCheck className="text-muted-foreground size-4" aria-hidden />
+              {t('issues')}
             </h2>
-            <Button asChild variant="outline" size="sm">
-              <Link href={{ pathname: '/app/documents/new', query: { plot: plot.id } }}>
-                <Plus aria-hidden />
-                {td('new')}
-              </Link>
-            </Button>
+            <IssueList issues={issues} />
+            {issues.some((i) => i.code === 'POLYGON_SELF_INTERSECTION') ? <RepairButton id={plot.id} /> : null}
+          </section>
+          <Facts items={facts} className="glass glass-map rounded-3xl sm:grid-cols-2" />
+          <section className="glass glass-map flex flex-col gap-3 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 font-semibold">
+                <FileText className="text-muted-foreground size-4" aria-hidden />
+                {td('title')}
+              </h2>
+              <Button asChild variant="outline" size="sm">
+                <Link href={{ pathname: '/app/documents/new', query: { plot: plot.id } }}>
+                  <Plus aria-hidden />
+                  {td('new')}
+                </Link>
+              </Button>
+            </div>
+            {documents.length === 0 ? (
+              <p className="text-muted-foreground text-sm">{td('empty')}</p>
+            ) : (
+              <ul className="-mx-2 flex flex-col">
+                {documents.map((d) => (
+                  <li key={d.id}>
+                    <Link href={`/app/documents/${d.id}`} className="flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-white/10">
+                      <span className="flex-1 truncate">{d.title}</span>
+                      <ExpiryBadge expiry={d.expiry} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+          <div className="glass glass-map p-4">
+            <PlotActions id={plot.id} archived={Boolean(plot.archived_at)} />
           </div>
-          {documents.length === 0 ? (
-            <p className="text-muted-foreground text-sm">{td('empty')}</p>
-          ) : (
-            <ul className="-mx-2 flex flex-col">
-              {documents.map((d) => (
-                <li key={d.id}>
-                  <Link href={`/app/documents/${d.id}`} className="hover:bg-muted flex items-center gap-3 rounded-lg px-2 py-2 transition-colors">
-                    <span className="flex-1 truncate">{d.title}</span>
-                    <ExpiryBadge expiry={d.expiry} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </div>
-      <PlotActions id={plot.id} archived={Boolean(plot.archived_at)} />
-    </div>
+        </>
+      }
+    />
   );
 }

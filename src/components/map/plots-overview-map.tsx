@@ -5,7 +5,7 @@ import { useRouter } from '@/i18n/navigation';
 import { PlotMapClient } from './map-client';
 
 /** Map of all plots; tapping a plot opens it. */
-export function PlotsOverviewMap({ plots, className }: { plots: GeoJSON.FeatureCollection; className?: string }) {
+export function PlotsOverviewMap({ plots, className, stage }: { plots: GeoJSON.FeatureCollection; className?: string; stage?: boolean }) {
   const router = useRouter();
-  return <PlotMapClient className={className} plots={plots} onPlotClick={(id) => router.push(`/app/plots/${id}`)} />;
+  return <PlotMapClient className={className} stage={stage} plots={plots} onPlotClick={(id) => router.push(`/app/plots/${id}`)} />;
 }

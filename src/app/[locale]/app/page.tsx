@@ -79,7 +79,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
   return (
     <MapStage
       header={header}
-      map={hasMap ? <PlotsOverviewMap plots={mapData} className="h-full rounded-none border-0" /> : null}
+      map={hasMap ? <PlotsOverviewMap stage plots={mapData} className="h-full rounded-none border-0" /> : null}
       side={
         <>
           <div className="flex flex-wrap gap-2 lg:justify-end">

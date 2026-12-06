@@ -56,7 +56,7 @@
 - [ ] Messages: `app.overview`, `app.tiles.{valid,review,errors,deadline,monthShipments}`, `app.monthChart.{title,hint}` in 5 locales.
 - [ ] Full check list; perf spec must still pass.
 
-### Task 3: Plot page
+### Task 3: Plot page (done)
 
 **Files:** Modify `src/app/[locale]/app/plots/[id]/page.tsx`, `src/components/map/plot-map.tsx` (optional `highlightId` prop: yellow outline/fill for that feature, label pill).
 
