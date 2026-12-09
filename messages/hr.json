@@ -1099,16 +1099,8 @@
   },
   "early": {
     "metaTitle": "Rani pristup",
-    "badge": "Rani pristup",
-    "title": "Budite među prvima koji koriste IZVOR",
-    "subtitle": "IZVOR priprema izjavu o dužnoj pažnji prema EUDR-u za drvo: parcele na satelitskoj karti, provjere i izjava za TRACES na jednom mjestu. Ostavite e-adresu i prvi ćete saznati kad otvorimo vrata.",
     "benefitTitle": "Pogodnost za rane prijave",
     "benefitText": "20 % popusta na prvu godinu korištenja i osobna pomoć pri prvom uvozu vaših parcela.",
-    "points": [
-      "Parcele nacrtate ili uvezete na satelitsku kartu",
-      "Automatska provjera geolokacije i dokumenata",
-      "Izjava za TRACES iz podataka o pošiljci"
-    ],
     "formTitle": "Prijava za rani pristup",
     "formHint": "Bez obveza. Pišemo vam samo pri pokretanju i o pogodnosti.",
     "email": "E-adresa",
@@ -1123,6 +1115,129 @@
       "consent": "Za prijavu potvrdite privolu.",
       "company": "Naziv tvrtke je predug.",
       "unknown": "Prijava nije uspjela. Pokušajte ponovno za nekoliko trenutaka."
+    },
+    "hero": {
+      "title": "Svaki trupac ima svoju šumu.",
+      "subtitle": "IZVOR povezuje vaše drvo s parcelom s koje potječe i iz toga priprema izjavu koju traži EUDR.",
+      "more": "Kako radi",
+      "plotOk": "Geolokacija provjerena",
+      "plotArea": "3,84 ha"
+    },
+    "what": {
+      "h": "Što je IZVOR?",
+      "p": [
+        "Tko u EU prvi put stavlja drvo na tržište ili ga izvozi, prema uredbi EUDR mora dokazati da drvo ne potječe od krčenja šuma. Za svaku pošiljku mora znati parcele s kojih je drvo i u informacijski sustav EU (TRACES) predati izjavu o dužnoj pažnji.",
+        "IZVOR je web aplikacija koja vas kroz to vodi korak po korak. Parcele, dokumenti i pošiljke su na jednom mjestu, aplikacija stalno provjerava odgovaraju li podaci zahtjevima i na kraju priprema izjavu."
+      ]
+    },
+    "how": {
+      "h": "Kako radi",
+      "steps": [
+        {
+          "h": "Unesete parcele",
+          "p": "Parcelu nacrtate na satelitskoj karti, na mobitelu i u šumi, ili uvezete datoteku (GeoJSON, KML, Shapefile, CSV, Excel). Dozvole za sječu, rješenja i certifikate priložite parceli. Dobavljači mogu sami unijeti svoje parcele preko poveznice koju im pošaljete.",
+          "alt": "Parcela na satelitskoj karti u aplikaciji IZVOR"
+        },
+        {
+          "h": "Složite pošiljku",
+          "p": "Pošiljci dodate proizvode, količine i parcele. Kontrolni popis odmah pokazuje što još nedostaje: točnost koordinata, poligon za parcele veće od 4 ha, državu podrijetla, dokumente i procjenu rizika.",
+          "alt": "Kontrolni popis pošiljke u aplikaciji IZVOR"
+        },
+        {
+          "h": "Dobijete izjavu za TRACES",
+          "p": "Iz podataka pošiljke IZVOR priprema izjavu o dužnoj pažnji i datoteku s geolokacijom. Kupcu pošaljete poveznicu ili PDF s QR kodom, a za inspekciju imate arhiv svih podataka.",
+          "alt": "Podaci za izjavu o dužnoj pažnji u aplikaciji IZVOR"
+        }
+      ]
+    },
+    "change": {
+      "h": "Što vam se mijenja",
+      "intro": "Posao koji danas radite u tablicama, e-pošti i mapama seli se na jedno mjesto.",
+      "before": "Danas",
+      "after": "S IZVOROM",
+      "rows": [
+        [
+          "Koordinate u Excelu i porukama dobavljača",
+          "Parcele na karti, svaka sa svojim dokumentima"
+        ],
+        [
+          "Ručna provjera decimala i površina",
+          "Automatska provjera pri svakom unosu"
+        ],
+        [
+          "Prepisivanje podataka u TRACES polje po polje",
+          "Izjava složena iz podataka pošiljke"
+        ],
+        [
+          "Traženje dozvola kad dođe inspekcija",
+          "Arhiv svih podataka jednim klikom"
+        ],
+        [
+          "Svaki kupac posebno traži dokaze",
+          "Paket za kupca s poveznicom ili QR kodom"
+        ]
+      ]
+    },
+    "who": {
+      "h": "Za koga je",
+      "items": [
+        {
+          "h": "Pilane i prerađivači drva",
+          "p": "Drvo kupujete od šumoposjednika i šumskih gospodarstava. Parcele i dozvole prikupite jednom i koristite ih za sve pošiljke."
+        },
+        {
+          "h": "Trgovci, uvoznici i izvoznici",
+          "p": "Drvo vozite preko granice ili ga prodajete dalje. Izjava, procjena rizika i dokazi su za svaku pošiljku na jednom mjestu."
+        },
+        {
+          "h": "Šumoposjednici",
+          "p": "Kupac od vas treba lokaciju parcele. Unesete je sami preko poveznice koju vam pošalje, bez vlastitog računa."
+        }
+      ],
+      "langs": "IZVOR radi na slovenskom, hrvatskom, srpskom, bosanskom i engleskom jeziku."
+    },
+    "when": {
+      "h": "Kada početi",
+      "items": [
+        {
+          "d": "Sada",
+          "p": "Prikupljanje parcela od dobavljača traje najdulje. Počnite prije roka."
+        },
+        {
+          "d": "30. 12. 2026.",
+          "p": "EUDR počinje vrijediti za velika i srednja poduzeća."
+        },
+        {
+          "d": "30. 6. 2027.",
+          "p": "EUDR počinje vrijediti za mikro i mala poduzeća."
+        }
+      ],
+      "note": "Rokovi su određeni Uredbom (EU) 2023/1115, kako je izmijenjena Uredbom (EU) 2025/2650. Provjerite u koju skupinu spada vaše poduzeće."
+    },
+    "faq": {
+      "h": "Česta pitanja",
+      "items": [
+        {
+          "q": "Koliko košta?",
+          "a": "Cjenik objavljujemo pri pokretanju. Tko se prijavi za rani pristup, dobiva 20 % popusta na prvu godinu korištenja."
+        },
+        {
+          "q": "Predaje li IZVOR izjavu umjesto mene?",
+          "a": "IZVOR izjavu priprema, a odgovornost za njezin sadržaj prema EUDR-u ostaje vaša. Izravnu predaju u TRACES upravo testiramo; do tada podatke iz IZVORA prenosite u TRACES sami."
+        },
+        {
+          "q": "Gdje su spremljeni moji podaci?",
+          "a": "Na poslužiteljima u EU (Frankfurt). Podaci vašeg poduzeća odvojeni su od drugih i možete ih bilo kada preuzeti u cijelosti."
+        },
+        {
+          "q": "Što mi treba za korištenje?",
+          "a": "Preglednik na računalu ili mobitelu. Za predaju izjave trebate i račun u informacijskom sustavu EUDR."
+        },
+        {
+          "q": "Obvezuje li me prijava za rani pristup na nešto?",
+          "a": "Ne. Kad pokrenemo IZVOR, javit ćemo vam se, a ponuda s popustom vrijedi za vas."
+        }
+      ]
     }
   }
 }

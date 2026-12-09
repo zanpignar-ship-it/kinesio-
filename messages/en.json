@@ -1096,16 +1096,8 @@
   },
   "early": {
     "metaTitle": "Early access",
-    "badge": "Early access",
-    "title": "Be among the first to use IZVOR",
-    "subtitle": "IZVOR prepares the EUDR due diligence statement for timber: plots on a satellite map, checks and the TRACES statement in one place. Leave your e-mail and be the first to know when we open.",
     "benefitTitle": "Early sign-up benefit",
     "benefitText": "20% off your first year and personal help with your first plot import.",
-    "points": [
-      "Draw or import plots on a satellite map",
-      "Automatic checks of geolocation and documents",
-      "TRACES statement built from shipment data"
-    ],
     "formTitle": "Sign up for early access",
     "formHint": "No obligation. We only write at launch and about the benefit.",
     "email": "E-mail",
@@ -1120,6 +1112,129 @@
       "consent": "Please confirm your consent to sign up.",
       "company": "Company name is too long.",
       "unknown": "Sign-up failed. Please try again in a moment."
+    },
+    "hero": {
+      "title": "Every log has its forest.",
+      "subtitle": "IZVOR links your timber to the plot it comes from and turns that into the statement EUDR requires.",
+      "more": "How it works",
+      "plotOk": "Geolocation checked",
+      "plotArea": "3.84 ha"
+    },
+    "what": {
+      "h": "What is IZVOR?",
+      "p": [
+        "Under the EUDR, anyone who first places timber on the EU market or exports it must show that it does not come from deforestation. For every shipment they need to know the plots the timber came from and file a due diligence statement in the EU information system (TRACES).",
+        "IZVOR is a web app that walks you through this step by step. Plots, documents and shipments live in one place, the app checks as you go whether the data meets the requirements, and at the end it prepares the statement."
+      ]
+    },
+    "how": {
+      "h": "How it works",
+      "steps": [
+        {
+          "h": "Add your plots",
+          "p": "Draw a plot on the satellite map, on your phone right in the forest, or import a file (GeoJSON, KML, Shapefile, CSV, Excel). Attach felling permits, decisions and certificates to the plot. Suppliers can add their own plots through a link you send them.",
+          "alt": "A plot on the satellite map in IZVOR"
+        },
+        {
+          "h": "Build the shipment",
+          "p": "Add products, quantities and plots to the shipment. The checklist shows what is still missing: coordinate precision, a polygon for plots over 4 ha, country of origin, documents and the risk assessment.",
+          "alt": "Shipment checklist in IZVOR"
+        },
+        {
+          "h": "Get the TRACES statement",
+          "p": "From the shipment data IZVOR prepares the due diligence statement and the geolocation file. Send your buyer a link or a PDF with a QR code, and keep an archive of all data for inspections.",
+          "alt": "Due diligence statement data in IZVOR"
+        }
+      ]
+    },
+    "change": {
+      "h": "What changes for you",
+      "intro": "Work you do today in spreadsheets, e-mail and folders moves to one place.",
+      "before": "Today",
+      "after": "With IZVOR",
+      "rows": [
+        [
+          "Coordinates in Excel and in supplier e-mails",
+          "Plots on a map, each with its documents"
+        ],
+        [
+          "Checking decimals and areas by hand",
+          "Automatic checks on every entry"
+        ],
+        [
+          "Copying data into TRACES field by field",
+          "A statement built from the shipment data"
+        ],
+        [
+          "Hunting for permits when inspectors arrive",
+          "An archive of all data in one click"
+        ],
+        [
+          "Every buyer asks for proof separately",
+          "A buyer package with a link or QR code"
+        ]
+      ]
+    },
+    "who": {
+      "h": "Who it is for",
+      "items": [
+        {
+          "h": "Sawmills and timber processors",
+          "p": "You buy timber from forest owners and forest enterprises. Collect plots and permits once and use them for every shipment."
+        },
+        {
+          "h": "Traders, importers and exporters",
+          "p": "You move timber across borders or sell it on. Statement, risk assessment and evidence sit together for each shipment."
+        },
+        {
+          "h": "Forest owners",
+          "p": "Your buyer needs the location of your plot. Enter it yourself through the link they send you, no account needed."
+        }
+      ],
+      "langs": "IZVOR works in Slovenian, Croatian, Serbian, Bosnian and English."
+    },
+    "when": {
+      "h": "When to start",
+      "items": [
+        {
+          "d": "Now",
+          "p": "Collecting plots from suppliers takes the longest. Start before the deadline."
+        },
+        {
+          "d": "30 Dec 2026",
+          "p": "EUDR applies to large and medium-sized companies."
+        },
+        {
+          "d": "30 Jun 2027",
+          "p": "EUDR applies to micro and small companies."
+        }
+      ],
+      "note": "The dates are set by Regulation (EU) 2023/1115 as amended by Regulation (EU) 2025/2650. Check which group your company belongs to."
+    },
+    "faq": {
+      "h": "Questions",
+      "items": [
+        {
+          "q": "How much does it cost?",
+          "a": "We publish pricing at launch. Everyone who signs up for early access gets 20% off the first year."
+        },
+        {
+          "q": "Does IZVOR file the statement for me?",
+          "a": "IZVOR prepares the statement; under the EUDR you remain responsible for its content. We are testing direct filing to TRACES right now; until then you carry the data from IZVOR into TRACES yourself."
+        },
+        {
+          "q": "Where is my data stored?",
+          "a": "On servers in the EU (Frankfurt). Your company's data is kept apart from others and you can download all of it at any time."
+        },
+        {
+          "q": "What do I need to use it?",
+          "a": "A browser on a computer or phone. To file a statement you also need an account in the EUDR information system."
+        },
+        {
+          "q": "Does signing up for early access commit me to anything?",
+          "a": "No. We write to you when IZVOR opens, and the discount offer is yours."
+        }
+      ]
     }
   }
 }

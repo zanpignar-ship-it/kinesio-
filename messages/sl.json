@@ -1096,16 +1096,8 @@
   },
   "early": {
     "metaTitle": "Zgodnji dostop",
-    "badge": "Zgodnji dostop",
-    "title": "Bodite med prvimi, ki uporabljajo IZVOR",
-    "subtitle": "IZVOR pripravi izjavo o skrbnem pregledu po EUDR za les: parcele na satelitskem zemljevidu, preverjanje in izjava za TRACES na enem mestu. Pustite e-naslov in prvi boste izvedeli, ko odpremo vrata.",
     "benefitTitle": "Ugodnost za zgodnje prijave",
     "benefitText": "20 % popusta na prvo leto uporabe in osebna pomoč pri prvem uvozu vaših parcel.",
-    "points": [
-      "Parcele narišete ali uvozite na satelitski zemljevid",
-      "Samodejno preverjanje geolokacije in dokumentov",
-      "Izjava za TRACES iz podatkov o pošiljki"
-    ],
     "formTitle": "Prijava na zgodnji dostop",
     "formHint": "Brez obveznosti. Pišemo vam samo ob zagonu in o ugodnosti.",
     "email": "E-naslov",
@@ -1120,6 +1112,129 @@
       "consent": "Za prijavo potrdite soglasje.",
       "company": "Ime podjetja je predolgo.",
       "unknown": "Prijava ni uspela. Poskusite znova čez nekaj trenutkov."
+    },
+    "hero": {
+      "title": "Vsak hlod ima svoj gozd.",
+      "subtitle": "IZVOR poveže vaš les s parcelo, iz katere izvira, in iz tega pripravi izjavo, ki jo zahteva EUDR.",
+      "more": "Kako deluje",
+      "plotOk": "Geolokacija preverjena",
+      "plotArea": "3,84 ha"
+    },
+    "what": {
+      "h": "Kaj je IZVOR?",
+      "p": [
+        "Kdor v EU prvič da na trg les ali ga izvozi, mora po uredbi EUDR dokazati, da les ne izvira iz krčenja gozdov. Za vsako pošiljko mora poznati parcele, s katerih je les, in v informacijski sistem EU (TRACES) oddati izjavo o skrbnem pregledu.",
+        "IZVOR je spletna aplikacija, ki vas skozi to vodi korak za korakom. Parcele, dokumente in pošiljke imate na enem mestu, aplikacija sproti preverja, ali podatki ustrezajo zahtevam, in na koncu pripravi izjavo."
+      ]
+    },
+    "how": {
+      "h": "Kako deluje",
+      "steps": [
+        {
+          "h": "Vnesete parcele",
+          "p": "Parcelo narišete na satelitski karti, na telefonu kar v gozdu, ali uvozite datoteko (GeoJSON, KML, Shapefile, CSV, Excel). Dovoljenja za posek, odločbe in certifikate pripnete k parceli. Dobavitelji lahko svoje parcele vnesejo sami prek povezave, ki jim jo pošljete.",
+          "alt": "Parcela na satelitski karti v aplikaciji IZVOR"
+        },
+        {
+          "h": "Sestavite pošiljko",
+          "p": "Pošiljki dodate izdelke, količine in parcele. Kontrolni seznam sproti pokaže, kaj še manjka: natančnost koordinat, poligon za parcele nad 4 ha, državo izvora, dokumente in oceno tveganja.",
+          "alt": "Kontrolni seznam pošiljke v aplikaciji IZVOR"
+        },
+        {
+          "h": "Dobite izjavo za TRACES",
+          "p": "Iz podatkov pošiljke IZVOR pripravi izjavo o skrbnem pregledu in datoteko z geolokacijo. Kupcu pošljete povezavo ali PDF s QR kodo, za inšpekcijo pa imate arhiv vseh podatkov.",
+          "alt": "Podatki za izjavo o skrbnem pregledu v aplikaciji IZVOR"
+        }
+      ]
+    },
+    "change": {
+      "h": "Kaj se vam spremeni",
+      "intro": "Delo, ki ga danes opravljate v tabelah, e-pošti in mapah, se preseli na eno mesto.",
+      "before": "Danes",
+      "after": "Z IZVOROM",
+      "rows": [
+        [
+          "Koordinate v Excelu in v sporočilih dobaviteljev",
+          "Parcele na karti, vsaka s svojimi dokumenti"
+        ],
+        [
+          "Ročno preverjanje decimalk in površin",
+          "Samodejno preverjanje ob vsakem vnosu"
+        ],
+        [
+          "Prepisovanje podatkov v TRACES polje za poljem",
+          "Izjava, sestavljena iz podatkov pošiljke"
+        ],
+        [
+          "Iskanje dovoljenj, ko pride inšpekcija",
+          "Arhiv vseh podatkov z enim klikom"
+        ],
+        [
+          "Vsak kupec posebej sprašuje po dokazilih",
+          "Paket za kupca s povezavo ali QR kodo"
+        ]
+      ]
+    },
+    "who": {
+      "h": "Za koga je",
+      "items": [
+        {
+          "h": "Žage in predelovalci lesa",
+          "p": "Les kupujete od lastnikov gozdov in gozdnih gospodarstev. Parcele in dovoljenja zberete enkrat in jih uporabite za vse pošiljke."
+        },
+        {
+          "h": "Trgovci, uvozniki in izvozniki",
+          "p": "Les vozite čez mejo ali ga prodajate naprej. Izjava, ocena tveganja in dokazila so za vsako pošiljko na enem mestu."
+        },
+        {
+          "h": "Lastniki gozdov",
+          "p": "Kupec od vas potrebuje lokacijo parcele. Vnesete jo sami prek povezave, ki vam jo pošlje, brez svojega računa."
+        }
+      ],
+      "langs": "IZVOR deluje v slovenščini, hrvaščini, srbščini, bosanščini in angleščini."
+    },
+    "when": {
+      "h": "Kdaj začeti",
+      "items": [
+        {
+          "d": "Zdaj",
+          "p": "Zbiranje parcel od dobaviteljev vzame največ časa. Začnite pred rokom."
+        },
+        {
+          "d": "30. 12. 2026",
+          "p": "EUDR začne veljati za velika in srednja podjetja."
+        },
+        {
+          "d": "30. 6. 2027",
+          "p": "EUDR začne veljati za mikro in mala podjetja."
+        }
+      ],
+      "note": "Roka sta določena v Uredbi (EU) 2023/1115, kot jo spreminja Uredba (EU) 2025/2650. Preverite, v katero skupino spada vaše podjetje."
+    },
+    "faq": {
+      "h": "Pogosta vprašanja",
+      "items": [
+        {
+          "q": "Koliko stane?",
+          "a": "Cenik objavimo ob zagonu. Kdor se prijavi na zgodnji dostop, dobi 20 % popusta na prvo leto uporabe."
+        },
+        {
+          "q": "Ali IZVOR odda izjavo namesto mene?",
+          "a": "IZVOR izjavo pripravi, odgovornost za njeno vsebino pa po EUDR ostane vaša. Neposredno oddajo v TRACES ravno preizkušamo; do takrat podatke iz IZVORA prenesete v TRACES sami."
+        },
+        {
+          "q": "Kje so shranjeni moji podatki?",
+          "a": "Na strežnikih v EU (Frankfurt). Podatki vašega podjetja so ločeni od drugih in jih lahko kadarkoli prenesete v celoti."
+        },
+        {
+          "q": "Kaj potrebujem za uporabo?",
+          "a": "Brskalnik na računalniku ali telefonu. Za oddajo izjave potrebujete še račun v informacijskem sistemu EUDR."
+        },
+        {
+          "q": "Me prijava na zgodnji dostop k čemu obvezuje?",
+          "a": "Ne. Ko IZVOR odpremo, vam pišemo, ponudba s popustom pa velja za vas."
+        }
+      ]
     }
   }
 }

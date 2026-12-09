@@ -2,7 +2,7 @@ import { ArrowRight, CheckCircle2, Circle, FileCheck2, Gauge, Map as MapIcon, Pa
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LogoMark } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
-import { Link } from '@/i18n/navigation';
+import { Link, redirect } from '@/i18n/navigation';
 
 type Feature = { h: string; p: string };
 
@@ -73,6 +73,8 @@ function ProductPreview({ labels }: { labels: { title: string; items: string[]; 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  // Before launch the public site is the early-access page.
+  if (process.env.NEXT_PUBLIC_EARLY_ACCESS === '1') redirect({ href: '/early-access', locale });
   const t = await getTranslations('home');
   const common = await getTranslations('common');
   const auth = await getTranslations('auth');

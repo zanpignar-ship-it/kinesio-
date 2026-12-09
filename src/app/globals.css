@@ -273,3 +273,65 @@
     display: none;
   }
 }
+
+/* Early-access hero: the plot boundary traces itself once on load. */
+@keyframes izv-trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes izv-show {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes izv-settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.izv-canopy {
+  animation: izv-settle 7s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+.izv-plot-edge {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: izv-trace 1.9s 0.6s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+.izv-plot-vertex {
+  opacity: 0;
+  transform: scale(0.2);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: izv-show 0.3s calc(0.6s + var(--i) * 0.3s) ease-out forwards;
+}
+.izv-plot-fill {
+  opacity: 0;
+  animation: izv-show 0.7s 2.4s ease-out forwards;
+}
+.izv-plot-chip,
+.izv-hero-text {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: izv-show 0.6s 2.7s ease-out forwards;
+}
+.izv-hero-text {
+  animation-delay: 0.15s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .izv-canopy,
+  .izv-plot-edge,
+  .izv-plot-vertex,
+  .izv-plot-fill,
+  .izv-plot-chip,
+  .izv-hero-text {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
+  }
+}
