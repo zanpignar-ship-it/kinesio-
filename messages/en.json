@@ -748,9 +748,12 @@
   "legal": {
     "terms": "Terms of use",
     "privacy": "Privacy",
-    "draft": "Draft – a lawyer must review this text before public use.",
     "updated": "Last updated: {date}",
     "termsSections": [
+      {
+        "h": "Provider",
+        "p": "The IZVOR service (izvor.zgradimostran.si) is provided by P & D trgovina, prevozi in druge storitve, d.o.o., Špelina ulica 1, 2000 Maribor, Slovenia, registration no. 1271369000, VAT ID SI94340463. Contact: info@zgradimostran.si."
+      },
       {
         "h": "Purpose",
         "p": "IZVOR is a tool that helps collect and organise data for due diligence under Regulation (EU) 2023/1115 (EUDR). At the user's request it can submit the due diligence statement to the EU Information System through the official interface (TRACES); the user confirms the statement and is responsible for its content."

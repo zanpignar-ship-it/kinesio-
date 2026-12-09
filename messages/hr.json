@@ -751,9 +751,12 @@
   "legal": {
     "terms": "Uvjeti korištenja",
     "privacy": "Privatnost",
-    "draft": "Nacrt – tekst prije javne upotrebe mora pregledati pravnik.",
     "updated": "Zadnja izmjena: {date}",
     "termsSections": [
+      {
+        "h": "Pružatelj usluge",
+        "p": "Uslugu IZVOR (izvor.zgradimostran.si) pruža P & D trgovina, prevozi in druge storitve, d.o.o., Špelina ulica 1, 2000 Maribor, Slovenija, matični broj 1271369000, PDV ID SI94340463. Kontakt: info@zgradimostran.si."
+      },
       {
         "h": "Svrha",
         "p": "IZVOR je alat koji pomaže prikupljati i uređivati podatke za dubinsku analizu prema Uredbi (EU) 2023/1115 (EUDR). Na zahtjev korisnika može podnijeti izjavu o dubinskoj analizi u informacijski sustav EU-a putem službenog sučelja (TRACES); sadržaj izjave potvrđuje i za njega odgovara korisnik."
