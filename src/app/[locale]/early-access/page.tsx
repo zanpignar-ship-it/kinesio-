@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 type Step = { h: string; p: string; alt: string };
-type Role = { label: string; why: string; gains: string[] };
+type Role = { label: string; short: string; why: string; gains: string[] };
 type Dated = { d: string; p: string };
 type Qa = { q: string; a: string };
 

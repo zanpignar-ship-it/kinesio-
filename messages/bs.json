@@ -1214,8 +1214,8 @@
       ]
     },
     "roles": {
-      "h": "Ko ste vi?",
-      "intro": "Odaberite čime se bavite i pročitajte šta vam IZVOR donosi.",
+      "h": "Gdje ste u lancu drveta?",
+      "intro": "Od šume do kupca svako ima svoj zadatak. Odaberite svoj i pogledajte šta vam IZVOR olakšava.",
       "why": "Zašto se to tiče vas",
       "gains": "Šta vam olakšava",
       "langs": "IZVOR radi na slovenskom, hrvatskom, srpskom, bosanskom i engleskom jeziku.",
@@ -1228,7 +1228,8 @@
             "Kupcu je pošaljete preko linka, bez vlastitog računa",
             "Granicu parcele ucrtate na telefonu u šumi",
             "Dozvola za sječu i rješenja sačuvani su uz parcelu"
-          ]
+          ],
+          "short": "Drvo raste na vašoj parceli"
         },
         {
           "label": "Šumar ili izvođač sječe",
@@ -1238,7 +1239,8 @@
             "Dozvolu za sječu priložite parceli",
             "Podatke za svaki tovar pošaljete kupcu linkom",
             "Nema više prepisivanja koordinata s papirića"
-          ]
+          ],
+          "short": "Drvo posiječete i izvučete"
         },
         {
           "label": "Otkupljivač ili dobavljač drveta",
@@ -1248,7 +1250,8 @@
             "Pošiljku složite iz parcela više vlasnika",
             "Kontrolna lista pokazuje koji podaci još nedostaju",
             "Kupac dobija paket s dokazima preko linka ili QR koda"
-          ]
+          ],
+          "short": "Drvo otkupite i prodate dalje"
         },
         {
           "label": "Pilana ili prerađivač drveta",
@@ -1258,7 +1261,8 @@
             "Automatska provjera geolokacije prije predaje",
             "Izjava za TRACES iz podataka pošiljke",
             "Arhiv svih podataka za inspekciju"
-          ]
+          ],
+          "short": "Trupce pilite"
         },
         {
           "label": "Proizvođač proizvoda od drveta",
@@ -1268,7 +1272,8 @@
             "Izjava za izvoz iz podataka pošiljke",
             "Paket s dokazima za kupca na njegovom jeziku",
             "Sve na jednom mjestu, i nakon više godina"
-          ]
+          ],
+          "short": "Od drveta pravite proizvod"
         },
         {
           "label": "Trgovac, uvoznik ili izvoznik",
@@ -1278,7 +1283,8 @@
             "Procjena rizika za zemlju porijekla",
             "Parcele dobavljača izvan EU na istoj karti",
             "Paket za kupca s linkom ili QR kodom"
-          ]
+          ],
+          "short": "Drvo prodajete dalje ili preko granice"
         }
       ]
     }

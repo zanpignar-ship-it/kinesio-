@@ -1211,8 +1211,8 @@
       ]
     },
     "roles": {
-      "h": "Kdo ste?",
-      "intro": "Izberite, kaj delate, in preberite, kaj vam IZVOR prinese.",
+      "h": "Kje ste v verigi lesa?",
+      "intro": "Od gozda do kupca ima vsak svojo nalogo. Izberite svojo in poglejte, kaj vam IZVOR olajša.",
       "why": "Zakaj vas to zadeva",
       "gains": "Kaj vam olajša",
       "langs": "IZVOR deluje v slovenščini, hrvaščini, srbščini, bosanščini in angleščini.",
@@ -1225,7 +1225,8 @@
             "Kupcu jo pošljete prek povezave, brez svojega računa",
             "Mejo parcele zarišete kar na telefonu v gozdu",
             "Dovoljenje za posek in odločbe so shranjeni ob parceli"
-          ]
+          ],
+          "short": "Les raste na vaši parceli"
         },
         {
           "label": "Gozdar ali izvajalec sečnje",
@@ -1235,7 +1236,8 @@
             "Dovoljenje za posek priložite k parceli",
             "Podatke za vsak tovor pošljete kupcu s povezavo",
             "Ni več prepisovanja koordinat z listkov"
-          ]
+          ],
+          "short": "Les posekate in spravite"
         },
         {
           "label": "Odkupovalec ali dobavitelj lesa",
@@ -1245,7 +1247,8 @@
             "Pošiljko sestavite iz parcel več lastnikov",
             "Kontrolni seznam pokaže, kateri podatki še manjkajo",
             "Kupec dobi paket z dokazili s povezavo ali QR kodo"
-          ]
+          ],
+          "short": "Les odkupite in prodate naprej"
         },
         {
           "label": "Žaga ali predelovalec lesa",
@@ -1255,7 +1258,8 @@
             "Samodejno preverjanje geolokacije pred oddajo",
             "Izjava za TRACES iz podatkov pošiljke",
             "Arhiv vseh podatkov za inšpekcijo"
-          ]
+          ],
+          "short": "Hlodovino razžagate"
         },
         {
           "label": "Izdelovalec lesnih izdelkov",
@@ -1265,7 +1269,8 @@
             "Izjava za izvoz iz podatkov pošiljke",
             "Paket z dokazili za kupca v njegovem jeziku",
             "Vse na enem mestu, tudi čez več let"
-          ]
+          ],
+          "short": "Iz lesa naredite izdelek"
         },
         {
           "label": "Trgovec, uvoznik ali izvoznik",
@@ -1275,7 +1280,8 @@
             "Ocena tveganja za državo izvora",
             "Parcele dobaviteljev zunaj EU na isti karti",
             "Paket za kupca s povezavo ali QR kodo"
-          ]
+          ],
+          "short": "Les prodate naprej ali čez mejo"
         }
       ]
     }

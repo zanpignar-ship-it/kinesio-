@@ -1211,8 +1211,8 @@
       ]
     },
     "roles": {
-      "h": "Who are you?",
-      "intro": "Pick what you do and see what IZVOR gives you.",
+      "h": "Where are you in the timber chain?",
+      "intro": "From forest to buyer, everyone has a part to play. Pick yours and see what IZVOR makes easier.",
       "why": "Why this concerns you",
       "gains": "What it makes easier",
       "langs": "IZVOR works in Slovenian, Croatian, Serbian, Bosnian and English.",
@@ -1225,7 +1225,8 @@
             "Send it to your buyer through a link, no account needed",
             "Draw the plot boundary on your phone in the forest",
             "Felling permits and decisions stay with the plot"
-          ]
+          ],
+          "short": "Timber grows on your plot"
         },
         {
           "label": "Forester or logging contractor",
@@ -1235,7 +1236,8 @@
             "Attach the felling permit to the plot",
             "Send each load's data to the buyer with a link",
             "No more copying coordinates from scraps of paper"
-          ]
+          ],
+          "short": "You fell and extract it"
         },
         {
           "label": "Timber buyer or supplier",
@@ -1245,7 +1247,8 @@
             "Build a shipment from several owners' plots",
             "The checklist shows which data is still missing",
             "Your buyer gets an evidence package by link or QR code"
-          ]
+          ],
+          "short": "You buy timber and sell it on"
         },
         {
           "label": "Sawmill or timber processor",
@@ -1255,7 +1258,8 @@
             "Automatic geolocation checks before filing",
             "TRACES statement built from shipment data",
             "An archive of all data for inspections"
-          ]
+          ],
+          "short": "You saw logs into lumber"
         },
         {
           "label": "Wood product manufacturer",
@@ -1265,7 +1269,8 @@
             "Export statement built from shipment data",
             "An evidence package for buyers in their language",
             "Everything in one place, years later too"
-          ]
+          ],
+          "short": "You make products from wood"
         },
         {
           "label": "Trader, importer or exporter",
@@ -1275,7 +1280,8 @@
             "Risk assessment for the country of origin",
             "Suppliers' plots outside the EU on the same map",
             "A buyer package with a link or QR code"
-          ]
+          ],
+          "short": "You sell timber on or across borders"
         }
       ]
     }
