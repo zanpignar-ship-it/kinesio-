@@ -41,10 +41,10 @@ Pozor – neposredna oddaja v TRACES: vmesnik je vgrajen, vendar še ni potrjen 
 
 - Žage in predelovalci lesa, izvozniki, uvozniki in trgovci z lesom (hlodovina, žagan les in drugi lesni izdelki po tarifnih oznakah EUDR).
 - Jeziki vmesnika: slovenščina, hrvaščina, srbščina (latinica), bosanščina, angleščina.
-- Države sedeža podjetja v aplikaciji: glej seznam v nastavitvah (Slovenija, Hrvaška, Srbija, Bosna in Hercegovina ter druge).
+- Države sedeža podjetja v aplikaciji: Slovenija, Hrvaška, Bosna in Hercegovina, Srbija, Črna gora, Severna Makedonija, Avstrija, Italija, Madžarska, Nemčija.
 
 ## Odprto – odloči lastnik
 
-- **Naslov strani za zgodnjo prijavo: še ne obstaja.** Lastna domena (npr. izvor.si) in posebna stran za zgodnjo prijavo še nista postavljeni; obstaja le obrazec za registracijo na razvojnem predogledu, ki ni primeren za oglas.
-- **Kaj dobijo zgodnji prijavljeni: ni določeno.** Cenik in ugodnosti še niso sprejeti.
+- **Naslov strani za zgodnjo prijavo:** https://izvor.zgradimostran.si/sl/early-access (začetna stran https://izvor.zgradimostran.si prav tako vodi na obrazec).
+- **Kaj dobijo zgodnji prijavljeni:** prvi 3 meseci brezplačno in osebna pomoč pri prvem uvozu parcel (predlog; besedilo se spremeni v `messages/*.json`, ključ `early.benefitText`).
 - Roki EUDR v oglasu: velika in srednja podjetja 30. 12. 2026, mikro in mala 30. 6. 2027 (TODO: preveri pred objavo).
