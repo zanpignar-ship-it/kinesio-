@@ -775,29 +775,62 @@
     "privacySections": [
       {
         "h": "Controller",
-        "p": "The data controller will be named when the service is launched. TODO: preveri."
+        "p": [
+          "The IZVOR service (izvor.zgradimostran.si) is operated by P & D trgovina, prevozi in druge storitve, d.o.o., Špelina ulica 1, 2000 Maribor, Slovenia, registration no. 1271369000, VAT ID SI94340463. For any question about personal data, write to info@zgradimostran.si."
+        ]
       },
       {
-        "h": "What data",
-        "p": "Email and password for sign-in, data about your organization, plots (possibly names of forest owners), documents and shipments, and an audit trail of changes."
+        "h": "What data we process",
+        "p": [
+          "For your account: e-mail and password (stored only in hashed form), company name, your role and language.",
+          "Data you enter while working: plots (possibly including forest owners' names), documents, shipments, due diligence statements and an audit trail of changes. For this data your company is the controller; we process it only on your instructions so the service works.",
+          "To protect against abuse we briefly use the IP address and time of the request."
+        ]
       },
       {
         "h": "Purpose and legal basis",
-        "p": "Providing the service (contract) and helping you meet your EUDR obligations (your legal obligation)."
-      },
-      {
-        "h": "Processors",
-        "p": "Supabase (database and storage, EU – Frankfurt) and Vercel (hosting). Satellite imagery is loaded by your browser directly from the map provider (Esri). Your company's data is kept apart from other users' data and you can download all of it at any time."
+        "p": [
+          "We use the data only to provide the service and to help you meet your obligations under the EUDR. The legal basis is the contract (Article 6(1)(b) of the General Data Protection Regulation); protection against abuse is based on our legitimate interest (point (f)).",
+          "We do not sell the data, use it for advertising, or use it for anything other than your work in IZVOR."
+        ]
       },
       {
         "h": "Early-access list",
-        "p": "If you sign up for early access, we keep your e-mail and, if given, company and country. We use them only for the launch notice and the early sign-up offer (basis: your consent). You can withdraw consent at any time; we then delete the data."
+        "p": [
+          "If you sign up for early access, we keep your e-mail and, if given, company and country. We use them only for the launch notice and the early sign-up offer (basis: your consent, point (a)). You can withdraw consent at any time by writing to info@zgradimostran.si; we then delete the data."
+        ]
+      },
+      {
+        "h": "Who has access to the data",
+        "p": [
+          "We use these processors to run the service: Supabase (database and file storage, servers in the EU – Frankfurt) and Vercel Inc. (application hosting). Satellite imagery is loaded by your browser directly from the map provider Esri, which sees your IP address in the process.",
+          "Some of them also process data outside the European Union. Transfers rely on mechanisms set out in the General Data Protection Regulation, such as standard contractual clauses or the EU–US Data Privacy Framework.",
+          "Your company's data is kept apart from other users' data. You can download all of it at any time (ZIP archive)."
+        ]
+      },
+      {
+        "h": "How long we keep data",
+        "p": [
+          "We keep the data while you have an account. When you delete the account, we delete your data too; copies in the provider's backups are overwritten automatically as they rotate. We keep the early-access list until launch and at most one year after it, or until you withdraw consent. IP addresses used against abuse are kept only briefly.",
+          "Note: the EUDR requires you to keep statements and data for 5 years. Download the ZIP archive before deleting your account."
+        ]
+      },
+      {
+        "h": "Cookies",
+        "p": [
+          "IZVOR uses only strictly necessary cookies, with no analytics or advertising, so we do not ask for consent: sb-…-auth-token, lt_org, NEXT_LOCALE. The first keeps you signed in, the second remembers the chosen company (up to 1 year), the third the chosen language."
+        ]
       },
       {
         "h": "Your rights",
-        "p": "Access, rectification, portability (ZIP archive) and erasure (delete account in settings). You can complain to your data protection authority."
+        "p": [
+          "You have the right to access your data, to have it rectified or erased, to restrict or object to processing, and to data portability. You can handle most of this yourself in settings (ZIP download, account deletion); otherwise send your request to info@zgradimostran.si. We reply within one month at the latest.",
+          "If you believe we process your data unlawfully, you can lodge a complaint with the supervisory authority in your country or with ours: Informacijski pooblaščenec Republike Slovenije, Dunajska cesta 22, 1000 Ljubljana, www.ip-rs.si."
+        ]
       }
-    ]
+    ],
+    "company": "P & D trgovina, prevozi in druge storitve, d.o.o., Špelina ulica 1, 2000 Maribor, Slovenia · Reg. no. 1271369000 · VAT ID SI94340463",
+    "contact": "info@zgradimostran.si"
   },
   "members": {
     "email": "Email",

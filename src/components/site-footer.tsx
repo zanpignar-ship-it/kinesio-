@@ -21,11 +21,15 @@ export async function SiteFooter() {
             <Link href="/privacy" className="hover:text-foreground transition-colors">
               {tl('privacy')}
             </Link>
+            <a href={`mailto:${tl('contact')}`} className="hover:text-foreground transition-colors">
+              {tl('contact')}
+            </a>
           </nav>
         </div>
         <p data-testid="disclaimer" className="max-w-3xl text-xs leading-relaxed">
           {t('disclaimer')}
         </p>
+        <p className="text-xs">{tl('company')}</p>
         <nav aria-label={t('language')} className="flex flex-wrap items-center gap-1">
           <Globe className="mr-1 size-4" aria-hidden />
           {routing.locales.map((locale) => (

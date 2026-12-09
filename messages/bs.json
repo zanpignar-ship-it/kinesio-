@@ -778,29 +778,62 @@
     "privacySections": [
       {
         "h": "Kontrolor",
-        "p": "Kontrolor ličnih podataka bit će naveden pri objavi usluge. TODO: preveri."
+        "p": [
+          "Uslugom IZVOR (izvor.zgradimostran.si) upravlja P & D trgovina, prevozi in druge storitve, d.o.o., Špelina ulica 1, 2000 Maribor, Slovenija, matični broj 1271369000, PDV broj SI94340463. Za sva pitanja o ličnim podacima pišite nam na info@zgradimostran.si."
+        ]
       },
       {
-        "h": "Koji podaci",
-        "p": "E-adresa i lozinka za prijavu, podaci o organizaciji, parcelama (moguće i imena vlasnika šuma), dokumentima i pošiljkama te revizijski trag izmjena."
+        "h": "Koje podatke obrađujemo",
+        "p": [
+          "Za vaš račun: e-adresa i lozinka (čuva se samo u šifriranom obliku), naziv firme, vaša uloga i jezik.",
+          "Podaci koje unosite pri radu: parcele (moguće i imena vlasnika šuma), dokumenti, pošiljke, izjave o dužnoj pažnji i revizijski trag izmjena. Za te podatke kontrolor je vaša firma, a mi ih obrađujemo samo po vašem nalogu kako bi usluga radila.",
+          "Radi zaštite od zloupotrebe kratko koristimo i IP adresu i vrijeme zahtjeva."
+        ]
       },
       {
         "h": "Svrha i pravni osnov",
-        "p": "Pružanje usluge (ugovor) i ispunjavanje obaveza korisnika prema EUDR (zakonska obaveza korisnika)."
-      },
-      {
-        "h": "Obrađivači",
-        "p": "Supabase (baza i pohrana, EU – Frankfurt) i Vercel (hosting). Satelitske podloge vaš preglednik učitava direktno od pružaoca mapa (Esri). Podaci vašeg preduzeća odvojeni su od podataka drugih korisnika i možete ih bilo kada preuzeti u cijelosti."
+        "p": [
+          "Podatke koristimo samo za pružanje usluge i pomoć u ispunjavanju vaših obaveza prema uredbi EUDR. Pravni osnov je ugovor (član 6. stav 1. tačka (b) Opće uredbe o zaštiti podataka), a zaštita od zloupotrebe zasniva se na našem legitimnom interesu (tačka (f)).",
+          "Podatke ne prodajemo, ne koristimo ih za oglašavanje niti za bilo šta drugo osim vašeg rada u IZVOR-u."
+        ]
       },
       {
         "h": "Spisak za rani pristup",
-        "p": "Ako se prijavite za rani pristup, čuvamo vašu e-adresu i po želji firmu i državu. Koristimo ih samo za obavijest pri pokretanju i ponudu za rane prijave (osnov: vaša saglasnost). Saglasnost možete bilo kada povući; tada podatke brišemo."
+        "p": [
+          "Ako se prijavite za rani pristup, čuvamo vašu e-adresu i, po želji, firmu i državu. Koristimo ih samo za obavijest pri pokretanju i ponudu za rane prijave (osnov: vaša saglasnost, tačka (a)). Saglasnost možete bilo kada povući porukom na info@zgradimostran.si; tada podatke brišemo."
+        ]
+      },
+      {
+        "h": "Ko ima pristup podacima",
+        "p": [
+          "Za rad usluge koristimo ove obrađivače: Supabase (baza i pohrana datoteka, serveri u EU – Frankfurt) i Vercel Inc. (hosting aplikacije). Satelitske podloge vaš preglednik učitava direktno od pružaoca mapa Esri, koji pritom vidi vašu IP adresu.",
+          "Neki od njih podatke obrađuju i izvan Evropske unije. Prijenos se zasniva na mehanizmima Opće uredbe o zaštiti podataka, npr. standardnim ugovornim klauzulama ili okviru EU–SAD za privatnost podataka.",
+          "Podaci vaše firme odvojeni su od podataka drugih korisnika. Bilo kada ih možete preuzeti u cijelosti (ZIP arhiva)."
+        ]
+      },
+      {
+        "h": "Koliko dugo čuvamo podatke",
+        "p": [
+          "Podatke čuvamo dok imate račun. Kada izbrišete račun, brišemo i vaše podatke; u sigurnosnim kopijama pružaoca automatski se prepisuju njihovim redovnim ciklusom. Spisak za rani pristup čuvamo do pokretanja i najviše godinu dana poslije toga ili do povlačenja saglasnosti. IP adrese za zaštitu od zloupotrebe čuvamo samo kratko.",
+          "Pažnja: EUDR od vas zahtijeva da izjave i podatke čuvate 5 godina. Prije brisanja računa zato preuzmite ZIP arhivu."
+        ]
+      },
+      {
+        "h": "Kolačići",
+        "p": [
+          "IZVOR koristi samo neophodne kolačiće, bez analitike i oglašavanja, pa vas ne pitamo za saglasnost: sb-…-auth-token, lt_org, NEXT_LOCALE. Prvi čuva vašu prijavu, drugi pamti odabranu firmu (do 1 godine), treći odabrani jezik."
+        ]
       },
       {
         "h": "Vaša prava",
-        "p": "Pristup, ispravka, prenosivost (ZIP arhiva) i brisanje (brisanje računa u postavkama). Prigovor možete podnijeti nadzornom organu (u BiH Agencija za zaštitu ličnih podataka)."
+        "p": [
+          "Imate pravo na pristup svojim podacima, njihovu ispravku ili brisanje, ograničenje obrade, prigovor na obradu i prenosivost podataka. Većinu možete urediti sami u postavkama (preuzimanje ZIP arhive, brisanje računa), a inače zahtjev pošaljite na info@zgradimostran.si. Odgovaramo najkasnije u roku od mjesec dana.",
+          "Ako smatrate da vaše podatke obrađujemo suprotno propisima, možete podnijeti pritužbu nadzornom organu u svojoj državi ili našem nadležnom organu: Informacijski pooblaščenec Republike Slovenije, Dunajska cesta 22, 1000 Ljubljana, www.ip-rs.si."
+        ]
       }
-    ]
+    ],
+    "company": "P & D trgovina, prevozi in druge storitve, d.o.o., Špelina ulica 1, 2000 Maribor, Slovenija · Matični broj 1271369000 · PDV broj SI94340463",
+    "contact": "info@zgradimostran.si"
   },
   "members": {
     "email": "E-pošta",

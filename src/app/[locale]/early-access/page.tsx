@@ -12,7 +12,23 @@ import { joinEarlyAccess } from './actions';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'early' });
-  return { title: t('metaTitle'), description: t('hero.subtitle') };
+  const title = `IZVOR – ${t('hero.title')}`;
+  const description = t('hero.subtitle');
+  return {
+    title,
+    description,
+    alternates: { canonical: `/${locale}/early-access` },
+    openGraph: {
+      title,
+      description,
+      url: `/${locale}/early-access`,
+      siteName: 'IZVOR',
+      type: 'website',
+      locale,
+      images: [{ url: '/og/izvor.png', width: 1200, height: 630 }],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: ['/og/izvor.png'] },
+  };
 }
 
 type Step = { h: string; p: string; alt: string };

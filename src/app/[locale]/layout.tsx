@@ -21,7 +21,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'home' });
-  return { title: `IZVOR – ${t('title')}`, description: t('subtitle') };
+  return {
+    metadataBase: new URL('https://izvor.zgradimostran.si'),
+    title: `IZVOR – ${t('title')}`,
+    description: t('subtitle'),
+    openGraph: { siteName: 'IZVOR', type: 'website', locale, images: [{ url: '/og/izvor.png', width: 1200, height: 630 }] },
+    twitter: { card: 'summary_large_image' },
+  };
 }
 
 export default async function LocaleLayout({ children, params }: Props) {

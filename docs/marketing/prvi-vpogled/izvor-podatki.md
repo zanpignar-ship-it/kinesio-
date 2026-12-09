@@ -1,6 +1,6 @@
 # IZVOR – podatki za objavo »Prvi vpogled v Izvor«
 
-Stanje: 6. 12. 2026. Posnetki so iz razvojne različice z izmišljenimi demo podatki (podjetje »Žaga Smrečje d.o.o.«, dobavitelji, kupci, parcele in količine niso resnični).
+Stanje: 9. 12. 2026 (posnetki z novim logotipom). Posnetki so iz razvojne različice z izmišljenimi demo podatki (podjetje »Žaga Smrečje d.o.o.«, dobavitelji, kupci, parcele in količine niso resnični).
 
 ## Barve (HEX)
 
@@ -49,3 +49,9 @@ Pozor – neposredna oddaja v TRACES: vmesnik je vgrajen, vendar še ni potrjen 
 - **Naslov strani za zgodnjo prijavo:** https://izvor.zgradimostran.si/sl/early-access (začetna stran https://izvor.zgradimostran.si prav tako vodi na obrazec).
 - **Kaj dobijo zgodnji prijavljeni:** 20 % popusta na prvo leto uporabe in osebna pomoč pri prvem uvozu parcel (besedilo se spremeni v `messages/*.json`, ključ `early.benefitText`).
 - Roki EUDR v oglasu: velika in srednja podjetja 30. 12. 2026, mikro in mala 30. 6. 2027 (TODO: preveri pred objavo).
+
+## Objava
+
+- Ponudnik storitve: P & D trgovina, prevozi in druge storitve, d.o.o., Špelina ulica 1, 2000 Maribor (matična št. 1271369000, ID za DDV SI94340463), kontakt info@zgradimostran.si – enako kot na zgradimostran.si.
+- Zasebnost: https://izvor.zgradimostran.si/sl/privacy (samo nujni piškotki, zato pasica za piškotke ni potrebna).
+- Predogled povezave (Facebook, LinkedIn, WhatsApp): slika `public/og/izvor.png` (1200 × 630), naslov »IZVOR – Vsak hlod ima svoj gozd.«.
