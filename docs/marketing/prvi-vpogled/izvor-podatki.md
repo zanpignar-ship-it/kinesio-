@@ -46,5 +46,5 @@ Pozor – neposredna oddaja v TRACES: vmesnik je vgrajen, vendar še ni potrjen 
 ## Odprto – odloči lastnik
 
 - **Naslov strani za zgodnjo prijavo:** https://izvor.zgradimostran.si/sl/early-access (začetna stran https://izvor.zgradimostran.si prav tako vodi na obrazec).
-- **Kaj dobijo zgodnji prijavljeni:** prvi 3 meseci brezplačno in osebna pomoč pri prvem uvozu parcel (predlog; besedilo se spremeni v `messages/*.json`, ključ `early.benefitText`).
+- **Kaj dobijo zgodnji prijavljeni:** 20 % popusta na prvo leto uporabe in osebna pomoč pri prvem uvozu parcel (besedilo se spremeni v `messages/*.json`, ključ `early.benefitText`).
 - Roki EUDR v oglasu: velika in srednja podjetja 30. 12. 2026, mikro in mala 30. 6. 2027 (TODO: preveri pred objavo).
