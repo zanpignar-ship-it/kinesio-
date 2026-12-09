@@ -1,5 +1,7 @@
 'use server';
 
+import { after } from 'next/server';
+import { notifySignup } from '@/lib/early-access/notify';
 import { earlyAccessSchema } from '@/lib/early-access/schema';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -21,5 +23,7 @@ export async function joinEarlyAccess(_prev: EarlyAccessState, formData: FormDat
   // The database never says whether the address was already on the list, so the answer is the same either way.
   const { error } = await supabase.rpc('join_early_access', { p_email: email, p_company: company, p_country: country, p_locale: locale });
   if (error) return { error: 'early.errors.unknown', fields };
+  // The e-mail to the team goes out after the answer, so the visitor never waits for it.
+  after(() => notifySignup({ email, company, country, locale }));
   return { ok: true };
 }
