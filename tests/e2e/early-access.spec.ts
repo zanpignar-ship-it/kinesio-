@@ -30,3 +30,17 @@ test('signing up twice with the same address looks the same', async ({ page }) =
     await expect(page.getByTestId('early-done')).toBeVisible();
   }
 });
+
+test('choosing a role shows what IZVOR gives that role', async ({ page }) => {
+  const roles = (
+    JSON.parse(readFileSync(new URL('../../messages/sl.json', import.meta.url), 'utf8')) as { early: { roles: { items: { label: string; why: string }[] } } }
+  ).early.roles.items;
+  await page.goto('/sl/early-access');
+  const panel = page.getByRole('tabpanel');
+  await expect(panel).toContainText(roles[0]!.why);
+  await page.getByRole('tab', { name: roles[4]!.label }).click();
+  await expect(page.getByRole('tab', { name: roles[4]!.label })).toHaveAttribute('aria-selected', 'true');
+  await expect(panel).toContainText(roles[4]!.why);
+  await page.keyboard.press('ArrowRight');
+  await expect(panel).toContainText(roles[5]!.why);
+});

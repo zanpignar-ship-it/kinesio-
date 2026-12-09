@@ -787,7 +787,7 @@
       },
       {
         "h": "Obdelovalci",
-        "p": "Supabase (baza in shramba, EU – Frankfurt) in Vercel (gostovanje). Satelitske podlage naloži vaš brskalnik neposredno od ponudnika zemljevidov (Esri)."
+        "p": "Supabase (baza in shramba, EU – Frankfurt) in Vercel (gostovanje). Satelitske podlage naloži vaš brskalnik neposredno od ponudnika zemljevidov (Esri). Podatki vašega podjetja so ločeni od podatkov drugih uporabnikov in jih lahko kadarkoli prenesete v celoti."
       },
       {
         "h": "Seznam za zgodnji dostop",
@@ -1175,24 +1175,6 @@
         ]
       ]
     },
-    "who": {
-      "h": "Za koga je",
-      "items": [
-        {
-          "h": "Žage in predelovalci lesa",
-          "p": "Les kupujete od lastnikov gozdov in gozdnih gospodarstev. Parcele in dovoljenja zberete enkrat in jih uporabite za vse pošiljke."
-        },
-        {
-          "h": "Trgovci, uvozniki in izvozniki",
-          "p": "Les vozite čez mejo ali ga prodajate naprej. Izjava, ocena tveganja in dokazila so za vsako pošiljko na enem mestu."
-        },
-        {
-          "h": "Lastniki gozdov",
-          "p": "Kupec od vas potrebuje lokacijo parcele. Vnesete jo sami prek povezave, ki vam jo pošlje, brez svojega računa."
-        }
-      ],
-      "langs": "IZVOR deluje v slovenščini, hrvaščini, srbščini, bosanščini in angleščini."
-    },
     "when": {
       "h": "Kdaj začeti",
       "items": [
@@ -1215,16 +1197,8 @@
       "h": "Pogosta vprašanja",
       "items": [
         {
-          "q": "Koliko stane?",
-          "a": "Cenik objavimo ob zagonu. Kdor se prijavi na zgodnji dostop, dobi 20 % popusta na prvo leto uporabe."
-        },
-        {
           "q": "Ali IZVOR odda izjavo namesto mene?",
-          "a": "IZVOR izjavo pripravi, odgovornost za njeno vsebino pa po EUDR ostane vaša. Neposredno oddajo v TRACES ravno preizkušamo; do takrat podatke iz IZVORA prenesete v TRACES sami."
-        },
-        {
-          "q": "Kje so shranjeni moji podatki?",
-          "a": "Na strežnikih v EU (Frankfurt). Podatki vašega podjetja so ločeni od drugih in jih lahko kadarkoli prenesete v celoti."
+          "a": "IZVOR izjavo pripravi in jo odda v informacijski sistem EU (TRACES). Za njeno vsebino po EUDR odgovarjate vi, zato jo pred oddajo pregledate in potrdite."
         },
         {
           "q": "Kaj potrebujem za uporabo?",
@@ -1233,6 +1207,75 @@
         {
           "q": "Me prijava na zgodnji dostop k čemu obvezuje?",
           "a": "Ne. Ko IZVOR odpremo, vam pišemo, ponudba s popustom pa velja za vas."
+        }
+      ]
+    },
+    "roles": {
+      "h": "Kdo ste?",
+      "intro": "Izberite, kaj delate, in preberite, kaj vam IZVOR prinese.",
+      "why": "Zakaj vas to zadeva",
+      "gains": "Kaj vam olajša",
+      "langs": "IZVOR deluje v slovenščini, hrvaščini, srbščini, bosanščini in angleščini.",
+      "items": [
+        {
+          "label": "Lastnik gozda",
+          "why": "Kdor od vas kupi les, mora po EUDR za vsak tovor vedeti, s katere parcele izvira. Brez lokacije vaše parcele bo kupec težko prevzel vaš les. Če les sami prodajate naprej, imate enake obveznosti tudi vi.",
+          "gains": [
+            "Parcelo vnesete enkrat in jo uporabite za vse prodaje",
+            "Kupcu jo pošljete prek povezave, brez svojega računa",
+            "Mejo parcele zarišete kar na telefonu v gozdu",
+            "Dovoljenje za posek in odločbe so shranjeni ob parceli"
+          ]
+        },
+        {
+          "label": "Gozdar ali izvajalec sečnje",
+          "why": "Les, ki ga posekate, mora na poti do kupca imeti zraven lokacijo parcele in dovoljenje. Kdor zna to podati hitro in brez napak, je za lastnike in kupce zanesljivejši partner.",
+          "gains": [
+            "Parcelo zarišete na telefonu na mestu poseka",
+            "Dovoljenje za posek priložite k parceli",
+            "Podatke za vsak tovor pošljete kupcu s povezavo",
+            "Ni več prepisovanja koordinat z listkov"
+          ]
+        },
+        {
+          "label": "Odkupovalec ali dobavitelj lesa",
+          "why": "Les kupujete od več lastnikov in ga prodajate naprej. Vsak vaš kupec bo za vsak tovor zahteval parcele in dokazila, zato morate imeti podatke vseh lastnikov urejene na enem mestu.",
+          "gains": [
+            "Lastnikom pošljete povezavo in parcele vnesejo sami",
+            "Pošiljko sestavite iz parcel več lastnikov",
+            "Kontrolni seznam pokaže, kateri podatki še manjkajo",
+            "Kupec dobi paket z dokazili s povezavo ali QR kodo"
+          ]
+        },
+        {
+          "label": "Žaga ali predelovalec lesa",
+          "why": "Hlodovino kupujete od lastnikov gozdov in dobaviteljev. Za les, ki ga daste na trg ali izvozite, morate dokazati izvor in oddati izjavo o skrbnem pregledu.",
+          "gains": [
+            "Parcele dobaviteljev zberete enkrat in jih uporabljate ves čas",
+            "Samodejno preverjanje geolokacije pred oddajo",
+            "Izjava za TRACES iz podatkov pošiljke",
+            "Arhiv vseh podatkov za inšpekcijo"
+          ]
+        },
+        {
+          "label": "Izdelovalec lesnih izdelkov",
+          "why": "Pohištvo, palete, peleti, plošče in drugi lesni izdelki so prav tako zajeti v EUDR. Vaši kupci, posebej v tujini, bodo zahtevali dokaz, iz katerega gozda je les v izdelku.",
+          "gains": [
+            "Pri pošiljki vodite reference izjav vaših dobaviteljev",
+            "Izjava za izvoz iz podatkov pošiljke",
+            "Paket z dokazili za kupca v njegovem jeziku",
+            "Vse na enem mestu, tudi čez več let"
+          ]
+        },
+        {
+          "label": "Trgovec, uvoznik ali izvoznik",
+          "why": "Če les uvažate v EU, na primer iz Bosne in Hercegovine ali Srbije, ali ga izvažate, ste vi tisti, ki odda izjavo o skrbnem pregledu. Kupci v EU bodo zahtevali njeno referenčno številko.",
+          "gains": [
+            "Izjava za uvoz ali izvoz iz podatkov pošiljke",
+            "Ocena tveganja za državo izvora",
+            "Parcele dobaviteljev zunaj EU na isti karti",
+            "Paket za kupca s povezavo ali QR kodo"
+          ]
         }
       ]
     }

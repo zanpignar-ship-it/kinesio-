@@ -790,7 +790,7 @@
       },
       {
         "h": "Obrađivači",
-        "p": "Supabase (baza i skladište, EU – Frankfurt) i Vercel (hosting). Satelitske podloge vaš pregledač učitava direktno od pružaoca mapa (Esri)."
+        "p": "Supabase (baza i skladište, EU – Frankfurt) i Vercel (hosting). Satelitske podloge vaš pregledač učitava direktno od pružaoca mapa (Esri). Podaci vašeg preduzeća odvojeni su od podataka drugih korisnika i možete ih bilo kada preuzeti u celosti."
       },
       {
         "h": "Spisak za rani pristup",
@@ -1178,24 +1178,6 @@
         ]
       ]
     },
-    "who": {
-      "h": "Za koga je",
-      "items": [
-        {
-          "h": "Pilane i prerađivači drveta",
-          "p": "Drvo kupujete od vlasnika šuma i šumskih gazdinstava. Parcele i dozvole prikupite jednom i koristite ih za sve pošiljke."
-        },
-        {
-          "h": "Trgovci, uvoznici i izvoznici",
-          "p": "Drvo vozite preko granice ili ga prodajete dalje. Izjava, procena rizika i dokazi su za svaku pošiljku na jednom mestu."
-        },
-        {
-          "h": "Vlasnici šuma",
-          "p": "Kupac od vas treba lokaciju parcele. Unesete je sami preko linka koji vam pošalje, bez sopstvenog naloga."
-        }
-      ],
-      "langs": "IZVOR radi na slovenačkom, hrvatskom, srpskom, bosanskom i engleskom jeziku."
-    },
     "when": {
       "h": "Kada početi",
       "items": [
@@ -1218,16 +1200,8 @@
       "h": "Česta pitanja",
       "items": [
         {
-          "q": "Koliko košta?",
-          "a": "Cenovnik objavljujemo pri pokretanju. Ko se prijavi za rani pristup, dobija 20 % popusta na prvu godinu korišćenja."
-        },
-        {
           "q": "Da li IZVOR predaje izjavu umesto mene?",
-          "a": "IZVOR izjavu priprema, a odgovornost za njen sadržaj prema EUDR-u ostaje vaša. Direktnu predaju u TRACES upravo testiramo; do tada podatke iz IZVORA prenosite u TRACES sami."
-        },
-        {
-          "q": "Gde su sačuvani moji podaci?",
-          "a": "Na serverima u EU (Frankfurt). Podaci vašeg preduzeća odvojeni su od drugih i možete ih bilo kada preuzeti u celosti."
+          "a": "IZVOR izjavu priprema i predaje je u informacioni sistem EU (TRACES). Za njen sadržaj prema EUDR-u odgovarate vi, pa je pre predaje pregledate i potvrdite."
         },
         {
           "q": "Šta mi treba za korišćenje?",
@@ -1236,6 +1210,75 @@
         {
           "q": "Da li me prijava za rani pristup na nešto obavezuje?",
           "a": "Ne. Kada pokrenemo IZVOR, javićemo vam se, a ponuda sa popustom važi za vas."
+        }
+      ]
+    },
+    "roles": {
+      "h": "Ko ste vi?",
+      "intro": "Izaberite čime se bavite i pročitajte šta vam IZVOR donosi.",
+      "why": "Zašto se to tiče vas",
+      "gains": "Šta vam olakšava",
+      "langs": "IZVOR radi na slovenačkom, hrvatskom, srpskom, bosanskom i engleskom jeziku.",
+      "items": [
+        {
+          "label": "Vlasnik šume",
+          "why": "Ko od vas kupi drvo, prema EUDR-u za svaki tovar mora da zna sa koje parcele potiče. Bez lokacije vaše parcele kupac će teško preuzeti vaše drvo. Ako drvo sami prodajete dalje, iste obaveze imate i vi.",
+          "gains": [
+            "Parcelu unesete jednom i koristite je za sve prodaje",
+            "Kupcu je pošaljete preko linka, bez sopstvenog naloga",
+            "Granicu parcele ucrtate na telefonu u šumi",
+            "Dozvola za seču i rešenja sačuvani su uz parcelu"
+          ]
+        },
+        {
+          "label": "Šumar ili izvođač seče",
+          "why": "Drvo koje posečete mora na putu do kupca imati lokaciju parcele i dozvolu. Ko to ume da da brzo i bez grešaka, pouzdaniji je partner vlasnicima i kupcima.",
+          "gains": [
+            "Parcelu ucrtate na telefonu na mestu seče",
+            "Dozvolu za seču priložite parceli",
+            "Podatke za svaki tovar pošaljete kupcu linkom",
+            "Nema više prepisivanja koordinata sa papirića"
+          ]
+        },
+        {
+          "label": "Otkupljivač ili dobavljač drveta",
+          "why": "Drvo kupujete od više vlasnika i prodajete ga dalje. Svaki vaš kupac za svaki tovar tražiće parcele i dokaze, pa podatke svih vlasnika morate imati na jednom mestu.",
+          "gains": [
+            "Vlasnicima pošaljete link i oni sami unesu parcele",
+            "Pošiljku sastavite iz parcela više vlasnika",
+            "Kontrolna lista pokazuje koji podaci još nedostaju",
+            "Kupac dobija paket sa dokazima preko linka ili QR koda"
+          ]
+        },
+        {
+          "label": "Pilana ili prerađivač drveta",
+          "why": "Trupce kupujete od vlasnika šuma i dobavljača. Za drvo koje stavljate na tržište ili izvozite morate da dokažete poreklo i predate izjavu o dužnoj pažnji.",
+          "gains": [
+            "Parcele dobavljača prikupite jednom i koristite ih stalno",
+            "Automatska provera geolokacije pre predaje",
+            "Izjava za TRACES iz podataka pošiljke",
+            "Arhiva svih podataka za inspekciju"
+          ]
+        },
+        {
+          "label": "Proizvođač proizvoda od drveta",
+          "why": "Nameštaj, palete, peleti, ploče i drugi proizvodi od drveta takođe su obuhvaćeni EUDR-om. Vaši kupci, posebno u inostranstvu, tražiće dokaz iz koje šume je drvo u proizvodu.",
+          "gains": [
+            "Uz pošiljku vodite reference izjava vaših dobavljača",
+            "Izjava za izvoz iz podataka pošiljke",
+            "Paket sa dokazima za kupca na njegovom jeziku",
+            "Sve na jednom mestu, i posle više godina"
+          ]
+        },
+        {
+          "label": "Trgovac, uvoznik ili izvoznik",
+          "why": "Ako drvo uvozite u EU ili ga izvozite iz EU, vi ste ti koji predaju izjavu o dužnoj pažnji. Kupci u EU tražiće njen referentni broj.",
+          "gains": [
+            "Izjava za uvoz ili izvoz iz podataka pošiljke",
+            "Procena rizika za zemlju porekla",
+            "Parcele dobavljača van EU na istoj mapi",
+            "Paket za kupca sa linkom ili QR kodom"
+          ]
         }
       ]
     }

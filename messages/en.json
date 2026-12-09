@@ -787,7 +787,7 @@
       },
       {
         "h": "Processors",
-        "p": "Supabase (database and storage, EU – Frankfurt) and Vercel (hosting). Satellite imagery is loaded by your browser directly from the map provider (Esri)."
+        "p": "Supabase (database and storage, EU – Frankfurt) and Vercel (hosting). Satellite imagery is loaded by your browser directly from the map provider (Esri). Your company's data is kept apart from other users' data and you can download all of it at any time."
       },
       {
         "h": "Early-access list",
@@ -1175,24 +1175,6 @@
         ]
       ]
     },
-    "who": {
-      "h": "Who it is for",
-      "items": [
-        {
-          "h": "Sawmills and timber processors",
-          "p": "You buy timber from forest owners and forest enterprises. Collect plots and permits once and use them for every shipment."
-        },
-        {
-          "h": "Traders, importers and exporters",
-          "p": "You move timber across borders or sell it on. Statement, risk assessment and evidence sit together for each shipment."
-        },
-        {
-          "h": "Forest owners",
-          "p": "Your buyer needs the location of your plot. Enter it yourself through the link they send you, no account needed."
-        }
-      ],
-      "langs": "IZVOR works in Slovenian, Croatian, Serbian, Bosnian and English."
-    },
     "when": {
       "h": "When to start",
       "items": [
@@ -1215,16 +1197,8 @@
       "h": "Questions",
       "items": [
         {
-          "q": "How much does it cost?",
-          "a": "We publish pricing at launch. Everyone who signs up for early access gets 20% off the first year."
-        },
-        {
           "q": "Does IZVOR file the statement for me?",
-          "a": "IZVOR prepares the statement; under the EUDR you remain responsible for its content. We are testing direct filing to TRACES right now; until then you carry the data from IZVOR into TRACES yourself."
-        },
-        {
-          "q": "Where is my data stored?",
-          "a": "On servers in the EU (Frankfurt). Your company's data is kept apart from others and you can download all of it at any time."
+          "a": "IZVOR prepares the statement and files it in the EU information system (TRACES). Under the EUDR you are responsible for its content, so you review and confirm it before it is filed."
         },
         {
           "q": "What do I need to use it?",
@@ -1233,6 +1207,75 @@
         {
           "q": "Does signing up for early access commit me to anything?",
           "a": "No. We write to you when IZVOR opens, and the discount offer is yours."
+        }
+      ]
+    },
+    "roles": {
+      "h": "Who are you?",
+      "intro": "Pick what you do and see what IZVOR gives you.",
+      "why": "Why this concerns you",
+      "gains": "What it makes easier",
+      "langs": "IZVOR works in Slovenian, Croatian, Serbian, Bosnian and English.",
+      "items": [
+        {
+          "label": "Forest owner",
+          "why": "Under the EUDR, whoever buys your timber must know, for every load, which plot it came from. Without your plot location a buyer will struggle to take your timber. If you sell timber on yourself, the same duties apply to you.",
+          "gains": [
+            "Enter a plot once and use it for every sale",
+            "Send it to your buyer through a link, no account needed",
+            "Draw the plot boundary on your phone in the forest",
+            "Felling permits and decisions stay with the plot"
+          ]
+        },
+        {
+          "label": "Forester or logging contractor",
+          "why": "Timber you fell must travel to the buyer with its plot location and permit. Whoever can provide that quickly and without mistakes is the more reliable partner for owners and buyers.",
+          "gains": [
+            "Draw the plot on your phone at the felling site",
+            "Attach the felling permit to the plot",
+            "Send each load's data to the buyer with a link",
+            "No more copying coordinates from scraps of paper"
+          ]
+        },
+        {
+          "label": "Timber buyer or supplier",
+          "why": "You buy timber from many owners and sell it on. Each of your buyers will ask for plots and evidence for every load, so you need all owners' data in one place.",
+          "gains": [
+            "Send owners a link and they add their own plots",
+            "Build a shipment from several owners' plots",
+            "The checklist shows which data is still missing",
+            "Your buyer gets an evidence package by link or QR code"
+          ]
+        },
+        {
+          "label": "Sawmill or timber processor",
+          "why": "You buy logs from forest owners and suppliers. For timber you place on the market or export, you must prove its origin and file a due diligence statement.",
+          "gains": [
+            "Collect suppliers' plots once and keep using them",
+            "Automatic geolocation checks before filing",
+            "TRACES statement built from shipment data",
+            "An archive of all data for inspections"
+          ]
+        },
+        {
+          "label": "Wood product manufacturer",
+          "why": "Furniture, pallets, pellets, boards and other wood products are covered by the EUDR too. Your buyers, especially abroad, will ask for proof of which forest the wood in your product came from.",
+          "gains": [
+            "Keep your suppliers' statement references with each shipment",
+            "Export statement built from shipment data",
+            "An evidence package for buyers in their language",
+            "Everything in one place, years later too"
+          ]
+        },
+        {
+          "label": "Trader, importer or exporter",
+          "why": "If you import timber into the EU or export it, you are the one who files the due diligence statement. Buyers in the EU will ask for its reference number.",
+          "gains": [
+            "Import or export statement from shipment data",
+            "Risk assessment for the country of origin",
+            "Suppliers' plots outside the EU on the same map",
+            "A buyer package with a link or QR code"
+          ]
         }
       ]
     }

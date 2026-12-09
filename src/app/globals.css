@@ -335,3 +335,17 @@
     stroke-dashoffset: 0;
   }
 }
+@keyframes izv-role-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.izv-role-panel {
+  animation: izv-role-in 0.25s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .izv-role-panel {
+    animation: none;
+  }
+}

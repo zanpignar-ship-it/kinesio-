@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { ArrowDown, ArrowRight, CheckCircle2, Gift, Plus, Trees, Truck, Warehouse } from 'lucide-react';
+import { ArrowDown, ArrowRight, CheckCircle2, Gift, Plus } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LogoMark } from '@/components/brand/logo';
 import { EarlyAccessForm } from '@/components/early-access/early-access-form';
 import { ForestCanopy, TracedPlot } from '@/components/early-access/forest-hero-art';
+import { RolePicker } from '@/components/early-access/role-picker';
 import { Button } from '@/components/ui/button';
 import { joinEarlyAccess } from './actions';
 
@@ -15,12 +16,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 type Step = { h: string; p: string; alt: string };
-type Item = { h: string; p: string };
+type Role = { label: string; why: string; gains: string[] };
 type Dated = { d: string; p: string };
 type Qa = { q: string; a: string };
 
 const STEP_IMAGES = ['/early/parcela.webp', '/early/pregled.webp', '/early/izjava.webp'];
-const WHO_ICONS = [Warehouse, Truck, Trees];
 
 export default async function EarlyAccessPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -30,7 +30,7 @@ export default async function EarlyAccessPage({ params }: { params: Promise<{ lo
   const home = await getTranslations('home');
   const steps = t.raw('how.steps') as Step[];
   const rows = t.raw('change.rows') as [string, string][];
-  const who = t.raw('who.items') as Item[];
+  const roles = t.raw('roles.items') as Role[];
   const when = t.raw('when.items') as Dated[];
   const faq = t.raw('faq.items') as Qa[];
   const what = t.raw('what.p') as string[];
@@ -50,14 +50,17 @@ export default async function EarlyAccessPage({ params }: { params: Promise<{ lo
             <LogoMark className="size-8" />
             {common('appName')}
           </span>
-          <a href="#prijava" className="text-foreground/90 hover:text-foreground hidden rounded-md px-2 py-1 text-sm font-medium underline-offset-4 hover:underline sm:block">
+          <a
+            href="#prijava"
+            className="text-foreground/90 hover:text-foreground hidden rounded-md px-2 py-1 text-sm font-medium underline-offset-4 hover:underline sm:block"
+          >
             {home('ctaEarly')}
           </a>
         </div>
 
-        <div className="absolute top-[13%] left-1/2 w-[84vw] max-w-[460px] -translate-x-1/2 lg:top-[44%] lg:right-[5%] lg:left-auto lg:w-[36vw] lg:max-w-[560px] lg:translate-x-0 lg:-translate-y-1/2">
+        <div className="absolute top-[10%] left-1/2 w-[76vw] max-w-[440px] -translate-x-1/2 lg:top-[44%] lg:right-[5%] lg:left-auto lg:w-[36vw] lg:max-w-[560px] lg:translate-x-0 lg:-translate-y-1/2">
           <TracedPlot className="w-full drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)]" />
-          <p className="izv-plot-chip glass absolute right-[2%] -bottom-3 flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium">
+          <p className="izv-plot-chip glass mt-5 ml-auto flex w-fit items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium">
             <CheckCircle2 className="text-primary size-4" aria-hidden />
             {t('hero.plotOk')}
             <span className="text-muted-foreground">{t('hero.plotArea')}</span>
@@ -82,6 +85,17 @@ export default async function EarlyAccessPage({ params }: { params: Promise<{ lo
       </section>
 
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-28 px-4 py-24 sm:gap-36 sm:px-6 sm:py-32">
+        <section aria-labelledby="kdo" className="flex flex-col gap-8">
+          <div className="flex max-w-[52ch] flex-col gap-3">
+            <h2 id="kdo" className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              {t('roles.h')}
+            </h2>
+            <p className="text-muted-foreground text-lg">{t('roles.intro')}</p>
+          </div>
+          <RolePicker roles={roles} whyLabel={t('roles.why')} gainsLabel={t('roles.gains')} />
+          <p className="text-muted-foreground text-sm">{t('roles.langs')}</p>
+        </section>
+
         <section aria-labelledby="kaj" className="grid gap-6 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <h2 id="kaj" className="text-3xl font-semibold tracking-tight sm:text-4xl">
             {t('what.h')}
@@ -147,25 +161,6 @@ export default async function EarlyAccessPage({ params }: { params: Promise<{ lo
               ))}
             </ul>
           </div>
-        </section>
-
-        <section aria-labelledby="za-koga" className="flex flex-col gap-10">
-          <h2 id="za-koga" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            {t('who.h')}
-          </h2>
-          <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
-            {who.map((w, i) => {
-              const Icon = WHO_ICONS[i] ?? Trees;
-              return (
-                <li key={w.h} className="flex flex-col gap-3">
-                  <Icon className="text-primary size-7" aria-hidden />
-                  <h3 className="text-xl font-semibold tracking-tight">{w.h}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{w.p}</p>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="text-muted-foreground">{t('who.langs')}</p>
         </section>
 
         <section aria-labelledby="kdaj" className="flex flex-col gap-10">
