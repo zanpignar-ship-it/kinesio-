@@ -1,7 +1,7 @@
 import type * as GeoJSON from 'geojson';
 import type { Metadata } from 'next';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
-import { LogoMark } from '@/components/brand/logo';
+import { Logo } from '@/components/brand/logo';
 import { StatusBadge } from '@/components/plots/status-badge';
 import { PortalDocumentForm } from '@/components/portal/portal-document-form';
 import { PortalPlotForm } from '@/components/portal/portal-plot-form';
@@ -30,14 +30,14 @@ export default async function SupplyPage({ params }: Props) {
   }
   const fc: GeoJSON.FeatureCollection = {
     type: 'FeatureCollection',
-    features: info.plots.filter((p) => p.geometry).map((p) => ({ type: 'Feature', properties: { id: p.id, label: p.label, validation_status: p.validation_status }, geometry: p.geometry! })),
+    features: info.plots
+      .filter((p) => p.geometry)
+      .map((p) => ({ type: 'Feature', properties: { id: p.id, label: p.label, validation_status: p.validation_status }, geometry: p.geometry! })),
   };
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-8">
       <header className="flex flex-col gap-2">
-        <div className="flex items-center gap-2 text-sm font-semibold">
-          <LogoMark className="size-6" /> IZVOR
-        </div>
+        <Logo className="text-primary h-4 w-auto" />
         <h1 className="text-2xl font-bold tracking-tight">{t('title', { organization: info.organization })}</h1>
         <p className="text-muted-foreground">{t('intro', { supplier: info.supplier })}</p>
         <p className="text-muted-foreground text-xs">{t('validUntil', { date: format.dateTime(new Date(info.expires_at), { dateStyle: 'medium' }) })}</p>

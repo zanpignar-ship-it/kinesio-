@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { ArrowDown, ArrowRight, CheckCircle2, Gift, Plus } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { LogoMark } from '@/components/brand/logo';
+import { Logo } from '@/components/brand/logo';
 import { EarlyAccessForm } from '@/components/early-access/early-access-form';
 import { ForestCanopy, TracedPlot } from '@/components/early-access/forest-hero-art';
 import { RolePicker } from '@/components/early-access/role-picker';
@@ -46,10 +46,7 @@ export default async function EarlyAccessPage({ params }: { params: Promise<{ lo
         <div aria-hidden className="from-background/80 absolute inset-0 -z-10 hidden bg-gradient-to-r to-transparent to-60% lg:block" />
 
         <div className="relative mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-5 sm:px-6">
-          <span className="text-primary flex items-center gap-2 text-lg font-semibold tracking-wide">
-            <LogoMark className="size-8" />
-            {common('appName')}
-          </span>
+          <Logo className="text-primary h-6 w-auto" title={common('appName')} />
           <a
             href="#prijava"
             className="text-foreground/90 hover:text-foreground hidden rounded-md px-2 py-1 text-sm font-medium underline-offset-4 hover:underline sm:block"

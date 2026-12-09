@@ -1,6 +1,6 @@
 import { Globe } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { LogoMark } from '@/components/brand/logo';
+import { Logo } from '@/components/brand/logo';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
@@ -13,10 +13,7 @@ export async function SiteFooter() {
     <footer className="site-footer bg-background relative z-10 border-t">
       <div className="text-muted-foreground mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-8 text-sm sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <span className="text-foreground flex items-center gap-2 font-semibold tracking-wide">
-            <LogoMark className="size-6" />
-            {t('appName')}
-          </span>
+          <Logo className="text-foreground h-4 w-auto" title={t('appName')} />
           <nav className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/terms" className="hover:text-foreground transition-colors">
               {tl('terms')}

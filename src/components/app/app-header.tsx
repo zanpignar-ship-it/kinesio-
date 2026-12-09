@@ -1,6 +1,6 @@
 import { ChevronsUpDown, LogOut } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { LogoMark } from '@/components/brand/logo';
+import { Logo, LogoMark } from '@/components/brand/logo';
 import { Link } from '@/i18n/navigation';
 import { signOut } from '@/app/[locale]/(auth)/actions';
 import { switchOrganization } from '@/app/[locale]/app/actions';
@@ -108,8 +108,7 @@ export async function AppHeader({ current, all, email }: Props) {
       <header className="bg-sidebar text-sidebar-foreground sticky top-0 z-30 border-b border-white/10 lg:hidden">
         <div className="flex items-center gap-3 px-4 pt-3 pb-2">
           <Link href="/app" className="flex items-center gap-2 font-semibold tracking-wide text-white">
-            <LogoMark className="size-7" variant="light" />
-            {t('common.appName')}
+            <Logo className="h-4 w-auto" title={t('common.appName')} />
           </Link>
           <span className="text-sidebar-muted min-w-0 flex-1 truncate text-right text-sm">{current.organization.name}</span>
           <SignOut compact />

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import { LogoMark } from '@/components/brand/logo';
+import { Logo } from '@/components/brand/logo';
 import { Link } from '@/i18n/navigation';
 
 /** Split screen: the form on the left, a calm brand panel with the three promises on the right. */
@@ -11,9 +11,8 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
   return (
     <div className="grid min-h-[calc(100dvh-1px)] lg:grid-cols-2">
       <main className="flex flex-col px-4 py-8 sm:px-8">
-        <Link href="/" className="text-primary flex items-center gap-2 self-start font-semibold tracking-wide">
-          <LogoMark className="size-8" />
-          {t('common.appName')}
+        <Link href="/" className="text-primary self-start">
+          <Logo className="h-6 w-auto" title={t('common.appName')} />
         </Link>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-6 py-10">{children}</div>
       </main>

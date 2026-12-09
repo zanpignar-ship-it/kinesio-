@@ -1,6 +1,6 @@
 import { ArrowRight, CheckCircle2, Circle, FileCheck2, Gauge, Map as MapIcon, Package, Send, ShieldCheck, Trees, Warehouse } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { LogoMark } from '@/components/brand/logo';
+import { Logo } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
 import { Link, redirect } from '@/i18n/navigation';
 
@@ -89,10 +89,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <header className="sticky top-0 z-30 border-b border-transparent bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/70">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <span className="text-primary flex items-center gap-2 text-lg font-semibold tracking-wide">
-            <LogoMark className="size-8" />
-            {common('appName')}
-          </span>
+          <Logo className="text-primary h-6 w-auto" title={common('appName')} />
           <nav className="flex items-center gap-2">
             <Button asChild variant="ghost" size="sm">
               <Link href="/login">{auth('signInTitle')}</Link>

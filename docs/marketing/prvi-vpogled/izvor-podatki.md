@@ -21,11 +21,12 @@ Stanje: 6. 12. 2026. Posnetki so iz razvojne različice z izmišljenimi demo pod
 
 ## Logotip
 
-- `izvor-logo-temno-ozadje.png/.svg` – za temno ozadje (svetel znak, svetel napis).
-- `izvor-logo-svetlo-ozadje.png/.svg` – za svetlo ozadje (temen znak, temen napis).
+- `izvor-logo-temno-ozadje.png/.svg` – za temno ozadje (svetlo zelen napis `#A4E6BB`).
+- `izvor-logo-svetlo-ozadje.png/.svg` – za svetlo ozadje (temno zelen napis `#14532D`).
 - `izvor-znak.png/.svg`, `izvor-znak-svetel.png/.svg` – samo znak (kvadrat).
-- PNG: prozorno ozadje, 2500 × 640 px (znak 2048 × 2048 px).
-- SVG: napis je besedilo v pisavi Inter (ni pretvorjen v krivulje); kjer Inter ni nameščen, uporabite PNG.
+- Napis IZVOR je v pisavi Unbounded ExtraBold (Google Fonts, licenca OFL), črka O je prerez debla z letnicami in rumeno sredico (`#F2CF3C`). Znak (kvadrat) je sama črka O.
+- PNG: prozorno ozadje, napis 2500 px širok, znak 2048 × 2048 px.
+- SVG: vse je pretvorjeno v krivulje, pisava ni potrebna.
 
 ## Funkcije, ki jih IZVOR že ima (preverjeno s testi)
 
