@@ -10,5 +10,6 @@ create temp table e2e_orgs on commit drop as
 delete from storage.objects where bucket_id in ('documents', 'plot-imports') and (storage.foldername(name))[1] in (select id::text from e2e_orgs);
 delete from public.organizations where id in (select id from e2e_orgs);
 delete from auth.users where id in (select id from e2e_users);
+delete from private.early_access where email like 'e2e+%@lestrace.test';
 delete from public.audit_log where organization_id in (select id from e2e_orgs);
 commit;

@@ -1101,6 +1101,7 @@ export type Database = {
     }
     Functions: {
       buyer_package: { Args: { p_token: string }; Returns: Json }
+      join_early_access: { Args: { p_email: string; p_company: string; p_country: string; p_locale: string }; Returns: undefined }
       delete_my_account: { Args: { p_dry_run?: boolean }; Returns: Json }
       supplier_portal_info: { Args: { p_token: string }; Returns: Json }
       save_shipment_children: { Args: { p_shipment: string; p_items: Json; p_plot_ids: string[]; p_document_ids: string[]; p_references: Json }; Returns: undefined }

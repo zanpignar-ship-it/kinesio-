@@ -74,7 +74,8 @@
         "Submission to TRACES"
       ],
       "ready": "Ready to submit"
-    }
+    },
+    "ctaEarly": "Sign up for early access"
   },
   "geo": {
     "issues": {
@@ -789,6 +790,10 @@
         "p": "Supabase (database and storage, EU – Frankfurt) and Vercel (hosting). Satellite imagery is loaded by your browser directly from the map provider (Esri)."
       },
       {
+        "h": "Early-access list",
+        "p": "If you sign up for early access, we keep your e-mail and, if given, company and country. We use them only for the launch notice and the early sign-up offer (basis: your consent). You can withdraw consent at any time; we then delete the data."
+      },
+      {
         "h": "Your rights",
         "p": "Access, rectification, portability (ZIP archive) and erasure (delete account in settings). You can complain to your data protection authority."
       }
@@ -1088,5 +1093,33 @@
     "title": "Page not found",
     "text": "The link is wrong or the page no longer exists.",
     "home": "To the home page"
+  },
+  "early": {
+    "metaTitle": "Early access",
+    "badge": "Early access",
+    "title": "Be among the first to use IZVOR",
+    "subtitle": "IZVOR prepares the EUDR due diligence statement for timber: plots on a satellite map, checks and the TRACES statement in one place. Leave your e-mail and be the first to know when we open.",
+    "benefitTitle": "Early sign-up benefit",
+    "benefitText": "First 3 months free and personal help with your first plot import.",
+    "points": [
+      "Draw or import plots on a satellite map",
+      "Automatic checks of geolocation and documents",
+      "TRACES statement built from shipment data"
+    ],
+    "formTitle": "Sign up for early access",
+    "formHint": "No obligation. We only write at launch and about the benefit.",
+    "email": "E-mail",
+    "company": "Company (optional)",
+    "country": "Country (optional)",
+    "countryAny": "– choose –",
+    "consent": "I agree that IZVOR sends me a launch notice and the early sign-up offer. I can withdraw at any time. <link>Privacy</link>",
+    "submit": "Sign me up",
+    "doneTitle": "Thank you, you are on the list!",
+    "doneText": "When IZVOR launches, we will write to your e-mail with the early sign-up benefit.",
+    "errors": {
+      "consent": "Please confirm your consent to sign up.",
+      "company": "Company name is too long.",
+      "unknown": "Sign-up failed. Please try again in a moment."
+    }
   }
 }

@@ -31,7 +31,13 @@ function ProductPreview({ labels }: { labels: { title: string; items: string[]; 
               </defs>
               <rect width="200" height="160" fill="url(#trees)" />
               <path d="M0 120 Q60 100 110 130 T200 110" stroke="oklch(0.8 0.05 90)" strokeWidth="5" fill="none" opacity=".7" />
-              <polygon points="52,34 128,26 150,74 112,104 60,92" fill="oklch(0.85 0.15 150 / 0.28)" stroke="oklch(0.92 0.14 150)" strokeWidth="2.5" strokeLinejoin="round" />
+              <polygon
+                points="52,34 128,26 150,74 112,104 60,92"
+                fill="oklch(0.85 0.15 150 / 0.28)"
+                stroke="oklch(0.92 0.14 150)"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+              />
               {[
                 [52, 34],
                 [128, 26],
@@ -73,6 +79,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const features = t.raw('features') as Feature[];
   const steps = t.raw('steps') as string[];
   const audiences = t.raw('audiences') as Feature[];
+  // Before launch the public site collects early-access sign-ups instead of opening accounts.
+  const early = process.env.NEXT_PUBLIC_EARLY_ACCESS === '1';
+  const ctaHref = early ? '/early-access' : '/signup';
+  const ctaLabel = early ? t('ctaEarly') : t('cta');
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-transparent bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/70">
@@ -86,7 +96,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Link href="/login">{auth('signInTitle')}</Link>
             </Button>
             <Button asChild size="sm" variant="highlight">
-              <Link href="/signup">{t('cta')}</Link>
+              <Link href={ctaHref}>{ctaLabel}</Link>
             </Button>
           </nav>
         </div>
@@ -111,8 +121,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <p className="text-muted-foreground max-w-xl text-lg leading-relaxed">{t('subtitle')}</p>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Button asChild size="lg" variant="highlight" className="h-12 px-7 text-base">
-                  <Link href="/signup">
-                    {t('cta')}
+                  <Link href={ctaHref}>
+                    {ctaLabel}
                     <ArrowRight aria-hidden />
                   </Link>
                 </Button>
@@ -201,16 +211,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
         <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="glass relative flex flex-col items-start gap-5 overflow-hidden rounded-3xl p-8 sm:p-12">
-            <div
-              aria-hidden
-              className="absolute inset-0"
-              style={{ background: 'radial-gradient(60% 100% at 100% 0%, oklch(0.6 0.12 150 / 0.35), transparent 70%)' }}
-            />
+            <div aria-hidden className="absolute inset-0" style={{ background: 'radial-gradient(60% 100% at 100% 0%, oklch(0.6 0.12 150 / 0.35), transparent 70%)' }} />
             <h2 className="relative text-3xl font-semibold tracking-tight">{t('ctaTitle')}</h2>
             <p className="text-muted-foreground relative max-w-xl text-lg">{t('ctaText')}</p>
             <Button asChild size="lg" variant="highlight" className="relative h-12 px-7 text-base">
-              <Link href="/signup">
-                {t('cta')}
+              <Link href={ctaHref}>
+                {ctaLabel}
                 <ArrowRight aria-hidden />
               </Link>
             </Button>

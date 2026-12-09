@@ -74,7 +74,8 @@
         "Oddaja v TRACES"
       ],
       "ready": "Pripravljeno za oddajo"
-    }
+    },
+    "ctaEarly": "Prijava na zgodnji dostop"
   },
   "geo": {
     "issues": {
@@ -789,6 +790,10 @@
         "p": "Supabase (baza in shramba, EU – Frankfurt) in Vercel (gostovanje). Satelitske podlage naloži vaš brskalnik neposredno od ponudnika zemljevidov (Esri)."
       },
       {
+        "h": "Seznam za zgodnji dostop",
+        "p": "Če se prijavite na zgodnji dostop, hranimo vaš e-naslov ter po želji podjetje in državo. Uporabimo jih samo za obvestilo ob zagonu in ponudbo za zgodnje prijave (podlaga: vaša privolitev). Privolitev lahko kadarkoli prekličete; takrat podatke izbrišemo."
+      },
+      {
         "h": "Vaše pravice",
         "p": "Dostop, popravek, prenos (arhiv ZIP) in izbris (izbris računa v nastavitvah). Pritožbo lahko vložite pri nadzornem organu (v Sloveniji Informacijski pooblaščenec)."
       }
@@ -1088,5 +1093,33 @@
     "title": "Strani ni mogoče najti",
     "text": "Povezava je napačna ali pa stran ne obstaja več.",
     "home": "Na začetno stran"
+  },
+  "early": {
+    "metaTitle": "Zgodnji dostop",
+    "badge": "Zgodnji dostop",
+    "title": "Bodite med prvimi, ki uporabljajo IZVOR",
+    "subtitle": "IZVOR pripravi izjavo o skrbnem pregledu po EUDR za les: parcele na satelitskem zemljevidu, preverjanje in izjava za TRACES na enem mestu. Pustite e-naslov in prvi boste izvedeli, ko odpremo vrata.",
+    "benefitTitle": "Ugodnost za zgodnje prijave",
+    "benefitText": "Prvi 3 meseci brezplačno in osebna pomoč pri prvem uvozu vaših parcel.",
+    "points": [
+      "Parcele narišete ali uvozite na satelitski zemljevid",
+      "Samodejno preverjanje geolokacije in dokumentov",
+      "Izjava za TRACES iz podatkov o pošiljki"
+    ],
+    "formTitle": "Prijava na zgodnji dostop",
+    "formHint": "Brez obveznosti. Pišemo vam samo ob zagonu in o ugodnosti.",
+    "email": "E-naslov",
+    "company": "Podjetje (neobvezno)",
+    "country": "Država (neobvezno)",
+    "countryAny": "– izberite –",
+    "consent": "Strinjam se, da mi IZVOR pošlje obvestilo ob zagonu in ponudbo za zgodnje prijave. Prijavo lahko kadarkoli prekličem. <link>Zasebnost</link>",
+    "submit": "Prijavi me",
+    "doneTitle": "Hvala, prijavljeni ste!",
+    "doneText": "Ko IZVOR zaženemo, vam pišemo na vaš e-naslov skupaj z ugodnostjo za zgodnje prijave.",
+    "errors": {
+      "consent": "Za prijavo potrdite soglasje.",
+      "company": "Ime podjetja je predolgo.",
+      "unknown": "Prijava ni uspela. Poskusite znova čez nekaj trenutkov."
+    }
   }
 }

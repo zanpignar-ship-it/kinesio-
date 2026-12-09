@@ -77,7 +77,8 @@
         "Podnošenje u TRACES"
       ],
       "ready": "Spremno za podnošenje"
-    }
+    },
+    "ctaEarly": "Prijava za rani pristup"
   },
   "geo": {
     "issues": {
@@ -792,6 +793,10 @@
         "p": "Supabase (baza i pohrana, EU – Frankfurt) i Vercel (hosting). Satelitske podloge vaš preglednik učitava izravno od pružatelja karata (Esri)."
       },
       {
+        "h": "Popis za rani pristup",
+        "p": "Ako se prijavite za rani pristup, čuvamo vašu e-adresu te po želji tvrtku i državu. Koristimo ih samo za obavijest pri pokretanju i ponudu za rane prijave (osnova: vaša privola). Privolu možete bilo kada povući; tada podatke brišemo."
+      },
+      {
         "h": "Vaša prava",
         "p": "Pristup, ispravak, prenosivost (ZIP arhiva) i brisanje (brisanje računa u postavkama). Pritužbu možete podnijeti nadzornom tijelu (u Hrvatskoj AZOP)."
       }
@@ -1091,5 +1096,33 @@
     "title": "Stranica nije pronađena",
     "text": "Poveznica je pogrešna ili stranica više ne postoji.",
     "home": "Na početnu stranicu"
+  },
+  "early": {
+    "metaTitle": "Rani pristup",
+    "badge": "Rani pristup",
+    "title": "Budite među prvima koji koriste IZVOR",
+    "subtitle": "IZVOR priprema izjavu o dužnoj pažnji prema EUDR-u za drvo: parcele na satelitskoj karti, provjere i izjava za TRACES na jednom mjestu. Ostavite e-adresu i prvi ćete saznati kad otvorimo vrata.",
+    "benefitTitle": "Pogodnost za rane prijave",
+    "benefitText": "Prva 3 mjeseca besplatno i osobna pomoć pri prvom uvozu vaših parcela.",
+    "points": [
+      "Parcele nacrtate ili uvezete na satelitsku kartu",
+      "Automatska provjera geolokacije i dokumenata",
+      "Izjava za TRACES iz podataka o pošiljci"
+    ],
+    "formTitle": "Prijava za rani pristup",
+    "formHint": "Bez obveza. Pišemo vam samo pri pokretanju i o pogodnosti.",
+    "email": "E-adresa",
+    "company": "Tvrtka (neobavezno)",
+    "country": "Država (neobavezno)",
+    "countryAny": "– odaberite –",
+    "consent": "Slažem se da mi IZVOR pošalje obavijest pri pokretanju i ponudu za rane prijave. Prijavu mogu bilo kada opozvati. <link>Privatnost</link>",
+    "submit": "Prijavi me",
+    "doneTitle": "Hvala, prijavljeni ste!",
+    "doneText": "Kad pokrenemo IZVOR, javit ćemo vam se na e-adresu zajedno s pogodnošću za rane prijave.",
+    "errors": {
+      "consent": "Za prijavu potvrdite privolu.",
+      "company": "Naziv tvrtke je predug.",
+      "unknown": "Prijava nije uspjela. Pokušajte ponovno za nekoliko trenutaka."
+    }
   }
 }
