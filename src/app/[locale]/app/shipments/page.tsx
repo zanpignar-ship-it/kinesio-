@@ -1,6 +1,7 @@
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Plus, Truck } from 'lucide-react';
 import { EmptyState, PageHeader } from '@/components/ui/page';
+import { ImportShipments } from '@/components/shipments/import-shipments';
 import { ShipmentStatusBadge } from '@/components/shipments/shipment-status-badge';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
@@ -22,22 +23,23 @@ export default async function ShipmentsPage({ params }: { params: Promise<{ loca
         title={t('title')}
         actions={
           <>
-          {rows.length > 0 ? (
-            <Button asChild variant="ghost">
-              <a href={`/${locale}/app/shipments/export`} download>
-                {t('exportCsv')}
-              </a>
+            {rows.length > 0 ? (
+              <Button asChild variant="ghost">
+                <a href={`/${locale}/app/shipments/export`} download>
+                  {t('exportCsv')}
+                </a>
+              </Button>
+            ) : null}
+            <Button asChild variant="highlight">
+              <Link href="/app/shipments/new">
+                <Plus aria-hidden />
+                {t('new')}
+              </Link>
             </Button>
-          ) : null}
-          <Button asChild variant="highlight">
-            <Link href="/app/shipments/new">
-              <Plus aria-hidden />
-              {t('new')}
-            </Link>
-          </Button>
           </>
         }
       />
+      <ImportShipments />
       {rows.length === 0 ? (
         <EmptyState
           icon={Truck}
