@@ -151,8 +151,8 @@ export function commodityPlots(c: DdsCommodityInput, plots: ExportPlot[]): Expor
   return plots.filter((p) => p.id && c.plotIds!.includes(p.id));
 }
 
-/** Body of SubmitDdsRequest (V4). Each commodity carries the producers of its own plots (all plots when none are chosen). */
-export function submitDdsBody(input: DdsInput): string {
+/** The <dds:statement> shared by submit and amend. Each commodity carries the producers of its own plots (all plots when none are chosen). */
+function statementXml(input: DdsInput, withGrouping: boolean): string {
   const producersXml = (plots: ExportPlot[]) =>
     groupProducers(plots).map((g, i) => {
       const geojson = Buffer.from(JSON.stringify(buildEudrGeoJson(g.plots)), 'utf8').toString('base64');
@@ -186,8 +186,6 @@ export function submitDdsBody(input: DdsInput): string {
     );
   });
   return (
-    `<dds:SubmitDdsRequest>` +
-    `<dds:operatorRole>OPERATOR</dds:operatorRole>` +
     `<dds:statement>` +
     el('dds:internalReferenceNumber', input.internalRef.slice(0, 50)) +
     `<dds:activityType>${esc(input.activity)}</dds:activityType>` +
@@ -195,11 +193,23 @@ export function submitDdsBody(input: DdsInput): string {
     commodities.join('') +
     `<dds:geoLocationConfidential>${input.geoLocationConfidential ? 'true' : 'false'}</dds:geoLocationConfidential>` +
     // Last in the sequence; each wrapper holds exactly one reference number.
-    (input.groupedReferences ?? []).map((r) => `<dds:groupedDeclarations>${el('eudrCommon:groupedDeclaration', r)}</dds:groupedDeclarations>`).join('') +
-    `</dds:statement>` +
-    `</dds:SubmitDdsRequest>`
+    (withGrouping ? (input.groupedReferences ?? []) : [])
+      .map((r) => `<dds:groupedDeclarations>${el('eudrCommon:groupedDeclaration', r)}</dds:groupedDeclarations>`)
+      .join('') +
+    `</dds:statement>`
   );
 }
+
+/** Body of SubmitDdsRequest (V4). */
+export const submitDdsBody = (input: DdsInput) =>
+  `<dds:SubmitDdsRequest><dds:operatorRole>OPERATOR</dds:operatorRole>${statementXml(input, true)}</dds:SubmitDdsRequest>`;
+
+/**
+ * Body of AmendDdsRequest (V4): the whole corrected statement for an AVAILABLE statement (same reference number).
+ * Grouping is fixed at the first submission – TRACES rejects groupedDeclarations on amend.
+ * activityType must stay the same as in the original statement.
+ */
+export const amendDdsBody = (uuid: string, input: DdsInput) => `<dds:AmendDdsRequest>${el('dds:uuid', uuid)}${statementXml(input, false)}</dds:AmendDdsRequest>`;
 
 export const getDdsByInternalReferenceBody = (ref: string) =>
   `<dds:GetDdsByInternalReferenceRequest>${el('dds:internalReference', ref)}</dds:GetDdsByInternalReferenceRequest>`;

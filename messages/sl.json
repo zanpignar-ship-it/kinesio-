@@ -1049,7 +1049,9 @@
       "GROUPED": "Združeno v drugo izjavo",
       "OBSOLETE": "Zastarelo",
       "SENDING": "V pošiljanju",
-      "FAILED": "Oddaja ni uspela"
+      "FAILED": "Oddaja ni uspela",
+      "AMENDING": "Odprto za popravek",
+      "AMEND_SENDING": "Pošiljanje popravka"
     },
     "problems": {
       "noCommodities": "Pošiljka nima izdelkov.",
@@ -1084,11 +1086,23 @@
       "storeFailed": "Izjava je oddana, a stanja ni bilo mogoče shraniti. UUID:",
       "unknownOutcome": "Odgovor sistema TRACES ni prišel. Pošiljka je zaklenjena, dokler izjave ne preverite v TRACES.",
       "withdrawFailed": "Umika ni bilo mogoče izvesti.",
-      "envKey": "Ob zamenjavi okolja vnesite ključ za novo okolje."
+      "envKey": "Ob zamenjavi okolja vnesite ključ za novo okolje.",
+      "cannotAmend": "Izjave ni mogoče popraviti (popravek je mogoč samo za sprejeto izjavo).",
+      "amendDeadline": "Rok 72 ur za popravek je potekel. Oddajte novo izjavo ali prekličite popravek.",
+      "amendNetwork": "Strežnik TRACES ni odgovoril. Popravek lahko varno pošljete znova.",
+      "amendRejected": "TRACES je zavrnil popravek."
     },
     "sendingHint": "Izjava se pošilja ali pa odgovor sistema TRACES ni prišel. Preverite jo v TRACES; ponovna oddaja je zaklenjena, da ne nastaneta dve izjavi.",
     "withdraw": "Umakni izjavo v TRACES",
-    "withdrawConfirm": "Izjava bo v TRACES umaknjena (možno v 72 urah po dodelitvi številke). Nadaljujem?"
+    "withdrawConfirm": "Izjava bo v TRACES umaknjena (možno v 72 urah po dodelitvi številke). Nadaljujem?",
+    "amendStart": "Popravi izjavo",
+    "amendHint": "Izjavo lahko popravite v 72 urah, odkar je sprejeta; referenčna številka ostane enaka.",
+    "amendEditHint": "Izjava je odprta za popravek. Uredite pošiljko, odpravite napake na kontrolnem seznamu in jo označite kot pripravljeno, nato pošljite popravek.",
+    "amendReadyHint": "Pošiljka je pripravljena. Popravek nadomesti izjavo v TRACES z enako referenčno številko.",
+    "amendSend": "Pošlji popravek v TRACES",
+    "amendCancel": "Prekliči popravek",
+    "amendCancelConfirm": "Preklic popravka: v TRACES ostane prvotna izjava. Če ste pošiljko že spremenili, se podatki v IZVOR ne bodo več ujemali z oddano izjavo. Nadaljujem?",
+    "amended": "Popravek je oddan."
   },
   "portal": {
     "ownerTitle": "Povezava za dobavitelja",

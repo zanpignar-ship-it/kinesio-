@@ -18,7 +18,9 @@ export type TracesCredentials = { username: string; authKey: string; clientId: s
 
 /** WS-Security PasswordDigest = Base64(SHA-1(nonce bytes + created + password)); single line, no wrapping. */
 export function passwordDigest(nonce: Buffer, created: string, authKey: string): string {
-  return createHash('sha1').update(Buffer.concat([nonce, Buffer.from(created, 'utf8'), Buffer.from(authKey, 'utf8')])).digest('base64');
+  return createHash('sha1')
+    .update(Buffer.concat([nonce, Buffer.from(created, 'utf8'), Buffer.from(authKey, 'utf8')]))
+    .digest('base64');
 }
 
 /** SOAP header: Timestamp (5 minutes), UsernameToken with PasswordDigest, and the WebServiceClientId. */

@@ -28,7 +28,10 @@ export async function tracesCredentials(organizationId: string): Promise<{ envir
   const { data } = await supabase.from('traces_credentials').select('environment, username, client_id, auth_key_enc').eq('organization_id', organizationId).maybeSingle();
   if (!data) return null;
   try {
-    return { environment: data.environment as TracesEnvironment, creds: { username: data.username, clientId: data.client_id, authKey: decryptSecret(data.auth_key_enc) } };
+    return {
+      environment: data.environment as TracesEnvironment,
+      creds: { username: data.username, clientId: data.client_id, authKey: decryptSecret(data.auth_key_enc) },
+    };
   } catch {
     return null;
   }
@@ -88,7 +91,10 @@ export function shipmentUpdateFromOverview(o: DdsOverview, currentStatus: string
 }
 
 /** TRACES states in which the shipment's content must not change (it is, or is about to be, a filed statement). */
-export const TRACES_LOCKED = new Set(['SENDING', 'SUBMITTED', 'AVAILABLE', 'GROUPED']);
+export const TRACES_LOCKED = new Set(['SENDING', 'SUBMITTED', 'AVAILABLE', 'GROUPED', 'AMEND_SENDING']);
+
+/** A statement being corrected: the shipment is editable, but its status follows the amendment flow. */
+export const TRACES_AMENDING = new Set(['AMENDING', 'AMEND_SENDING']);
 
 /** A pending statement whose last check is older than the recommended interval. */
 export function tracesCheckDue(s: { traces_status: string | null; traces_checked_at: string | null }, now: number = Date.now()): boolean {
@@ -98,7 +104,12 @@ export function tracesCheckDue(s: { traces_status: string | null; traces_checked
 /** Ask TRACES for the state of a pending statement (owners only – the credentials are needed). */
 export async function refreshShipmentTraces(organizationId: string, shipmentId: string): Promise<'updated' | 'pending' | 'unavailable' | 'error'> {
   const supabase = await createServerSupabase();
-  const { data: s } = await supabase.from('shipments').select('status, traces_uuid, traces_environment').eq('organization_id', organizationId).eq('id', shipmentId).maybeSingle();
+  const { data: s } = await supabase
+    .from('shipments')
+    .select('status, traces_uuid, traces_environment')
+    .eq('organization_id', organizationId)
+    .eq('id', shipmentId)
+    .maybeSingle();
   if (!s?.traces_uuid || !s.traces_environment) return 'unavailable';
   const access = await tracesCredentials(organizationId);
   if (!access || access.environment !== s.traces_environment) return 'unavailable';
@@ -106,10 +117,18 @@ export async function refreshShipmentTraces(organizationId: string, shipmentId: 
   const checked = { traces_checked_at: new Date().toISOString() };
   if (!r.ok || !r.value) {
     // Remember the attempt in every case, so page views do not ask TRACES again before the interval.
-    await supabase.from('shipments').update(r.ok ? checked : { ...checked, traces_message: (r.fault.message || r.fault.code).slice(0, 2000) }).eq('organization_id', organizationId).eq('id', shipmentId);
+    await supabase
+      .from('shipments')
+      .update(r.ok ? checked : { ...checked, traces_message: (r.fault.message || r.fault.code).slice(0, 2000) })
+      .eq('organization_id', organizationId)
+      .eq('id', shipmentId);
     return r.ok ? 'pending' : 'error';
   }
-  const { error } = await supabase.from('shipments').update(shipmentUpdateFromOverview(r.value, s.status, s.traces_environment)).eq('organization_id', organizationId).eq('id', shipmentId);
+  const { error } = await supabase
+    .from('shipments')
+    .update(shipmentUpdateFromOverview(r.value, s.status, s.traces_environment))
+    .eq('organization_id', organizationId)
+    .eq('id', shipmentId);
   if (error) {
     await supabase.from('shipments').update(checked).eq('organization_id', organizationId).eq('id', shipmentId);
     return 'error';

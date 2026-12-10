@@ -1,5 +1,5 @@
 import 'server-only';
-import { echoBody, getDdsBody, getDdsByInternalReferenceBody, submitDdsBody, withdrawDdsBody, type DdsInput } from './dds';
+import { amendDdsBody, echoBody, getDdsBody, getDdsByInternalReferenceBody, submitDdsBody, withdrawDdsBody, type DdsInput } from './dds';
 import { parseFault, parseOverview, type DdsOverview, type TracesFault } from './parse';
 import { envelope, type TracesCredentials } from './wsse';
 import { pick } from './xml';
@@ -15,11 +15,21 @@ const ECHO_PATH = '/tracesnt/ws/EudrEchoService';
 
 export type TracesResult<T> = { ok: true; value: T } | { ok: false; fault: TracesFault };
 
-async function call(env: TracesEnvironment, path: string, creds: TracesCredentials, body: string): Promise<{ status: number; xml: string } | null> {
+/** SOAPAction values from the V4 WSDL. */
+const ACTION = 'http://ec.europa.eu/tracesnt/certificate/eudr/due-diligence-statement/v4/';
+type DdsOperation = 'submitDds' | 'amendDds' | 'withdrawDds' | 'getDds' | 'getDdsByInternalReference';
+
+async function call(
+  env: TracesEnvironment,
+  path: string,
+  creds: TracesCredentials,
+  body: string,
+  operation?: DdsOperation,
+): Promise<{ status: number; xml: string } | null> {
   try {
     const res = await fetch(`${HOST[env]}${path}`, {
       method: 'POST',
-      headers: { 'content-type': 'text/xml; charset=utf-8', soapaction: '""' },
+      headers: { 'content-type': 'text/xml; charset=utf-8', soapaction: operation ? `"${ACTION}${operation}"` : '""' },
       body: envelope(creds, body),
       signal: AbortSignal.timeout(60_000),
       cache: 'no-store',
@@ -42,7 +52,7 @@ export async function testEcho(env: TracesEnvironment, creds: TracesCredentials)
 }
 
 export async function submitDds(env: TracesEnvironment, creds: TracesCredentials, input: DdsInput): Promise<TracesResult<string>> {
-  const r = await call(env, DDS_PATH, creds, submitDdsBody(input));
+  const r = await call(env, DDS_PATH, creds, submitDdsBody(input), 'submitDds');
   if (!r) return { ok: false, fault: unreachable };
   const fault = parseFault(r.xml);
   const uuid = pick(r.xml, 'uuid');
@@ -53,7 +63,7 @@ export async function submitDds(env: TracesEnvironment, creds: TracesCredentials
 const httpFault = (status: number): TracesFault => ({ code: `HTTP_${status}`, message: `HTTP ${status}` });
 
 export async function getDds(env: TracesEnvironment, creds: TracesCredentials, uuid: string): Promise<TracesResult<DdsOverview | null>> {
-  const r = await call(env, DDS_PATH, creds, getDdsBody([uuid]));
+  const r = await call(env, DDS_PATH, creds, getDdsBody([uuid]), 'getDds');
   if (!r) return { ok: false, fault: unreachable };
   const fault = parseFault(r.xml);
   if (fault) return { ok: false, fault };
@@ -63,7 +73,7 @@ export async function getDds(env: TracesEnvironment, creds: TracesCredentials, u
 
 /** Statements with this internal reference – used to find out whether a submission whose answer was lost arrived. */
 export async function getDdsByInternalReference(env: TracesEnvironment, creds: TracesCredentials, internalRef: string): Promise<TracesResult<DdsOverview[]>> {
-  const r = await call(env, DDS_PATH, creds, getDdsByInternalReferenceBody(internalRef));
+  const r = await call(env, DDS_PATH, creds, getDdsByInternalReferenceBody(internalRef), 'getDdsByInternalReference');
   if (!r) return { ok: false, fault: unreachable };
   const fault = parseFault(r.xml);
   if (fault) return fault.code === 'NotFoundException' || /NOT_?FOUND/i.test(fault.code + fault.message) ? { ok: true, value: [] } : { ok: false, fault };
@@ -72,7 +82,17 @@ export async function getDdsByInternalReference(env: TracesEnvironment, creds: T
 }
 
 export async function withdrawDds(env: TracesEnvironment, creds: TracesCredentials, uuid: string): Promise<TracesResult<string>> {
-  const r = await call(env, DDS_PATH, creds, withdrawDdsBody(uuid));
+  const r = await call(env, DDS_PATH, creds, withdrawDdsBody(uuid), 'withdrawDds');
+  if (!r) return { ok: false, fault: unreachable };
+  const fault = parseFault(r.xml);
+  if (fault) return { ok: false, fault };
+  if (r.status >= 400 || !/Envelope/.test(r.xml)) return { ok: false, fault: httpFault(r.status) };
+  return { ok: true, value: pick(r.xml, 'status') ?? '' };
+}
+
+/** Amend an AVAILABLE statement (72 hours after it became AVAILABLE). Returns the resulting status. */
+export async function amendDds(env: TracesEnvironment, creds: TracesCredentials, uuid: string, input: DdsInput): Promise<TracesResult<string>> {
+  const r = await call(env, DDS_PATH, creds, amendDdsBody(uuid, input), 'amendDds');
   if (!r) return { ok: false, fault: unreachable };
   const fault = parseFault(r.xml);
   if (fault) return { ok: false, fault };

@@ -186,7 +186,7 @@ export default async function ShipmentPage({ params }: { params: Promise<{ local
               />
             ) : null}
             {ddsData}
-            <StatusActions id={sh.id} status={data.status} ready={data.readiness.ready} ddsReference={sh.dds_reference_no} ddsVerification={sh.dds_verification_no} />
+            <StatusActions id={sh.id} status={data.status} ready={data.readiness.ready} ddsReference={sh.dds_reference_no} ddsVerification={sh.dds_verification_no} amending={sh.traces_status === 'AMENDING' || sh.traces_status === 'AMEND_SENDING'} />
           </Step>
 
           <Step n={++n} title={t('steps.buyer')} hint={t('steps.buyerHint')} done={buyerDone} current={currentStep === n} last>

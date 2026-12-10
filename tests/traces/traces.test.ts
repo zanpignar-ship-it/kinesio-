@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { checkDds, groupProducers, submitDdsBody, type DdsInput } from '@/lib/traces/dds';
+import { amendDdsBody, checkDds, groupProducers, submitDdsBody, type DdsInput } from '@/lib/traces/dds';
 import { parseFault, parseOverview } from '@/lib/traces/parse';
 import { envelope, passwordDigest } from '@/lib/traces/wsse';
 import { pick } from '@/lib/traces/xml';
@@ -11,7 +11,9 @@ describe('WS-Security', () => {
   it('PasswordDigest = Base64(SHA-1(nonce + created + key))', () => {
     const nonce = Buffer.from('0123456789abcdef');
     const created = '2026-11-12T10:00:00.000Z';
-    const expected = createHash('sha1').update(Buffer.concat([nonce, Buffer.from(created + 'secret-key')])).digest('base64');
+    const expected = createHash('sha1')
+      .update(Buffer.concat([nonce, Buffer.from(created + 'secret-key')]))
+      .digest('base64');
     expect(passwordDigest(nonce, created, 'secret-key')).toBe(expected);
   });
 
@@ -28,7 +30,18 @@ describe('WS-Security', () => {
   });
 });
 
-const square = { type: 'Polygon' as const, coordinates: [[[14.5, 46.0], [14.502, 46.0], [14.502, 46.002], [14.5, 46.002], [14.5, 46.0]]] };
+const square = {
+  type: 'Polygon' as const,
+  coordinates: [
+    [
+      [14.5, 46.0],
+      [14.502, 46.0],
+      [14.502, 46.002],
+      [14.5, 46.002],
+      [14.5, 46.0],
+    ],
+  ],
+};
 const input: DdsInput = {
   internalRef: 'S-1 <&>',
   activity: 'EXPORT',
@@ -63,7 +76,10 @@ describe('SubmitDdsRequest', () => {
       [null, 'HR', 1],
     ]);
     const body = submitDdsBody(input);
-    const fc = JSON.parse(Buffer.from(pick(body, 'geometryGeojson')!, 'base64').toString('utf8')) as { type: string; features: { properties: Record<string, unknown> }[] };
+    const fc = JSON.parse(Buffer.from(pick(body, 'geometryGeojson')!, 'base64').toString('utf8')) as {
+      type: string;
+      features: { properties: Record<string, unknown> }[];
+    };
     expect(fc.type).toBe('FeatureCollection');
     expect(fc.features.map((f) => f.properties.ProductionPlace)).toEqual(['Gozd A', 'Gozd B']);
     expect(fc.features[1]!.properties.Area).toBe(1.5);
@@ -99,7 +115,16 @@ describe('responses (samples from the API documentation)', () => {
   it('reads the overview of getDds', () => {
     const xml = `<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/"><S:Body><ns5:GetDdsResponse xmlns:ns3="c" xmlns:ns5="d"><ns5:ddsOverviewList><ns3:uuid>071874bd-8c62-4cac-8eb6-b2fbe003410c</ns3:uuid><ns3:internalReferenceNumber>26BEDWNW9JD1TN</ns3:internalReferenceNumber><ns3:referenceNumber>26BE7XTVCZAQ2S</ns3:referenceNumber><ns3:referenceNumberInfo>Assigned</ns3:referenceNumberInfo><ns3:verificationNumber>SFFCB4Y3</ns3:verificationNumber><ns3:status>AVAILABLE</ns3:status></ns5:ddsOverviewList></ns5:GetDdsResponse></S:Body></S:Envelope>`;
     expect(parseOverview(xml)).toEqual([
-      { uuid: '071874bd-8c62-4cac-8eb6-b2fbe003410c', internalReferenceNumber: '26BEDWNW9JD1TN', referenceNumber: '26BE7XTVCZAQ2S', referenceNumberInfo: 'Assigned', verificationNumber: 'SFFCB4Y3', status: 'AVAILABLE', rejectionReason: null, communication: null },
+      {
+        uuid: '071874bd-8c62-4cac-8eb6-b2fbe003410c',
+        internalReferenceNumber: '26BEDWNW9JD1TN',
+        referenceNumber: '26BE7XTVCZAQ2S',
+        referenceNumberInfo: 'Assigned',
+        verificationNumber: 'SFFCB4Y3',
+        status: 'AVAILABLE',
+        rejectionReason: null,
+        communication: null,
+      },
     ]);
     expect(parseFault(xml)).toBeNull();
   });
@@ -107,7 +132,10 @@ describe('responses (samples from the API documentation)', () => {
   it('reads SOAP faults', () => {
     const fault = `<soapenv:Envelope xmlns:soapenv="x"><soapenv:Body><soapenv:Fault><faultcode>soapenv:Server</faultcode><faultstring>EudrEchoServiceFault</faultstring><detail><echo:EudrEchoServiceFault xmlns:echo="e"><echo:errorMessage>Authentication failed</echo:errorMessage></echo:EudrEchoServiceFault></detail></soapenv:Fault></soapenv:Body></soapenv:Envelope>`;
     expect(parseFault(fault)).toEqual({ code: 'EudrEchoServiceFault', message: 'Authentication failed' });
-    expect(parseFault('<env:Fault><faultcode>env:Server</faultcode><faultstring>InternalSystemException</faultstring></env:Fault>')).toEqual({ code: 'InternalSystemException', message: 'InternalSystemException' });
+    expect(parseFault('<env:Fault><faultcode>env:Server</faultcode><faultstring>InternalSystemException</faultstring></env:Fault>')).toEqual({
+      code: 'InternalSystemException',
+      message: 'InternalSystemException',
+    });
   });
 });
 
@@ -118,14 +146,32 @@ describe('status from TRACES', () => {
   it('stores the numbers once the statement is available, and marks rejections', async () => {
     const { shipmentUpdateFromOverview, tracesCheckDue } = await import('@/lib/traces/service');
     const base = { uuid: 'u', internalReferenceNumber: 'S-1', referenceNumberInfo: null, rejectionReason: null, communication: null };
-    expect(shipmentUpdateFromOverview({ ...base, status: 'AVAILABLE', referenceNumber: '26SI7XTVCZAQ2S', verificationNumber: 'SFFCB4Y3' }, 'ready', 'production')).toMatchObject({
-      status: 'submitted', dds_reference_no: '26SI7XTVCZAQ2S', dds_verification_no: 'SFFCB4Y3', traces_status: 'AVAILABLE',
+    expect(
+      shipmentUpdateFromOverview({ ...base, status: 'AVAILABLE', referenceNumber: '26SI7XTVCZAQ2S', verificationNumber: 'SFFCB4Y3' }, 'ready', 'production'),
+    ).toMatchObject({
+      status: 'submitted',
+      dds_reference_no: '26SI7XTVCZAQ2S',
+      dds_verification_no: 'SFFCB4Y3',
+      traces_status: 'AVAILABLE',
     });
-    expect(shipmentUpdateFromOverview({ ...base, status: 'SUBMITTED', referenceNumber: null, verificationNumber: null, referenceNumberInfo: 'Under system analysis' }, 'ready', 'production')).toMatchObject({
-      traces_status: 'SUBMITTED', traces_message: 'Under system analysis',
+    expect(
+      shipmentUpdateFromOverview(
+        { ...base, status: 'SUBMITTED', referenceNumber: null, verificationNumber: null, referenceNumberInfo: 'Under system analysis' },
+        'ready',
+        'production',
+      ),
+    ).toMatchObject({
+      traces_status: 'SUBMITTED',
+      traces_message: 'Under system analysis',
     });
     expect(shipmentUpdateFromOverview({ ...base, status: 'SUBMITTED', referenceNumber: null, verificationNumber: null }, 'ready', 'production').status).toBeUndefined();
-    expect(shipmentUpdateFromOverview({ ...base, status: 'REJECTED', referenceNumber: null, verificationNumber: null, rejectionReason: 'Invalid geometry' }, 'ready', 'production')).toMatchObject({ status: 'rejected', traces_message: 'Invalid geometry' });
+    expect(
+      shipmentUpdateFromOverview(
+        { ...base, status: 'REJECTED', referenceNumber: null, verificationNumber: null, rejectionReason: 'Invalid geometry' },
+        'ready',
+        'production',
+      ),
+    ).toMatchObject({ status: 'rejected', traces_message: 'Invalid geometry' });
 
     // acceptance numbers never become the shipment's DDS numbers
     const test = shipmentUpdateFromOverview({ ...base, status: 'AVAILABLE', referenceNumber: '26SI7XTVCZAQ2S', verificationNumber: 'SFFCB4Y3' }, 'ready', 'acceptance');
@@ -151,7 +197,17 @@ describe('producers per commodity', () => {
     expect(commodityPlots({ ...c, plotIds: ['b'] }, plots).map((p) => p.label)).toEqual(['B']);
     expect(commodityPlots({ ...c, plotIds: [] }, plots)).toHaveLength(2);
     expect(commodityPlots({ ...c, plotIds: ['zz'] }, plots)).toHaveLength(0);
-    const xml = body({ internalRef: 'S', activity: 'DOMESTIC', countryOfActivity: 'SI', geoLocationConfidential: false, plots, commodities: [{ ...c, plotIds: ['a'] }, { ...c, plotIds: ['b'] }] });
+    const xml = body({
+      internalRef: 'S',
+      activity: 'DOMESTIC',
+      countryOfActivity: 'SI',
+      geoLocationConfidential: false,
+      plots,
+      commodities: [
+        { ...c, plotIds: ['a'] },
+        { ...c, plotIds: ['b'] },
+      ],
+    });
     const commodities = xml.split('<dds:commodities>').slice(1);
     expect(commodities[0]).toContain('<dds:country>SI</dds:country>');
     expect(commodities[0]).not.toContain('<dds:country>HR</dds:country>');
@@ -176,5 +232,19 @@ describe('grouped declarations (references to earlier statements)', () => {
     expect(checkDds({ ...input, groupedReferences: ['26 FRYUI'] })).toContain('groupedReference');
     expect(checkDds({ ...input, groupedReferences: ['X'.repeat(15)] })).toContain('groupedReference');
     expect(checkDds({ ...input, groupedReferences: Array.from({ length: 2001 }, (_, i) => `R${i}`) })).toContain('tooManyReferences');
+  });
+});
+
+describe('amending a statement', () => {
+  it('sends the uuid and the same statement, never the grouping', () => {
+    const uuid = '071874bd-8c62-4cac-8eb6-b2fbe003410c';
+    const body = amendDdsBody(uuid, { ...input, groupedReferences: ['26FRYUI34JTQKB'] });
+    expect(body.startsWith(`<dds:AmendDdsRequest><dds:uuid>${uuid}</dds:uuid><dds:statement>`)).toBe(true);
+    expect(body.endsWith('</dds:statement></dds:AmendDdsRequest>')).toBe(true);
+    expect(body).not.toContain('groupedDeclarations');
+    expect(body).not.toContain('operatorRole');
+    const submitted = submitDdsBody(input);
+    const statement = (xml: string) => xml.slice(xml.indexOf('<dds:statement>'), xml.indexOf('</dds:statement>'));
+    expect(statement(body)).toBe(statement(submitted));
   });
 });

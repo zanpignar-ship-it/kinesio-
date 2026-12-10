@@ -5,7 +5,7 @@ import { redirect } from '@/i18n/navigation';
 import { getPlotContext } from '@/lib/plots/context';
 import { nextCopyRef } from '@/lib/shipments/next-ref';
 import { getShipment } from '@/lib/shipments/queries';
-import { TRACES_LOCKED } from '@/lib/traces/service';
+import { TRACES_AMENDING, TRACES_LOCKED } from '@/lib/traces/service';
 import { shipmentFormSchema, submitSchema, type ShipmentFormInput } from '@/lib/shipments/schemas';
 
 export type ShipmentFormState = { error?: string; saved?: boolean };
@@ -120,6 +120,8 @@ export async function setShipmentStatus(_prev: ShipmentFormState, formData: Form
   if (!current) return { error: 'ship.errors.unknown' };
   // While TRACES holds (or is receiving) a statement, the status follows TRACES, not manual changes.
   if (current.shipment.traces_status && TRACES_LOCKED.has(current.shipment.traces_status) && current.shipment.traces_environment === 'production') return { error: 'ship.lockedTraces' };
+  // While a statement is being corrected only "ready" is possible; TRACES decides the rest.
+  if (current.shipment.traces_status && TRACES_AMENDING.has(current.shipment.traces_status) && next !== 'ready') return { error: 'ship.lockedTraces' };
   let update: { status: 'ready' | 'submitted' | 'rejected'; dds_reference_no?: string; dds_verification_no?: string | null; submitted_at?: string };
   if (next === 'ready') {
     if (!current.readiness.ready) return { error: 'ship.errors.notReady' };

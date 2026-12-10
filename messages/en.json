@@ -1049,7 +1049,9 @@
       "GROUPED": "Grouped into another statement",
       "OBSOLETE": "Obsolete",
       "SENDING": "Sending",
-      "FAILED": "Submission failed"
+      "FAILED": "Submission failed",
+      "AMENDING": "Open for amendment",
+      "AMEND_SENDING": "Sending amendment"
     },
     "problems": {
       "noCommodities": "The shipment has no products.",
@@ -1084,11 +1086,23 @@
       "storeFailed": "The statement was submitted, but its state could not be saved. UUID:",
       "unknownOutcome": "No answer from TRACES. The shipment stays locked until you check the statement in TRACES.",
       "withdrawFailed": "The withdrawal failed.",
-      "envKey": "When switching the environment, enter the key for the new environment."
+      "envKey": "When switching the environment, enter the key for the new environment.",
+      "cannotAmend": "This statement cannot be amended (only an accepted statement can be).",
+      "amendDeadline": "The 72-hour amendment window has passed. Submit a new statement or cancel the amendment.",
+      "amendNetwork": "The TRACES server did not answer. You can safely send the amendment again.",
+      "amendRejected": "TRACES rejected the amendment."
     },
     "sendingHint": "The statement is being sent, or the answer from TRACES did not arrive. Check it in TRACES; submitting again is blocked so that no second statement is created.",
     "withdraw": "Withdraw the statement in TRACES",
-    "withdrawConfirm": "The statement will be withdrawn in TRACES (possible within 72 hours of the number being assigned). Continue?"
+    "withdrawConfirm": "The statement will be withdrawn in TRACES (possible within 72 hours of the number being assigned). Continue?",
+    "amendStart": "Amend statement",
+    "amendHint": "A statement can be amended within 72 hours of being accepted; the reference number stays the same.",
+    "amendEditHint": "The statement is open for amendment. Edit the shipment, resolve the checklist and mark it ready, then send the amendment.",
+    "amendReadyHint": "The shipment is ready. The amendment replaces the statement in TRACES under the same reference number.",
+    "amendSend": "Send amendment to TRACES",
+    "amendCancel": "Cancel amendment",
+    "amendCancelConfirm": "Cancelling: the original statement stays in TRACES. If you have already changed the shipment, the data in IZVOR will no longer match the filed statement. Continue?",
+    "amended": "The amendment has been sent."
   },
   "portal": {
     "ownerTitle": "Supplier link",

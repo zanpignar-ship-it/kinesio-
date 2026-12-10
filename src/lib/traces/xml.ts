@@ -1,8 +1,10 @@
 /** Escape text for XML element content and attribute values. */
 export function esc(value: string | number): string {
   // Characters XML 1.0 does not allow are dropped (they would make the whole request invalid).
-   
-  return String(value).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]!);
+
+  return String(value)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
+    .replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]!);
 }
 
 /** `<tag>escaped</tag>`, or '' when the value is null/undefined/'' (optional elements are simply left out). */

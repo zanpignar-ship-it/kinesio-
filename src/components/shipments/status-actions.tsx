@@ -7,9 +7,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { copyShipment, setShipmentStatus } from '@/app/[locale]/app/shipments/actions';
 
-type Props = { id: string; status: 'draft' | 'ready' | 'submitted' | 'rejected'; ready: boolean; ddsReference: string | null; ddsVerification: string | null };
+type Props = { id: string; status: 'draft' | 'ready' | 'submitted' | 'rejected'; ready: boolean; ddsReference: string | null; ddsVerification: string | null; amending?: boolean };
 
-export function StatusActions({ id, status, ready, ddsReference, ddsVerification }: Props) {
+export function StatusActions({ id, status, ready, ddsReference, ddsVerification, amending = false }: Props) {
   const t = useTranslations('ship');
   const tAll = useTranslations();
   const locale = useLocale();
@@ -33,7 +33,7 @@ export function StatusActions({ id, status, ready, ddsReference, ddsVerification
           </Button>
         </form>
       ) : null}
-      {status !== 'submitted' ? (
+      {status !== 'submitted' && !amending ? (
         <form action={setStatus} className="flex flex-col gap-3 rounded-xl border p-4">
           {hidden}
           <input type="hidden" name="status" value="submitted" />

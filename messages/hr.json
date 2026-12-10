@@ -1052,7 +1052,9 @@
       "GROUPED": "Grupirano u drugu izjavu",
       "OBSOLETE": "Zastarjelo",
       "SENDING": "Šalje se",
-      "FAILED": "Podnošenje nije uspjelo"
+      "FAILED": "Podnošenje nije uspjelo",
+      "AMENDING": "Otvoreno za ispravak",
+      "AMEND_SENDING": "Slanje ispravka"
     },
     "problems": {
       "noCommodities": "Pošiljka nema proizvoda.",
@@ -1087,11 +1089,23 @@
       "storeFailed": "Izjava je podnesena, ali stanje nije bilo moguće spremiti. UUID:",
       "unknownOutcome": "Odgovor sustava TRACES nije stigao. Pošiljka je zaključana dok izjavu ne provjerite u TRACES.",
       "withdrawFailed": "Povlačenje nije bilo moguće.",
-      "envKey": "Pri promjeni okruženja unesite ključ za novo okruženje."
+      "envKey": "Pri promjeni okruženja unesite ključ za novo okruženje.",
+      "cannotAmend": "Izjavu nije moguće ispraviti (ispravak je moguć samo za prihvaćenu izjavu).",
+      "amendDeadline": "Rok od 72 sata za ispravak je istekao. Podnesite novu izjavu ili odustanite od ispravka.",
+      "amendNetwork": "Poslužitelj TRACES nije odgovorio. Ispravak možete sigurno poslati ponovno.",
+      "amendRejected": "TRACES je odbio ispravak."
     },
     "sendingHint": "Izjava se šalje ili odgovor sustava TRACES nije stigao. Provjerite je u TRACES; ponovno podnošenje je zaključano kako ne bi nastale dvije izjave.",
     "withdraw": "Povuci izjavu u TRACES",
-    "withdrawConfirm": "Izjava će biti povučena u TRACES (moguće 72 sata nakon dodjele broja). Nastaviti?"
+    "withdrawConfirm": "Izjava će biti povučena u TRACES (moguće 72 sata nakon dodjele broja). Nastaviti?",
+    "amendStart": "Ispravi izjavu",
+    "amendHint": "Izjavu možete ispraviti u roku od 72 sata otkako je prihvaćena; referentni broj ostaje isti.",
+    "amendEditHint": "Izjava je otvorena za ispravak. Uredite pošiljku, otklonite pogreške s kontrolnog popisa i označite je kao spremnu, zatim pošaljite ispravak.",
+    "amendReadyHint": "Pošiljka je spremna. Ispravak zamjenjuje izjavu u TRACES-u s istim referentnim brojem.",
+    "amendSend": "Pošalji ispravak u TRACES",
+    "amendCancel": "Odustani od ispravka",
+    "amendCancelConfirm": "Odustajanje od ispravka: u TRACES-u ostaje izvorna izjava. Ako ste pošiljku već promijenili, podaci u IZVOR-u više se neće podudarati s podnesenom izjavom. Nastaviti?",
+    "amended": "Ispravak je podnesen."
   },
   "portal": {
     "ownerTitle": "Poveznica za dobavljača",
