@@ -683,7 +683,9 @@
       "buyer": "Buyer package",
       "buyerHint": "Send the buyer a link or PDF with the DDS numbers."
     },
-    "plotsSummary": "{count, plural, one {# plot} other {# plots}} · {area} ha"
+    "plotsSummary": "{count, plural, one {# plot} other {# plots}} · {area} ha",
+    "groupedReferences": "References to earlier statements (optional)",
+    "groupedReferencesHint": "If you already submitted a statement for part of the wood (or it is your simplified declaration), enter its reference number (up to 14 characters, e.g. 26FRYUI34JTQKB). TRACES attaches it to this statement; that part needs no plots. The statement must be available in TRACES and can then no longer be amended or withdrawn on its own."
   },
   "share": {
     "title": "Buyer package",
@@ -1062,7 +1064,9 @@
       "internalRef": "The internal reference is longer than 50 characters.",
       "importOnly": "A company outside the EU can only submit import statements.",
       "pointArea": "A plot entered as a point needs an area between 0.0001 and 4 ha.",
-      "itemPlots": "A product has chosen plots that are no longer in the shipment. Fix the product's plot selection."
+      "itemPlots": "A product has chosen plots that are no longer in the shipment. Fix the product's plot selection.",
+      "groupedReference": "The reference number of an earlier statement must be up to 14 letters or digits (no spaces).",
+      "tooManyReferences": "A statement can hold at most 2000 references."
     },
     "errors": {
       "environment": "Choose an environment.",

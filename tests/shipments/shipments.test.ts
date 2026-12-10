@@ -79,3 +79,12 @@ describe('ddsSummary', () => {
     expect(s.find((f) => f.key === 'references')?.value).toBe('26SI0001 / ABC');
   });
 });
+
+describe('statements that group earlier statements', () => {
+  it('need neither plots nor a country of production when references are given', () => {
+    const refsOnly = { ...base, mode: 'submit_dds' as const, plots: [], countryOfProduction: null, upstreamReferences: 1 };
+    expect(keys(refsOnly)).not.toContain('error:plotsMissing');
+    expect(keys(refsOnly)).not.toContain('error:countryMissing');
+    expect(keys({ ...refsOnly, upstreamReferences: 0 })).toEqual(expect.arrayContaining(['error:plotsMissing', 'error:countryMissing']));
+  });
+});

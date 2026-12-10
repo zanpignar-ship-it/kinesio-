@@ -29,7 +29,14 @@ export type ShipmentFormInitial = {
   references?: Ref[];
 };
 type Props = {
-  options: { customers: { id: string; name: string }[]; products: Opt[]; suppliers: { id: string; name: string }[]; plots: Opt[]; documents: Opt[]; plotsMap: GeoJSON.FeatureCollection };
+  options: {
+    customers: { id: string; name: string }[];
+    products: Opt[];
+    suppliers: { id: string; name: string }[];
+    plots: Opt[];
+    documents: Opt[];
+    plotsMap: GeoJSON.FeatureCollection;
+  };
   initial: ShipmentFormInitial;
   defaultCountry: string;
 };
@@ -43,7 +50,9 @@ export function ShipmentForm({ options, initial, defaultCountry }: Props) {
   const locale = useLocale();
   const [state, action, pending] = useActionState(saveShipment, {});
   const [mode, setMode] = useState(initial.mode ?? 'submit_dds');
-  const [items, setItems] = useState<Item[]>(initial.items?.length ? initial.items : [{ productId: options.products[0]?.id ?? '', netMassKg: '', volumeM3: '', pieces: '' }]);
+  const [items, setItems] = useState<Item[]>(
+    initial.items?.length ? initial.items : [{ productId: options.products[0]?.id ?? '', netMassKg: '', volumeM3: '', pieces: '' }],
+  );
   const [refs, setRefs] = useState<Ref[]>(initial.references ?? []);
   const [plotIds, setPlotIds] = useState<Set<string>>(new Set(initial.plotIds ?? []));
   const plotLabel = new Map(options.plots.map((p) => [p.id, p.label]));
@@ -66,7 +75,7 @@ export function ShipmentForm({ options, initial, defaultCountry }: Props) {
       <input type="hidden" name="locale" value={locale} />
       {initial.id ? <input type="hidden" name="id" value={initial.id} /> : null}
       <input type="hidden" name="items" value={JSON.stringify(items)} />
-      <input type="hidden" name="references" value={JSON.stringify(mode === 'forward_references' ? refs : [])} />
+      <input type="hidden" name="references" value={JSON.stringify(refs)} />
 
       <div className="grid gap-4 rounded-xl border p-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
@@ -113,7 +122,10 @@ export function ShipmentForm({ options, initial, defaultCountry }: Props) {
       <fieldset className="flex flex-col gap-2 rounded-xl border p-5">
         <legend className="float-left mb-2 w-full font-semibold">{t('mode')}</legend>
         {Constants.public.Enums.shipment_mode.map((m) => (
-          <label key={m} className="has-[:checked]:border-primary has-[:checked]:bg-accent/50 flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-sm transition-colors">
+          <label
+            key={m}
+            className="has-[:checked]:border-primary has-[:checked]:bg-accent/50 flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-sm transition-colors"
+          >
             <input type="radio" name="mode" value={m} checked={mode === m} onChange={() => setMode(m)} className="mt-0.5 size-4" />
             {t(`modes.${m}`)}
           </label>
@@ -162,7 +174,12 @@ export function ShipmentForm({ options, initial, defaultCountry }: Props) {
             ) : null}
           </div>
         ))}
-        <Button type="button" variant="outline" className="self-start" onClick={() => setItems((xs) => [...xs, { productId: options.products[0]?.id ?? '', netMassKg: '', volumeM3: '', pieces: '' }])}>
+        <Button
+          type="button"
+          variant="outline"
+          className="self-start"
+          onClick={() => setItems((xs) => [...xs, { productId: options.products[0]?.id ?? '', netMassKg: '', volumeM3: '', pieces: '' }])}
+        >
           {t('addItem')}
         </Button>
       </section>
@@ -178,9 +195,10 @@ export function ShipmentForm({ options, initial, defaultCountry }: Props) {
         selectedText={(n) => tAll('documents.selected', { count: n })}
       />
 
-      {mode === 'forward_references' ? (
+      {
         <section className="flex flex-col gap-3 rounded-xl border p-5">
-          <h2 className="font-semibold">{t('references')}</h2>
+          <h2 className="font-semibold">{t(mode === 'forward_references' ? 'references' : 'groupedReferences')}</h2>
+          {mode === 'submit_dds' ? <p className="text-muted-foreground text-sm">{t('groupedReferencesHint')}</p> : null}
           {refs.map((r, i) => (
             <div key={i} className="bg-muted/40 grid gap-2 rounded-lg border p-3 sm:grid-cols-2">
               <div className="flex flex-col gap-1">
@@ -217,11 +235,16 @@ export function ShipmentForm({ options, initial, defaultCountry }: Props) {
               </Button>
             </div>
           ))}
-          <Button type="button" variant="outline" className="self-start" onClick={() => setRefs((xs) => [...xs, { kind: 'dds', referenceNo: '', verificationNo: '', supplierId: '' }])}>
+          <Button
+            type="button"
+            variant="outline"
+            className="self-start"
+            onClick={() => setRefs((xs) => [...xs, { kind: 'dds', referenceNo: '', verificationNo: '', supplierId: '' }])}
+          >
             {t('addReference')}
           </Button>
         </section>
-      ) : null}
+      }
 
       {state.error ? (
         <p role="alert" className="text-destructive text-sm">

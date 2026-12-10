@@ -158,3 +158,23 @@ describe('producers per commodity', () => {
     expect(commodities[1]).toContain('<dds:country>HR</dds:country>');
   });
 });
+
+describe('grouped declarations (references to earlier statements)', () => {
+  it('puts each reference number in its own wrapper after geoLocationConfidential', () => {
+    const body = submitDdsBody({ ...input, groupedReferences: ['26FRYUI34JTQKB', '26FRLSCV861ZVV'] });
+    expect(body).toContain(
+      '<dds:geoLocationConfidential>false</dds:geoLocationConfidential>' +
+        '<dds:groupedDeclarations><eudrCommon:groupedDeclaration>26FRYUI34JTQKB</eudrCommon:groupedDeclaration></dds:groupedDeclarations>' +
+        '<dds:groupedDeclarations><eudrCommon:groupedDeclaration>26FRLSCV861ZVV</eudrCommon:groupedDeclaration></dds:groupedDeclarations>' +
+        '</dds:statement>',
+    );
+    expect(submitDdsBody(input)).not.toContain('groupedDeclarations');
+  });
+  it('lets a statement with references have no plots, and checks the numbers', () => {
+    expect(checkDds({ ...input, plots: [], groupedReferences: ['26FRYUI34JTQKB'] })).not.toContain('noPlots');
+    expect(checkDds({ ...input, plots: [] })).toContain('noPlots');
+    expect(checkDds({ ...input, groupedReferences: ['26 FRYUI'] })).toContain('groupedReference');
+    expect(checkDds({ ...input, groupedReferences: ['X'.repeat(15)] })).toContain('groupedReference');
+    expect(checkDds({ ...input, groupedReferences: Array.from({ length: 2001 }, (_, i) => `R${i}`) })).toContain('tooManyReferences');
+  });
+});

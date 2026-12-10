@@ -686,7 +686,9 @@
       "buyer": "Paket za kupca",
       "buyerHint": "Pošaljite kupcu link ili PDF s brojevima DDS."
     },
-    "plotsSummary": "{count, plural, one {# parcela} few {# parcele} other {# parcela}} · {area} ha"
+    "plotsSummary": "{count, plural, one {# parcela} few {# parcele} other {# parcela}} · {area} ha",
+    "groupedReferences": "Pozivi na prethodne izjave (neobavezno)",
+    "groupedReferencesHint": "Ako ste za dio drveta izjavu već podnijeli (ili je riječ o vašoj pojednostavljenoj izjavi), upišite njen referentni broj (do 14 znakova, npr. 26FRYUI34JTQKB). TRACES ga pridružuje ovoj izjavi; za taj dio parcele nisu potrebne. Izjava mora biti dostupna u TRACES-u i nakon toga se više ne može zasebno ispraviti ni povući."
   },
   "share": {
     "title": "Paket za kupca",
@@ -1065,7 +1067,9 @@
       "internalRef": "Interna oznaka je duža od 50 znakova.",
       "importOnly": "Preduzeće izvan EU može podnijeti samo izjavu za uvoz.",
       "pointArea": "Parcela kao tačka treba površinu između 0,0001 i 4 ha.",
-      "itemPlots": "Proizvod ima odabrane parcele koje više nisu u pošiljci. Ispravite izbor parcela kod proizvoda."
+      "itemPlots": "Proizvod ima odabrane parcele koje više nisu u pošiljci. Ispravite izbor parcela kod proizvoda.",
+      "groupedReference": "Referentni broj prethodne izjave smije imati do 14 slova ili brojeva (bez razmaka).",
+      "tooManyReferences": "Izjava može sadržavati najviše 2000 poziva."
     },
     "errors": {
       "environment": "Odaberite okruženje.",

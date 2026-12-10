@@ -24,11 +24,60 @@ export type DdsInput = {
   commodities: DdsCommodityInput[];
   /** Plots of the shipment; producers are grouped by producer name and country. */
   plots: ExportPlot[];
+  /**
+   * Reference numbers of earlier statements (DDS or simplified declarations) this one groups (V4 groupedDeclarations;
+   * only the reference number is sent). With at least one, products need no production places.
+   */
+  groupedReferences?: string[];
 };
 
-export type DdsProblem = 'noCommodities' | 'noPlots' | 'speciesNames' | 'netMass' | 'quantity' | 'tooManyProducers' | 'hsCode' | 'producerCountry' | 'tooLarge' | 'internalRef' | 'importOnly' | 'pointArea' | 'itemPlots';
+export type DdsProblem =
+  | 'noCommodities'
+  | 'noPlots'
+  | 'speciesNames'
+  | 'netMass'
+  | 'quantity'
+  | 'tooManyProducers'
+  | 'hsCode'
+  | 'producerCountry'
+  | 'tooLarge'
+  | 'internalRef'
+  | 'importOnly'
+  | 'pointArea'
+  | 'itemPlots'
+  | 'groupedReference'
+  | 'tooManyReferences';
 
-const EU = new Set(['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'XI']);
+const EU = new Set([
+  'AT',
+  'BE',
+  'BG',
+  'HR',
+  'CY',
+  'CZ',
+  'DK',
+  'EE',
+  'FI',
+  'FR',
+  'DE',
+  'GR',
+  'HU',
+  'IE',
+  'IT',
+  'LV',
+  'LT',
+  'LU',
+  'MT',
+  'NL',
+  'PL',
+  'PT',
+  'RO',
+  'SK',
+  'SI',
+  'ES',
+  'SE',
+  'XI',
+]);
 export const isEuCountry = (c: string | null | undefined): boolean => Boolean(c && EU.has(c.toUpperCase()));
 
 /** Supplementary unit codes (CN): MTQ = m³, NAR = number of items. TODO: preveri dovoljene kode v XSD. */
@@ -53,7 +102,11 @@ export function groupProducers(plots: ExportPlot[]): { name: string | null; coun
 export function checkDds(input: DdsInput): DdsProblem[] {
   const out = new Set<DdsProblem>();
   if (input.commodities.length === 0) out.add('noCommodities');
-  if (input.plots.length === 0) out.add('noPlots');
+  const refs = input.groupedReferences ?? [];
+  if (input.plots.length === 0 && refs.length === 0) out.add('noPlots');
+  // ReferenceNumberType: at most 14 characters (e.g. 26FRYUI34JTQKB); at most 2000 per statement.
+  if (refs.some((r) => !REFERENCE_NUMBER.test(r))) out.add('groupedReference');
+  if (refs.length > 2000) out.add('tooManyReferences');
   for (const c of input.commodities) {
     if (!c.scientificName || !c.commonName) out.add('speciesNames');
     if (input.activity !== 'DOMESTIC' && !(c.netMassKg && c.netMassKg > 0)) out.add('netMass');
@@ -70,16 +123,22 @@ export function checkDds(input: DdsInput): DdsProblem[] {
   if (input.internalRef.length > 50) out.add('internalRef');
   if (!isEuCountry(input.countryOfActivity) && input.activity !== 'IMPORT') out.add('importOnly');
   // Points need an area between 0.0001 and 4 ha (wood is never cattle).
-  if (input.plots.some((p) => (p.geometry.type === 'Point' || p.geometry.type === 'MultiPoint') && (p.areaHa == null || p.areaHa < 0.0001 || p.areaHa > 4))) out.add('pointArea');
-  for (const c of input.commodities) if ((c.volumeM3 != null && c.volumeM3 < 0) || (c.pieces != null && c.pieces < 0) || (c.netMassKg != null && c.netMassKg < 0)) out.add('quantity');
+  if (input.plots.some((p) => (p.geometry.type === 'Point' || p.geometry.type === 'MultiPoint') && (p.areaHa == null || p.areaHa < 0.0001 || p.areaHa > 4)))
+    out.add('pointArea');
+  for (const c of input.commodities)
+    if ((c.volumeM3 != null && c.volumeM3 < 0) || (c.pieces != null && c.pieces < 0) || (c.netMassKg != null && c.netMassKg < 0)) out.add('quantity');
   return [...out];
 }
+
+/** A TRACES reference number as entered; the XSD only limits the length (14). */
+export const REFERENCE_NUMBER = /^[A-Z0-9]{1,14}$/;
 
 export const MAX_GEOLOCATION_BYTES = 25 * 1024 * 1024;
 
 /** Size of all base64 geolocation in the request (each commodity carries the producers of its plots). */
 export function geolocationBytes(input: DdsInput): number {
-  const size = (plots: ExportPlot[]) => groupProducers(plots).reduce((n, g) => n + Math.ceil(Buffer.byteLength(JSON.stringify(buildEudrGeoJson(g.plots)), 'utf8') / 3) * 4, 0);
+  const size = (plots: ExportPlot[]) =>
+    groupProducers(plots).reduce((n, g) => n + Math.ceil(Buffer.byteLength(JSON.stringify(buildEudrGeoJson(g.plots)), 'utf8') / 3) * 4, 0);
   return input.commodities.reduce((n, c) => n + size(commodityPlots(c, input.plots)), 0);
 }
 
@@ -94,23 +153,25 @@ export function commodityPlots(c: DdsCommodityInput, plots: ExportPlot[]): Expor
 
 /** Body of SubmitDdsRequest (V4). Each commodity carries the producers of its own plots (all plots when none are chosen). */
 export function submitDdsBody(input: DdsInput): string {
-  const producersXml = (plots: ExportPlot[]) => groupProducers(plots).map((g, i) => {
-    const geojson = Buffer.from(JSON.stringify(buildEudrGeoJson(g.plots)), 'utf8').toString('base64');
-    return (
-      `<dds:producers>` +
-      el('dds:position', i + 1) +
-      el('dds:country', g.country) +
-      el('dds:name', g.name?.slice(0, 500)) +
-      // Always sent: geoLocationConfidential only stops disclosure down the supply chain.
-      `<dds:geometryGeojson>${geojson}</dds:geometryGeojson>` +
-      `</dds:producers>`
-    );
-  });
+  const producersXml = (plots: ExportPlot[]) =>
+    groupProducers(plots).map((g, i) => {
+      const geojson = Buffer.from(JSON.stringify(buildEudrGeoJson(g.plots)), 'utf8').toString('base64');
+      return (
+        `<dds:producers>` +
+        el('dds:position', i + 1) +
+        el('dds:country', g.country) +
+        el('dds:name', g.name?.slice(0, 500)) +
+        // Always sent: geoLocationConfidential only stops disclosure down the supply chain.
+        `<dds:geometryGeojson>${geojson}</dds:geometryGeojson>` +
+        `</dds:producers>`
+      );
+    });
   const commodities = input.commodities.map((c, i) => {
-    const supplementary =
-      c.volumeM3 ? el('eudrCommon:supplementaryUnit', num(c.volumeM3)) + el('eudrCommon:supplementaryUnitQualifier', UNIT_M3)
-      : c.pieces ? el('eudrCommon:supplementaryUnit', c.pieces) + el('eudrCommon:supplementaryUnitQualifier', UNIT_PIECES)
-      : '';
+    const supplementary = c.volumeM3
+      ? el('eudrCommon:supplementaryUnit', num(c.volumeM3)) + el('eudrCommon:supplementaryUnitQualifier', UNIT_M3)
+      : c.pieces
+        ? el('eudrCommon:supplementaryUnit', c.pieces) + el('eudrCommon:supplementaryUnitQualifier', UNIT_PIECES)
+        : '';
     return (
       `<dds:commodities>` +
       el('dds:position', i + 1) +
@@ -133,12 +194,15 @@ export function submitDdsBody(input: DdsInput): string {
     (isEuCountry(input.countryOfActivity) ? el('dds:countryOfActivity', input.countryOfActivity!.toUpperCase()) : '') +
     commodities.join('') +
     `<dds:geoLocationConfidential>${input.geoLocationConfidential ? 'true' : 'false'}</dds:geoLocationConfidential>` +
+    // Last in the sequence; each wrapper holds exactly one reference number.
+    (input.groupedReferences ?? []).map((r) => `<dds:groupedDeclarations>${el('eudrCommon:groupedDeclaration', r)}</dds:groupedDeclarations>`).join('') +
     `</dds:statement>` +
     `</dds:SubmitDdsRequest>`
   );
 }
 
- export const getDdsByInternalReferenceBody = (ref: string) => `<dds:GetDdsByInternalReferenceRequest>${el('dds:internalReference', ref)}</dds:GetDdsByInternalReferenceRequest>`;
+export const getDdsByInternalReferenceBody = (ref: string) =>
+  `<dds:GetDdsByInternalReferenceRequest>${el('dds:internalReference', ref)}</dds:GetDdsByInternalReferenceRequest>`;
 export const getDdsBody = (uuids: string[]) => `<dds:GetDdsRequest>${uuids.map((u) => el('dds:uuidList', u)).join('')}</dds:GetDdsRequest>`;
 export const withdrawDdsBody = (uuid: string) => `<dds:WithdrawDdsRequest>${el('dds:uuid', uuid)}</dds:WithdrawDdsRequest>`;
 export const echoBody = (query: string) => `<echo:EudrEchoRequest>${el('echo:query', query)}</echo:EudrEchoRequest>`;

@@ -55,6 +55,7 @@ export function ddsInputFor(data: ShipmentData, org: Membership['organization'],
       plotIds: i.plotIds,
     })),
     plots: data.exportPlots,
+    groupedReferences: [...new Set(data.references.map((r) => r.reference_no.trim().toUpperCase()).filter(Boolean))],
   };
 }
 

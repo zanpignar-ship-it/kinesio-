@@ -62,8 +62,10 @@ export function checkReadiness(input: ReadinessInput): { ready: boolean; issues:
   if (noQuantity.length) err('quantityMissing', { products: names(noQuantity) });
 
   if (input.mode === 'submit_dds') {
-    if (input.plots.length === 0) err('plotsMissing');
-    if (!input.countryOfProduction) err('countryMissing');
+    // A statement that groups earlier statements may have no production places of its own.
+    const refsOnly = input.plots.length === 0 && input.upstreamReferences > 0;
+    if (input.plots.length === 0 && !refsOnly) err('plotsMissing');
+    if (!input.countryOfProduction && !refsOnly) err('countryMissing');
   } else if (input.upstreamReferences === 0) {
     err('referencesMissing');
   }
