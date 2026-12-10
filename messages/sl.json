@@ -380,7 +380,15 @@
     "declaredAreaHint": "Pri točki vpišite površino parcele v hektarjih.",
     "save": "Shrani parcelo",
     "cancel": "Prekliči",
-    "multiPart": "Te parcele (več delov) ni mogoče urejati na karti; spremenite lahko podatke."
+    "multiPart": "Te parcele (več delov) ni mogoče urejati na karti; spremenite lahko podatke.",
+    "gpsWalk": "Hodi po meji (GPS)",
+    "gpsStop": "Ustavi",
+    "gpsHere": "Moja lokacija",
+    "gpsWaiting": "Iščem signal GPS …",
+    "gpsInaccurate": "Signal je še nenatančen (±{accuracy} m). Počakajte nekaj trenutkov, po možnosti na odprtem.",
+    "gpsStatus": "Zabeleženih oglišč: {count} · natančnost ±{accuracy} m",
+    "gpsDenied": "Dostop do lokacije ni dovoljen. Dovolite ga v nastavitvah brskalnika in poskusite znova.",
+    "gpsHint": "Na terenu pritisnite »Hodi po meji« in obhodite parcelo ob njeni meji. Oglišče se doda vsakih nekaj metrov; na koncu pritisnite »Ustavi«."
   },
   "imp": {
     "title": "Uvoz parcel",

@@ -380,7 +380,15 @@
     "declaredAreaHint": "For a point, enter the plot area in hectares.",
     "save": "Save plot",
     "cancel": "Cancel",
-    "multiPart": "This plot has several parts and cannot be edited on the map; you can change its details."
+    "multiPart": "This plot has several parts and cannot be edited on the map; you can change its details.",
+    "gpsWalk": "Walk the boundary (GPS)",
+    "gpsStop": "Stop",
+    "gpsHere": "My location",
+    "gpsWaiting": "Looking for GPS signal …",
+    "gpsInaccurate": "The signal is still imprecise (±{accuracy} m). Wait a moment, ideally in the open.",
+    "gpsStatus": "Corners recorded: {count} · accuracy ±{accuracy} m",
+    "gpsDenied": "Location access is not allowed. Allow it in your browser settings and try again.",
+    "gpsHint": "In the field, press “Walk the boundary” and walk around the plot along its edge. A corner is added every few metres; press “Stop” at the end."
   },
   "imp": {
     "title": "Import plots",

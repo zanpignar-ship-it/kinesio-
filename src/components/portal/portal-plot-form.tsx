@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useReducer, useRef } from 'react';
 import type * as GeoJSON from 'geojson';
 import { useLocale, useTranslations } from 'next-intl';
+import { GpsWalk } from '@/components/map/gps-walk';
 import { PlotMapClient } from '@/components/map/map-client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -43,6 +44,7 @@ export function PortalPlotForm({ token, existing }: { token: string; existing: G
         </Button>
       </div>
       <p className="text-muted-foreground text-sm">{draw.mode === 'point' ? td('hintPoint') : td('hintPolygon')}</p>
+      <GpsWalk key={draw.mode} mode={draw.mode} vertices={draw.vertices} onAdd={(p) => dispatch({ type: 'add', position: p })} />
       <div data-testid="portal-map">
         <PlotMapClient
           className="h-[50vh] min-h-72"

@@ -383,7 +383,15 @@
     "declaredAreaHint": "Za točku upišite površinu čestice u hektarima.",
     "save": "Spremi česticu",
     "cancel": "Odustani",
-    "multiPart": "Ova čestica (više dijelova) ne može se uređivati na karti; možete promijeniti podatke."
+    "multiPart": "Ova čestica (više dijelova) ne može se uređivati na karti; možete promijeniti podatke.",
+    "gpsWalk": "Hodaj po granici (GPS)",
+    "gpsStop": "Zaustavi",
+    "gpsHere": "Moja lokacija",
+    "gpsWaiting": "Tražim GPS signal …",
+    "gpsInaccurate": "Signal je još neprecizan (±{accuracy} m). Pričekajte nekoliko trenutaka, po mogućnosti na otvorenom.",
+    "gpsStatus": "Zabilježenih vrhova: {count} · preciznost ±{accuracy} m",
+    "gpsDenied": "Pristup lokaciji nije dopušten. Dopustite ga u postavkama preglednika i pokušajte ponovno.",
+    "gpsHint": "Na terenu pritisnite »Hodaj po granici« i obiđite česticu uz njezinu granicu. Vrh se dodaje svakih nekoliko metara; na kraju pritisnite »Zaustavi«."
   },
   "imp": {
     "title": "Uvoz čestica",

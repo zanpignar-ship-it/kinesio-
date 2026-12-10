@@ -13,6 +13,7 @@ import { validatePlot } from '@/lib/geo/validate';
 import { drawReducer, initialDraw, toGeometry, type DrawState } from '@/lib/map/draw-state';
 import { showsAreaField } from '@/lib/plots/area-field';
 import { MapStage } from '@/components/app/map-stage';
+import { GpsWalk } from './gps-walk';
 import { PlotMapClient } from './map-client';
 
 type Initial = {
@@ -90,6 +91,7 @@ export function DrawPlot({
                   </Button>
                 </div>
                 <p className="text-muted-foreground text-sm">{draw.mode === 'point' ? t('hintPoint') : t('hintPolygon')}</p>
+                <GpsWalk key={draw.mode} mode={draw.mode} vertices={draw.vertices} onAdd={(p) => dispatch({ type: 'add', position: p })} />
               </>
             )}
           </div>
