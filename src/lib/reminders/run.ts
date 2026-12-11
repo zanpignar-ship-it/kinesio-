@@ -14,6 +14,8 @@ export async function runReminders(): Promise<{ organizations: number; sent: num
   const url = process.env.EARLY_NOTIFY_URL;
   const secret = process.env.EARLY_NOTIFY_SECRET;
   if (!token || !url || !secret) throw new Error('Reminders are not configured');
+  // Switched on only once the zgradimostran.si relay delivers reminders to the owners (REMINDER_EMAILS=on).
+  if (process.env.REMINDER_EMAILS !== 'on') return { organizations: 0, sent: 0, failed: 0 };
   const supabase = createClient<Database>(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, { auth: { persistSession: false } });
   const { data, error } = await supabase.rpc('reminder_digest', { p_token: token });
   if (error) throw new Error(`reminder_digest: ${error.message}`);
@@ -35,6 +37,9 @@ export async function runReminders(): Promise<{ organizations: number; sent: num
           signal: AbortSignal.timeout(15_000),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        // An older relay ignores the recipients and mails the team inbox instead – only count a confirmed delivery.
+        const body = (await res.json().catch(() => ({}))) as { prejemniki?: number };
+        if (!body.prejemniki) throw new Error('relay did not confirm the recipients');
       } catch (e) {
         console.error('reminder not sent', d.organization_id, e);
         ok = false;
