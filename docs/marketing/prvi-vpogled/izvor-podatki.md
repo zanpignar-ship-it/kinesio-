@@ -36,7 +36,12 @@ Stanje: 9. 12. 2026 (posnetki z novim logotipom). Posnetki so iz razvojne razli�
 4. Pošiljka v korakih: kontrolni seznam, ocena tveganja, podatki za izjavo o skrbnem pregledu (DDS) in GeoJSON za TRACES.
 5. Paket za kupca (povezava ali PDF s QR kodo) in arhiv za inšpekcijo.
 
-Pozor – neposredna oddaja v TRACES: vmesnik je vgrajen, vendar še ni potrjen z resničnim računom v testnem okolju EU. V oglasu zato raje »pripravi izjavo za TRACES« kot »odda v TRACES«, dokler testna oddaja ni potrjena.
+6. Uvoz obstoječih dobavnic iz Excela ali CSV (vrstice z isto številko dobavnice postanejo ena pošiljka).
+7. Zajem meje parcele s hojo po njej (GPS telefona).
+
+Pozor, neposredna oddaja v TRACES: povezava s testnim okoljem EU je potrjena z resničnim računom (11. 12. 2026), prva testna oddaja izjave pa še ne. Do takrat v oglasu raje »pripravi izjavo za TRACES« kot »odda v TRACES«.
+
+Pravila pisanja: `../pravila-pisanja.md`.
 
 ## Komu je namenjen
 

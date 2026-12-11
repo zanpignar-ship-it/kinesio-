@@ -15,7 +15,7 @@
     }
   },
   "home": {
-    "title": "Sljedivost drva za EUDR – od šume do izjave u TRACES",
+    "title": "Sljedivost drva za EUDR: od čestice do izjave u TRACES",
     "subtitle": "IZVOR je alat za pilane, uvoznike i trgovce drvom. Jednom unesete čestice i dokumente, a za svaku pošiljku dobivate ispravan GeoJSON, izjavu o dubinskoj analizi u TRACES i paket za kupca.",
     "deadlineLarge": "Velika i srednja poduzeća: EUDR se primjenjuje od 30. 12. 2026.",
     "deadlineSmall": "Mikro i mala poduzeća: EUDR se primjenjuje od 30. 6. 2027.",
@@ -24,10 +24,10 @@
     "stepsTitle": "Kako radi",
     "audiencesTitle": "Za koga",
     "ctaTitle": "EUDR se primjenjuje od 30. 12. 2026.",
-    "ctaText": "Pripremite se na vrijeme – prvu pošiljku pripremite za nekoliko minuta.",
+    "ctaText": "Prikupljanje čestica od dobavljača traje. Počnite prije roka.",
     "steps": [
       "Unesete dobavljače, čestice (s razdobljem sječe) i dokumente.",
-      "Pripremite pošiljku: proizvodi, količine i čestice – kontrolni popis pokazuje što nedostaje.",
+      "Pripremite pošiljku s proizvodima, količinama i česticama. Kontrolni popis pokazuje što nedostaje.",
       "Podnesete izjavu u TRACES i kupcu pošaljete paket s brojevima DDS."
     ],
     "features": [
@@ -37,7 +37,7 @@
       },
       {
         "h": "Automatska provjera",
-        "p": "6 decimala, poligon iznad 4 ha, samopresijecanja, položaj u državi i duplikati – pogreške vidite odmah, neke popravljamo jednim klikom."
+        "p": "6 decimala, poligon iznad 4 ha, samopresijecanja, položaj u državi i duplikati. Pogrešku vidite pri unosu. Neke popravljamo jednim klikom."
       },
       {
         "h": "Dokumenti s upozorenjima",
@@ -63,10 +63,10 @@
       },
       {
         "h": "Uvoznici i trgovci",
-        "p": "Uvozite iz Bosne i Hercegovine, Srbije ili drugih zemalja? Pripremite izjavu, procjenu rizika i dokaze na jednom mjestu."
+        "p": "Uvozite iz Bosne i Hercegovine, Srbije ili drugih zemalja? Za svaku pošiljku pripremite izjavu, procjenu rizika i dokaze."
       }
     ],
-    "badge": "U skladu s EUDR 2023/1115 i izmjenom 2025/2650",
+    "badge": "Prema Uredbi (EU) 2023/1115 i izmjeni 2025/2650",
     "preview": {
       "title": "Pošiljka PO-2026-014",
       "items": [
@@ -144,11 +144,11 @@
     "newPassword": "Nova lozinka",
     "savePassword": "Spremi lozinku",
     "panel": {
-      "title": "Od šume do izjave u TRACES – bez Excela i nagađanja.",
+      "title": "Od čestice do izjave u TRACES.",
       "points": [
-        "Parcele, dokumenti i dobavljači na jednom mjestu",
+        "Parcele s priloženim dozvolama i rješenjima",
         "Automatska provjera geolokacija prije podnošenja",
-        "Paket za kupca i arhiva za inspekciju jednim klikom"
+        "Paket za kupca i ZIP arhiv za inspekciju"
       ]
     }
   },
@@ -1220,7 +1220,7 @@
       "h": "Što je IZVOR?",
       "p": [
         "Tko u EU prvi put stavlja drvo na tržište ili ga izvozi, prema uredbi EUDR mora dokazati da drvo ne potječe od krčenja šuma. Za svaku pošiljku mora znati parcele s kojih je drvo i u informacijski sustav EU (TRACES) predati izjavu o dužnoj pažnji.",
-        "IZVOR je web aplikacija koja vas kroz to vodi korak po korak. Parcele, dokumenti i pošiljke su na jednom mjestu, aplikacija stalno provjerava odgovaraju li podaci zahtjevima i na kraju priprema izjavu."
+        "IZVOR je web aplikacija koja vas kroz to vodi korak po korak. Pri svakom unosu provjerava odgovaraju li podaci zahtjevima. Na kraju iz podataka pošiljke priprema izjavu."
       ]
     },
     "how": {
@@ -1245,7 +1245,7 @@
     },
     "change": {
       "h": "Što vam se mijenja",
-      "intro": "Posao koji danas radite u tablicama, e-pošti i mapama seli se na jedno mjesto.",
+      "intro": "Danas su koordinate u tablicama, dozvole u mapama, a podaci dobavljača u e-pošti.",
       "before": "Danas",
       "after": "S IZVOROM",
       "rows": [
@@ -1263,7 +1263,7 @@
         ],
         [
           "Traženje dozvola kad dođe inspekcija",
-          "Arhiv svih podataka jednim klikom"
+          "Arhiv svih podataka u jednoj ZIP datoteci"
         ],
         [
           "Svaki kupac posebno traži dokaze",
@@ -1326,7 +1326,7 @@
         },
         {
           "label": "Šumar ili izvođač sječe",
-          "why": "Drvo koje posiječete mora na putu do kupca imati lokaciju parcele i dozvolu. Tko to zna dati brzo i bez grešaka, pouzdaniji je partner vlasnicima i kupcima.",
+          "why": "Drvo koje posiječete mora na putu do kupca imati lokaciju parcele i dozvolu. Tko ih da bez grešaka, pouzdaniji je partner vlasnicima i kupcima.",
           "gains": [
             "Parcelu ucrtate na mobitelu na mjestu sječe",
             "Dozvolu za sječu priložite parceli",
@@ -1337,7 +1337,7 @@
         },
         {
           "label": "Otkupljivač ili dobavljač drva",
-          "why": "Drvo kupujete od više vlasnika i prodajete ga dalje. Svaki vaš kupac za svaki teret tražit će parcele i dokaze, pa podatke svih vlasnika morate imati na jednom mjestu.",
+          "why": "Drvo kupujete od više vlasnika i prodajete ga dalje. Svaki vaš kupac za svaki teret tražit će parcele i dokaze svih vlasnika.",
           "gains": [
             "Vlasnicima pošaljete poveznicu i oni sami unesu parcele",
             "Pošiljku složite iz parcela više vlasnika",
@@ -1364,7 +1364,7 @@
             "Uz pošiljku vodite reference izjava vaših dobavljača",
             "Izjava za izvoz iz podataka pošiljke",
             "Paket s dokazima za kupca na njegovom jeziku",
-            "Sve na jednom mjestu, i nakon više godina"
+            "ZIP arhiv za čuvanje 5 godina koje traži EUDR"
           ],
           "short": "Od drva izrađujete proizvod"
         },

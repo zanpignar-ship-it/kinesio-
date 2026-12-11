@@ -12,7 +12,7 @@
     }
   },
   "home": {
-    "title": "Timber traceability for EUDR – from the forest to the statement in TRACES",
+    "title": "Timber traceability for EUDR: from the plot to the statement in TRACES",
     "subtitle": "IZVOR is a tool for sawmills, importers and timber traders. Enter plots and documents once; for every shipment you get a correct GeoJSON, the due diligence statement in TRACES and a package for your buyer.",
     "deadlineLarge": "Large and medium companies: EUDR applies from 30 Dec 2026.",
     "deadlineSmall": "Micro and small companies: EUDR applies from 30 Jun 2027.",
@@ -21,10 +21,10 @@
     "stepsTitle": "How it works",
     "audiencesTitle": "Who it is for",
     "ctaTitle": "EUDR applies from 30 Dec 2026",
-    "ctaText": "Get ready in time – prepare your first shipment in minutes.",
+    "ctaText": "Collecting plots from suppliers takes time. Start before the deadline.",
     "steps": [
       "Enter suppliers, plots (with harvest period) and documents.",
-      "Prepare a shipment: products, quantities and plots – the checklist shows what is missing.",
+      "Prepare a shipment with products, quantities and plots. The checklist shows what is missing.",
       "Submit the statement in TRACES and send the buyer a package with the DDS numbers."
     ],
     "features": [
@@ -34,7 +34,7 @@
       },
       {
         "h": "Automatic checks",
-        "p": "6 decimals, polygons above 4 ha, self-intersections, location within the country and duplicates – you see errors at once, and some are fixed with one click."
+        "p": "6 decimals, polygons above 4 ha, self-intersections, location within the country and duplicates. You see an error as you enter the data. Some are fixed with one click."
       },
       {
         "h": "Documents with reminders",
@@ -60,10 +60,10 @@
       },
       {
         "h": "Importers and traders",
-        "p": "Importing from Bosnia and Herzegovina, Serbia or elsewhere? Keep the statement, risk assessment and evidence in one place."
+        "p": "Importing from Bosnia and Herzegovina, Serbia or elsewhere? Prepare the statement, risk assessment and evidence for every shipment."
       }
     ],
-    "badge": "Built for EUDR 2023/1115 and amendment 2025/2650",
+    "badge": "Following Regulation (EU) 2023/1115 and amendment 2025/2650",
     "preview": {
       "title": "Shipment PO-2026-014",
       "items": [
@@ -141,11 +141,11 @@
     "newPassword": "New password",
     "savePassword": "Save password",
     "panel": {
-      "title": "From forest to TRACES statement – no spreadsheets, no guesswork.",
+      "title": "From the plot to the statement in TRACES.",
       "points": [
-        "Plots, documents and suppliers in one place",
+        "Plots with their permits and decisions attached",
         "Automatic geolocation checks before you submit",
-        "Buyer package and inspection archive in one click"
+        "Buyer package and ZIP archive for inspections"
       ]
     }
   },
@@ -1217,7 +1217,7 @@
       "h": "What is IZVOR?",
       "p": [
         "Under the EUDR, anyone who first places timber on the EU market or exports it must show that it does not come from deforestation. For every shipment they need to know the plots the timber came from and file a due diligence statement in the EU information system (TRACES).",
-        "IZVOR is a web app that walks you through this step by step. Plots, documents and shipments live in one place, the app checks as you go whether the data meets the requirements, and at the end it prepares the statement."
+        "IZVOR is a web app that walks you through this step by step. It checks the data against the requirements as you enter it. At the end it prepares the statement from the shipment data."
       ]
     },
     "how": {
@@ -1242,7 +1242,7 @@
     },
     "change": {
       "h": "What changes for you",
-      "intro": "Work you do today in spreadsheets, e-mail and folders moves to one place.",
+      "intro": "Today coordinates sit in spreadsheets, permits in folders and supplier data in e-mail.",
       "before": "Today",
       "after": "With IZVOR",
       "rows": [
@@ -1260,7 +1260,7 @@
         ],
         [
           "Hunting for permits when inspectors arrive",
-          "An archive of all data in one click"
+          "An archive of all data in one ZIP file"
         ],
         [
           "Every buyer asks for proof separately",
@@ -1323,7 +1323,7 @@
         },
         {
           "label": "Forester or logging contractor",
-          "why": "Timber you fell must travel to the buyer with its plot location and permit. Whoever can provide that quickly and without mistakes is the more reliable partner for owners and buyers.",
+          "why": "Timber you fell must travel to the buyer with its plot location and permit. Whoever provides them without mistakes is the more reliable partner for owners and buyers.",
           "gains": [
             "Draw the plot on your phone at the felling site",
             "Attach the felling permit to the plot",
@@ -1334,7 +1334,7 @@
         },
         {
           "label": "Timber buyer or supplier",
-          "why": "You buy timber from many owners and sell it on. Each of your buyers will ask for plots and evidence for every load, so you need all owners' data in one place.",
+          "why": "You buy timber from many owners and sell it on. Each of your buyers will ask for the plots and evidence of all owners for every load.",
           "gains": [
             "Send owners a link and they add their own plots",
             "Build a shipment from several owners' plots",
@@ -1361,7 +1361,7 @@
             "Keep your suppliers' statement references with each shipment",
             "Export statement built from shipment data",
             "An evidence package for buyers in their language",
-            "Everything in one place, years later too"
+            "A ZIP archive for the 5-year retention EUDR requires"
           ],
           "short": "You make products from wood"
         },
