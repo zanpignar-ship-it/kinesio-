@@ -780,7 +780,11 @@
     "accountTitle": "Account",
     "changePassword": "Change password",
     "sampleTitle": "Sample data",
-    "sampleDelete": "Delete sample data"
+    "sampleDelete": "Delete sample data",
+    "remindersTitle": "E-mail reminders",
+    "remindersIntro": "Once a week (Monday morning) we send the owners a summary: rejected statements, documents about to expire and shipments that are ready but not submitted. If there is nothing to report, nothing is sent.",
+    "remindersLabel": "Send weekly reminders to the owners",
+    "remindersSaved": "Saved."
   },
   "legal": {
     "terms": "Terms of use",
@@ -1374,5 +1378,16 @@
         }
       ]
     }
+  },
+  "reminders": {
+    "subject": "IZVOR: weekly summary ({count})",
+    "greeting": "Hello, the weekly summary for {organization}:",
+    "rejectedTitle": "Statements TRACES rejected or that were not submitted:",
+    "documentsTitle": "Documents that expire soon or have expired:",
+    "expires": "expires {date}",
+    "expired": "expired {date}",
+    "waitingTitle": "Shipments that are ready but not yet submitted:",
+    "since": "since {date}",
+    "footer": "You can turn reminders off in the settings: {settings}"
   }
 }

@@ -77,3 +77,18 @@ export async function deleteAccount(_prev: DeleteAccountState, formData: FormDat
   redirect({ href: '/?deleted=1', locale });
   return {};
 }
+
+export type RemindersState = { error?: string; saved?: boolean };
+
+/** Weekly reminder e-mails to the owners (on by default). */
+export async function setReminders(_prev: RemindersState, formData: FormData): Promise<RemindersState> {
+  const user = await getSessionUser();
+  if (!user) return { error: 'org.errors.unknown' };
+  const { current } = await getCurrentMembership(user.id);
+  if (!current || current.role !== 'owner') return { error: 'settings.errors.ownerOnly' };
+  const supabase = await createServerSupabase();
+  const { error } = await supabase.from('organizations').update({ reminders_enabled: formData.get('enabled') === 'on' }).eq('id', current.organization.id);
+  if (error) return { error: 'org.errors.unknown' };
+  revalidatePath(`/${String(formData.get('locale') ?? 'sl')}/app/settings`);
+  return { saved: true };
+}

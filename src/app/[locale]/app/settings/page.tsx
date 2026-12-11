@@ -1,10 +1,11 @@
-import { Archive, Building2, Download, History, KeyRound, Send, UserRound, Users } from 'lucide-react';
+import { Archive, Building2, Download, History, KeyRound, Send, UserRound, Users, Mail } from 'lucide-react';
 import { PageHeader } from '@/components/ui/page';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { OrganizationForm } from '@/components/app/organization-form';
 import { MembersPanel } from '@/components/members/members-panel';
 import { DeleteAccount } from '@/components/settings/delete-account';
 import { TracesSettings } from '@/components/traces/traces-settings';
+import { RemindersForm } from '@/components/app/reminders-form';
 import { DEFAULT_CLIENT_ID, tracesSettings } from '@/lib/traces/service';
 import { SAMPLE } from '@/lib/demo/sample';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -26,7 +27,12 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
   const isOwner = current.role === 'owner';
   const traces = isOwner ? await tracesSettings(o.id) : null;
   const supabase = await createServerSupabase();
-  const { count: sampleCount } = await supabase.from('shipments').select('id', { count: 'exact', head: true }).eq('organization_id', o.id).eq('internal_ref', SAMPLE.shipment.internalRef);
+  const { data: reminders } = await supabase.from('organizations').select('reminders_enabled').eq('id', o.id).maybeSingle();
+  const { count: sampleCount } = await supabase
+    .from('shipments')
+    .select('id', { count: 'exact', head: true })
+    .eq('organization_id', o.id)
+    .eq('internal_ref', SAMPLE.shipment.internalRef);
   const initial: Record<string, string> = {
     name: o.name,
     country: o.country,
@@ -42,6 +48,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
     { id: 'organization', label: t('organization'), icon: Building2 },
     { id: 'members', label: t('members'), icon: Users },
     ...(isOwner ? [{ id: 'traces', label: t('tracesTitle'), icon: Send }] : []),
+    ...(isOwner ? [{ id: 'reminders', label: t('remindersTitle'), icon: Mail }] : []),
     { id: 'data', label: t('archiveTitle'), icon: Archive },
     { id: 'account', label: t('accountTitle'), icon: UserRound },
   ];
@@ -51,7 +58,11 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
       <div className="grid items-start gap-8 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <nav aria-label={t('title')} className="-mx-4 flex gap-1 overflow-x-auto px-4 lg:sticky lg:top-6 lg:mx-0 lg:flex-col lg:px-0">
           {sections.map(({ id, label, icon: Icon }) => (
-            <a key={id} href={`#${id}`} className="text-muted-foreground hover:bg-card hover:text-foreground flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors">
+            <a
+              key={id}
+              href={`#${id}`}
+              className="text-muted-foreground hover:bg-card hover:text-foreground flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors"
+            >
               <Icon className="size-4 shrink-0" aria-hidden />
               {label}
             </a>
@@ -82,6 +93,17 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
               </CardHeader>
               <CardContent>
                 <TracesSettings settings={traces} defaults={DEFAULT_CLIENT_ID} />
+              </CardContent>
+            </Card>
+          ) : null}
+          {isOwner ? (
+            <Card id="reminders">
+              <CardHeader>
+                <CardTitle>{t('remindersTitle')}</CardTitle>
+                <CardDescription>{t('remindersIntro')}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <RemindersForm enabled={reminders?.reminders_enabled ?? true} />
               </CardContent>
             </Card>
           ) : null}

@@ -783,7 +783,11 @@
     "accountTitle": "Nalog",
     "changePassword": "Promeni lozinku",
     "sampleTitle": "Primer podataka",
-    "sampleDelete": "Obriši primer podataka"
+    "sampleDelete": "Obriši primer podataka",
+    "remindersTitle": "Podsetnici e-poštom",
+    "remindersIntro": "Jednom nedeljno (ponedeljkom ujutru) vlasnicima šaljemo pregled: odbijene izjave, dokumente kojima ističe važnost i spremne, a nepodnete pošiljke. Ako nema ničega za javiti, ne šaljemo ništa.",
+    "remindersLabel": "Šalji nedeljne podsetnike vlasnicima",
+    "remindersSaved": "Sačuvano."
   },
   "legal": {
     "terms": "Uslovi korišćenja",
@@ -1377,5 +1381,16 @@
         }
       ]
     }
+  },
+  "reminders": {
+    "subject": "IZVOR: nedeljni pregled ({count})",
+    "greeting": "Pozdrav, nedeljni pregled za {organization}:",
+    "rejectedTitle": "Izjave koje je TRACES odbio ili nisu podnete:",
+    "documentsTitle": "Dokumenti kojima ističe ili je istekla važnost:",
+    "expires": "ističe {date}",
+    "expired": "istekao {date}",
+    "waitingTitle": "Pošiljke koje su spremne, ali još nisu podnete:",
+    "since": "od {date}",
+    "footer": "Podsetnike možete isključiti u podešavanjima: {settings}"
   }
 }

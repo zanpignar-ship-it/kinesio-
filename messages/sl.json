@@ -780,7 +780,11 @@
     "accountTitle": "Račun",
     "changePassword": "Spremeni geslo",
     "sampleTitle": "Primer podatkov",
-    "sampleDelete": "Izbriši primer podatkov"
+    "sampleDelete": "Izbriši primer podatkov",
+    "remindersTitle": "E-poštni opomniki",
+    "remindersIntro": "Enkrat na teden (v ponedeljek zjutraj) lastnikom pošljemo pregled: zavrnjene izjave, dokumenti, ki jim poteka veljavnost, in pripravljene, a neoddane pošiljke. Če ni ničesar za sporočiti, ne pošljemo nič.",
+    "remindersLabel": "Pošiljaj tedenske opomnike lastnikom",
+    "remindersSaved": "Shranjeno."
   },
   "legal": {
     "terms": "Pogoji uporabe",
@@ -1374,5 +1378,16 @@
         }
       ]
     }
+  },
+  "reminders": {
+    "subject": "IZVOR: tedenski pregled ({count})",
+    "greeting": "Pozdravljeni, tedenski pregled za {organization}:",
+    "rejectedTitle": "Izjave, ki jih je TRACES zavrnil ali niso bile oddane:",
+    "documentsTitle": "Dokumenti, ki jim poteka ali je potekla veljavnost:",
+    "expires": "poteče {date}",
+    "expired": "je potekel {date}",
+    "waitingTitle": "Pošiljke, ki so pripravljene, a še niso oddane:",
+    "since": "od {date}",
+    "footer": "Opomnike lahko izklopite v nastavitvah: {settings}"
   }
 }

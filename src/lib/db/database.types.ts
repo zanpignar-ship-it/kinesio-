@@ -385,6 +385,8 @@ export type Database = {
           tax_id: string | null
           updated_at: string
           was_under_eutr: boolean
+          reminders_enabled: boolean
+          reminders_sent_at: string | null
         }
         Insert: {
           address?: string | null
@@ -400,6 +402,8 @@ export type Database = {
           tax_id?: string | null
           updated_at?: string
           was_under_eutr?: boolean
+          reminders_enabled?: boolean
+          reminders_sent_at?: string | null
         }
         Update: {
           address?: string | null
@@ -415,6 +419,8 @@ export type Database = {
           tax_id?: string | null
           updated_at?: string
           was_under_eutr?: boolean
+          reminders_enabled?: boolean
+          reminders_sent_at?: string | null
         }
         Relationships: []
       }
@@ -1101,6 +1107,8 @@ export type Database = {
     }
     Functions: {
       buyer_package: { Args: { p_token: string }; Returns: Json }
+      reminder_digest: { Args: { p_token: string }; Returns: Json }
+      reminder_sent: { Args: { p_token: string; p_organization: string }; Returns: undefined }
       join_early_access: { Args: { p_email: string; p_company: string; p_country: string; p_locale: string }; Returns: undefined }
       delete_my_account: { Args: { p_dry_run?: boolean }; Returns: Json }
       supplier_portal_info: { Args: { p_token: string }; Returns: Json }
